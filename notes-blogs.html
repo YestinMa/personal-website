@@ -1,133 +1,58 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Notes &amp; Blogs - 博客和笔记">
-    <title>Notes &amp; Blogs - 个人网站</title>
-    <link rel="stylesheet" href="css/style.css?v=1.0.2">
-    <style>
-        .notes-blogs-section {
-            padding: 4rem 0;
-        }
-        .content-category {
-            margin-bottom: 3rem;
-        }
-        .content-category h2 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--text-color);
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid var(--border-color);
-        }
-        .content-list {
-            list-style: none;
-        }
-        .content-list li {
-            padding: 1rem 0;
-            border-bottom: 1px solid var(--border-color);
-            transition: background-color 0.2s;
-        }
-        .content-list li:last-child {
-            border-bottom: none;
-        }
-        .content-list li:hover {
-            background-color: var(--bg-light);
-        }
-        .content-list a {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            color: var(--text-color);
-            text-decoration: none;
-            gap: 1rem;
-        }
-        .content-list a:hover {
-            color: var(--secondary-color);
-        }
-        .content-title {
-            font-weight: 500;
-            flex: 1;
-        }
-        .content-date {
-            font-size: 0.875rem;
-            color: var(--text-muted);
-            flex-shrink: 0;
-        }
-        .empty-state {
-            color: var(--text-muted);
-            padding: 2rem;
-            text-align: center;
-            font-size: 0.95rem;
-        }
-        .notion-note {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-top: 3rem;
-            padding: 1rem;
-            background-color: var(--bg-light);
-            border-radius: 5px;
-        }
-    </style>
+    <meta name="description" content="Notes and writing by Yuyao Ma.">
+    <title>Notes — Yuyao Ma</title>
+    <link rel="stylesheet" href="css/style.css?v=2.0.0">
 </head>
-<body>
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">
-                <a href="index.html">我的网站</a>
+<body class="index-page">
+    <header class="site-header">
+        <a class="site-mark" href="index.html" aria-label="Yuyao Ma home">YM</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+            <span></span><span></span><span></span><span class="sr-only">Toggle navigation</span>
+        </button>
+        <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+            <a href="work.html">Work</a>
+            <a class="active" href="notes-blogs.html" aria-current="page">Notes</a>
+            <a href="index.html">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main class="editorial-main">
+        <header class="page-heading">
+            <p class="eyebrow">Archive / 01</p>
+            <h1>Notes &amp; Blogs</h1>
+            <p>Research notes, technical studies, and observations on quantitative finance and intelligent systems.</p>
+        </header>
+
+        <section class="content-index" aria-labelledby="notes-heading">
+            <div class="index-section-head">
+                <h2 id="notes-heading">Notes</h2>
+                <span id="notes-count">00</span>
             </div>
-            <ul class="nav-menu">
-                <li><a href="index.html">About me</a></li>
-                <li><a href="strategy-dashboard.html">Strategy Dashboard</a></li>
-                <li><a href="factor-dashboard/index.html">因子看板</a></li>
-                <li><a href="notes-blogs.html" class="active">Notes &amp; Blogs</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
-
-    <main>
-        <section class="notes-blogs-section">
-            <div class="container">
-                <h1 class="section-title">Notes &amp; Blogs</h1>
-                <p style="text-align: center; margin-bottom: 3rem; color: var(--text-muted);">
-                    博客文章和学习笔记
-                </p>
-
-                <div style="max-width: 800px; margin: 0 auto;">
-                    <div class="content-category">
-                        <h2>博客</h2>
-                        <ul class="content-list" id="blog-list"></ul>
-                    </div>
-
-                    <div class="content-category">
-                        <h2>笔记</h2>
-                        <ul class="content-list" id="notes-list"></ul>
-                    </div>
-
-                    <div class="notion-note"></div>
-                </div>
-            </div>
+            <ol class="editorial-list" id="notes-list"></ol>
         </section>
+
+        <section class="content-index" aria-labelledby="blogs-heading">
+            <div class="index-section-head">
+                <h2 id="blogs-heading">Blogs</h2>
+                <span id="blogs-count">00</span>
+            </div>
+            <ol class="editorial-list" id="blog-list"></ol>
+        </section>
+        <p class="sync-status" aria-live="polite"></p>
     </main>
 
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Yestin Ma. 保留所有权利。</p>
-            <div class="social-links">
-                <a href="#" aria-label="GitHub">GitHub</a>
-                <a href="#" aria-label="LinkedIn">LinkedIn</a>
-                <a href="#" aria-label="Twitter">Twitter</a>
-            </div>
-        </div>
+    <footer class="site-footer" id="contact">
+        <p>© 2026 YUYAO MA</p>
+        <div class="footer-contact"><a class="text-link" href="mailto:yestyn_ma@163.com">yestyn_ma@163.com</a><span aria-hidden="true">·</span><span>Shanghai, China</span></div>
+        <a class="text-link footer-social" href="https://github.com/YestinMa" target="_blank" rel="noreferrer">GitHub</a>
     </footer>
 
-    <script src="js/main.js?v=1.0.2"></script>
-    <script src="js/notes-blogs.js?v=1.0.0"></script>
+    <script src="js/main.js?v=2.0.0"></script>
+    <script src="js/notes-blogs.js?v=2.0.0"></script>
 </body>
 </html>
