@@ -2,7 +2,7 @@
 title: "Python程序设计与数据科学"
 slug: "python程序设计与数据科学"
 date: "2024-11-10"
-lastEditedTime: "2026-11-30T06:21:00.000Z"
+lastEditedTime: "2026-11-30T09:32:00.000Z"
 renderVersion: "12"
 layoutRevision: ""
 category: "study"
@@ -5814,7 +5814,281 @@ OLTP 与 OLAP 描述的是数据处理的**工作负载类型**，并不意味�
 
 - **在线事务处理（**OLTP**）**，主要用于处理日常业务中的数据读写操作，具有操作频繁、单次涉及数据量较小、响应速度要求高、强调数据一致性和事务完整性等特点。
 - **在线分析处理（**OLAP**），**主要用于对大量数据进行查询、统计、聚合和分析，为研究与决策提供支持。具有单次处理数据量大、查询逻辑复杂、以读取和计算为主等特点。
-### 8\.2 SQL语句
+
+### 8\.2 SQL查询语句（基于MySQL语法）
+
+（SQL 用 `\-\- 注释` 写单行注释，用 `/\* \.\.\. \*/` 写块注释）
+
+**（1）基础查询**
+
+`SELECT` 语句的基本语法如下：
+
+```plain text
+SELECT column1, column2, ...
+FROM table_name;
+```
+
+- `column1, column2, \.\.\.`：指定要查询的列名。可以是表中的具体列名，也可以是表达式。
+- `table\_name`：指定要查询的表名。
+如果想查询表中的所有列，可以使用 `\*` 通配符。
+
+```plain text
+SELECT * FROM table_name;
+```
+
+使用 `WHERE` 子句可以根据条件过滤查询结果：
+
+```plain text
+SELECT column1, column2, ...
+FROM table_name
+WHERE condition;
+```
+
+使用 `DISTINCT` 关键字可以去除查询结果中的重复行：
+
+```plain text
+SELECT DISTINCT column1, column2, ...
+FROM table_name;
+```
+
+**（2）排序**
+
+`ORDER BY` 按给定的列或表达式依次排序。`ASC` 表示升序（默认），`DESC` 表示降序
+
+- 前一个排序键相同时，再比较后一个。
+```sql
+-- 先按 column1 升序，再按 column2 降序
+SELECT column1, column2
+FROM table_name
+ORDER BY column1 ASC, column2 DESC;
+```
+
+**（3）分组查询**
+
+`GROUP BY` 按列的**取值组合**分组。例如 `GROUP BY trade\_date, stock\_code` 表示每个“交易日 × 股票代码”的组合为一组。分组键中的 `NULL` 可归为同一组。
+
+- `WHERE` 在分组前筛选原始行；`HAVING` 在聚合后筛选分组，例如 `HAVING COUNT(\*) \>= 5`。
+- `SELECT` 中未参与聚合的列应是分组列。
+求出每组的平均值后，用聚合结果的别名排序，而不是用原始列 `column2`：
+
+```sql
+SELECT column1, AVG(column2) AS avg_value
+FROM table_name
+GROUP BY column1
+ORDER BY avg_value DESC;
+```
+
+**（4）模式匹配与正则表达式**
+
+- `LIKE` 用于简单匹配：`%` 匹配任意个字符，`\_` 匹配一个字符。
+- SQLite 的 `GLOB` 区分大小写，支持 `\*`、`?`、`\[abc\]` 等通配符。它使用的是通配符模式，不是正则表达式。
+- MySQL 内置 `REGEXP`，也可写作 `RLIKE`。SQLite 提供 `REGEXP` 操作符，但默认未实现 `regexp(pattern, value)`；可用 Python 为当前连接注册：
+```python
+import re
+import sqlite3
+
+def regexp(pattern, value):
+    if pattern is None or value is None:
+        return None
+    return int(re.search(pattern, value) is not None)
+
+conn = sqlite3.connect("stock.db")
+conn.create_function("regexp", 2, regexp)
+```
+
+注册后，在同一条连接上执行：
+
+```sql
+SELECT stock_code
+FROM stock_info
+WHERE stock_code REGEXP '^[0-9]{6}[.]SH$';
+```
+
+正则写法可结合 Python 正则表达式一节学习；注册后的 SQLite 使用 Python 的 `re` 规则。
+
+**（5）组合查询**
+
+组合查询把多个 `SELECT` 的结果按行合并或比较。各查询必须返回**相同的列数**，相同位置的列应具有兼容的数据类型；必要时显式 `CAST`。
+
+- `UNION` 合并并去重；`UNION ALL` 合并并保留重复行。
+- `INTERSECT` 取交集：返回两边都出现的行。
+- `EXCEPT` 取差集：返回左边有、右边没有的行。部分其他数据库称为 `MINUS`；MySQL 和 SQLite 使用 `EXCEPT`。
+例如，找出股票列表中尚无日行情的股票：
+
+```sql
+SELECT stock_code FROM stock_info
+EXCEPT
+SELECT stock_code FROM daily_price;
+```
+
+**（6）连接查询**
+
+连接查询根据匹配条件把不同表的列拼到同一行（可联系 pandas 的 `merge()`）与组合查询相比，**连接主要是横向拼列，组合主要是纵向处理结果行**。
+
+- `INNER JOIN`：只保留满足 `ON` 条件的行对。
+- `LEFT JOIN` / `RIGHT JOIN`：保留左表 / 右表的所有行，另一侧未匹配的列补 `NULL`。（一般不使用右连接）
+- `FULL OUTER JOIN`：保留两侧所有匹配行与未匹配行。
+- `CROSS JOIN`：返回两表的笛卡尔积，每个左表行都与每个右表行配对。
+```sql
+SELECT s.stock_code, s.stock_name, d.close
+FROM stock_info AS s
+LEFT JOIN daily_price AS d
+    ON d.stock_code = s.stock_code
+   AND d.trade_date = '2026-11-27';
+```
+
+**（7）嵌套查询**
+
+先看外层需要什么，再决定子查询返回什么
+
+- 比较单个值用**标量子查询**，`IN` 可接单列结果，`FROM` 可接带别名的派生表。**标量子查询应保证只返回一列、至多一行。**
+- 行子查询则用于比较同样列数的一组值。
+```sql
+-- 标量子查询：与一个平均值比较
+SELECT stock_code, trade_date, close
+FROM daily_price
+WHERE close > (SELECT AVG(close) FROM daily_price);
+
+-- 列子查询：在单列结果中查找成员
+SELECT stock_code, trade_date, close
+FROM daily_price
+WHERE stock_code IN (SELECT stock_code FROM stock_info);
+
+-- 表子查询：把结果作为派生表，再做分组
+SELECT t.stock_code, AVG(t.close) AS avg_close
+FROM (
+    SELECT stock_code, close
+    FROM daily_price
+    WHERE close IS NOT NULL
+) AS t
+GROUP BY t.stock_code;
+```
+
+**（8）条件表达式与空值函数**
+
+优先掌握 `CASE WHEN`（MySQL 和 SQLite 都支持）。它是表达式，可用于 `SELECT`、`WHERE`、`ORDER BY` 等位置。按顺序返回第一个满足条件的分支；都不满足且没有 `ELSE` 时返回 `NULL`。
+
+```sql
+SELECT stock_code, trade_date, close,
+       CASE
+           WHEN close IS NULL THEN '缺失'
+           WHEN close >= 100 THEN '不低于 100'
+           ELSE '低于 100'
+       END AS price_band
+FROM daily_price;
+```
+
+- `IF(condition, value\_if\_true, value\_if\_false)`
+- `COALESCE(a, b, \.\.\.)`：返回第一个非空值
+- `NULLIF(a, b)`：相等时返回 `NULL`，否则返回 `a`。例如 `amount / NULLIF(volume, 0)` 可避免除以零。
+
+**（9）分页查询**
+
+- `LIMIT` 限制返回行数；`OFFSET` 跳过指定行数。
+```sql
+-- 分页前先用 ORDER BY 确定顺序；有并列时补上能打破并列的排序键。例如按交易日倒序、股票代码升序，取第 2 页（每页 20 行）：
+SELECT stock_code, trade_date, close
+FROM daily_price
+ORDER BY trade_date DESC, stock_code ASC
+LIMIT 20 OFFSET 20;
+```
+
+**（10）常用过滤条件**
+
+- `IN`：判断是否属于列表或子查询结果，例如 `stock\_code IN ('600519\.SH', '000001\.SZ')`。
+- `BETWEEN \.\.\. AND \.\.\.`：两端都包含，例如 `close BETWEEN 10 AND 20`。
+- `EXISTS`：子查询返回至少一行即为真。例如查找已有行情的股票，可在外层用 `WHERE EXISTS (SELECT 1 FROM daily\_price AS d WHERE d\.stock\_code = s\.stock\_code)`，其中 `s` 是外层 `stock\_info` 的别名。
+- `IS NULL` / `IS NOT NULL`：判断空值； `= NULL❌️`。
+- 做排除匹配时，若子查询可能含 `NULL`，优先写 `NOT EXISTS`，避免 `NOT IN` 的判断结果变为未知。
+
+**（11）公用表表达式（CTE）**
+
+`WITH 名称 AS (\.\.\.)` 为**当前语句**中的中间结果命名。例如先算每只股票的平均收盘价，再由外层查询筛选；这样聚合和筛选各有一层，检查中间结果也更方便。
+
+```sql
+WITH price_summary AS (
+    SELECT stock_code, AVG(close) AS avg_close
+    FROM daily_price
+    GROUP BY stock_code
+)
+SELECT stock_code, avg_close
+FROM price_summary
+WHERE avg_close >= 100
+ORDER BY avg_close DESC, stock_code;
+```
+
+`WITH RECURSIVE` 用于逐步生成结果：先给出初始行，再从已有行生成下一批，并用条件结束递归。如生成 1 到 5 的序列：
+
+```sql
+WITH RECURSIVE seq(n) AS (
+    SELECT 1
+    UNION ALL
+    SELECT n + 1 FROM seq WHERE n < 5
+)
+SELECT n FROM seq ORDER BY n;
+```
+
+**（12）窗口函数**
+
+`GROUP BY` 把多行汇总成一行；**窗口函数保留原有行**，在每行旁边附上排名、上一期收盘价或滚动均值。
+
+- `OVER (\.\.\.)` 指定窗口；`PARTITION BY` 划分独立计算的股票序列。
+- 窗口内的 `ORDER BY` 确定每只股票的计算顺序；结果展示顺序仍由最外层 `ORDER BY` 决定。
+- `ROWS BETWEEN 4 PRECEDING AND CURRENT ROW` 表示当前行和之前最多 4 行：是最近 5 条行情记录。
+```sql
+SELECT stock_code, trade_date, close,
+       LAG(close) OVER (
+           PARTITION BY stock_code ORDER BY trade_date
+       ) AS prev_close,
+       AVG(close) OVER (
+           PARTITION BY stock_code ORDER BY trade_date
+           ROWS BETWEEN 4 PRECEDING AND CURRENT ROW
+       ) AS ma5
+FROM daily_price
+ORDER BY stock_code, trade_date;
+```
+
+例如，若要取每只股票最近三条记录，可在 CTE 里按交易日倒序计算 `ROW\_NUMBER()`，再在外层用 `WHERE rn <= 3` 筛选。当前层的 `WHERE` 早于窗口计算，不能直接引用该窗口结果。
+
+**（13）查询的逻辑处理顺序**
+
+用下面的顺序判断某个条件应写在哪一层：
+
+`FROM / JOIN（ON）` → `WHERE` → `GROUP BY / 聚合` → `HAVING` → 窗口计算 → `SELECT` 输出 → `DISTINCT` → `ORDER BY` → `LIMIT / OFFSET`
+
+**（14）常用函数**
+
+| 类别 | 常用函数 |
+| --- | --- |
+| 日期函数 | `NOW()`、`CURDATE()`、`YEAR()`、`MONTH()`、`DAY()`、`DATE\_ADD()`、`DATE\_SUB()`、`DATEDIFF()`、`DATE\_FORMAT()` |
+| 文本函数 | `CONCAT()`、`LENGTH()`、`CHAR\_LENGTH()`、`UPPER()`、`LOWER()`、`SUBSTRING()`、`REPLACE()`、`TRIM()` |
+| 聚合函数 | `SUM()`、`AVG()`、`COUNT()`、`MAX()`、`MIN()` |
+| 窗口函数 | `ROW\_NUMBER()`、`RANK()`、`DENSE\_RANK()`、`LAG()`、`LEAD()`、`NTILE()` |
+| 数学函数 | `ABS()`、`CEIL()`、`FLOOR()`、`ROUND()`、`EXP()`、`LN()`、`POWER()`、`SQRT()`、`MOD()` |
+| 空值处理 | `COALESCE()`、`IFNULL()`、`NULLIF()` |
+| 类型转换 | `CAST()` |
+
+鉴于后面使用SQLite进行实践，这里提供MySQL与SQLite语法转换表：
+
+| 知识点 | MySQL | SQLite |
+| --- | --- | --- |
+| 基础查询 | 支持 | 支持 |
+| `ORDER BY` | 支持 | 支持 |
+| `GROUP BY` / `HAVING` | 支持 | 支持，但约束更宽松 |
+| `LIKE` | 支持 | 支持 |
+| `REGEXP` | 内置支持 | 需要额外实现 |
+| `RLIKE` | 支持 | 不支持 |
+| `UNION` / `UNION ALL` | 支持 | 支持 |
+| `INTERSECT` / `EXCEPT` | 8\.0\.31 起支持 | 支持 |
+| `MINUS` | 不支持 | 不支持 |
+| `INNER JOIN` / `LEFT JOIN` | 支持 | 支持 |
+| `RIGHT JOIN` | 支持 | 3\.39\.0 起支持 |
+| `FULL JOIN` | 不支持 | 3\.39\.0 起支持 |
+| 子查询 | 支持 | 支持 |
+| `IF()` | 支持 | 3\.48\.0 起支持 |
+| `IIF()` | 不支持 | 3\.32\.0 起支持 |
+| `CASE` | 支持 | 支持 |
+| `COALESCE()` / `NULLIF()` / `IFNULL()` | 支持 | 支持 |
 
 ### 8\.3 数据库设计与SQLite实践
 
@@ -5851,7 +6125,7 @@ ER 模型（Entity\-Relationship Model，实体—联系模型）是一种用于
 
 完整代码：
 
-```mermaid
+```plain text
 erDiagram
     STOCK ||--o{ DAILY_PRICE : has
     STOCK ||--o{ FACTOR_VALUE : has
@@ -6095,7 +6369,7 @@ WHERE excluded.updated_at > daily_price.updated_at;
 `PRAGMA` 是 SQLite 提供的一种特殊 SQL 扩展，用于查询数据库内部信息、修改数据库配置以及控制数据库引擎的运行行为。
 
 ```sql
-PRAGMA table_info(daily_price); // 查询表结构
+PRAGMA table_info(table_name); // 查询表结构
 
 PRAGMA foreign_keys = ON; // SQLite 通常需要显式开启外键检查
 
@@ -6107,6 +6381,175 @@ PRAGMA synchronous = NORMAL; // 同步级别
 ```
 
 - **WAL（Write\-Ahead Logging，预写日志）**是一种日志记录机制，可以改善 SQLite 的读写并发性能。但是没有改变同一时刻只允许一个写事务的基本限制。
+
+**⑤ 索引**
+
+**索引是数据库为提高数据检索效率而建立的一种辅助数据结构。**数据库可以通过索引快速定位满足查询条件的记录，减少对整张表的扫描。（SQLite 的普通索引**基于 B\-tree的结构**实现）
+
+```sql
+-- 创建索引
+CREATE INDEX [IF NOT EXISTS] index_name
+ON table_name (column_name);
+
+-- 创建联合索引
+CREATE INDEX [IF NOT EXISTS] index_name
+ON table_name (column1, column2, ...);
+
+-- 删除索引
+DROP INDEX [IF EXISTS] index_name;
+
+-- 查看索引（PRAGMA命令）
+PRAGMA index_list(table_name);
+PRAGMA index_info(index_name);
+PRAGMA index_xinfo(index_name); -- 详细信息
+```
+
+- 联合索引的字段排列顺序会影响索引的适用，这就是**最左前缀原则（Leftmost Prefix Principle），例如设置索引是**`(stock\_code, trade\_date)` ，使用`WHERE trade\_date =` 通常难以充分利用索引提高效率
+
+**⑥ 视图**
+
+**视图（View）是由 SQL 查询语句定义的一张虚拟表。**它只保存查询定义，不存储数据。可以将视图理解为一个具有名称、能够重复调用的 SQL 查询。
+
+![](../content/assets/notes/python程序设计与数据科学/image-121.png)
+
+语法：
+
+```sql
+-- 创建视图
+CREATE [TEMP | TEMPORARY] VIEW [IF NOT EXISTS] view_name
+[(column1, column2, ...)]
+AS
+SELECT ...;
+
+-- 之后，视图的查询语法与普通数据表完全相同：
+SELECT column1, column2, ...
+FROM view_name
+WHERE condition;
+
+-- 删除视图
+DROP VIEW [IF EXISTS] view_name;
+```
+
+- 注意：视图不支持ALTER操作，如需修改，需要删除视图后重建
+- 视图与CTE都可以封装查询逻辑，但CTE只生效在当前SQL语句。
+- **物化视图（Materialized View）**是一种将查询结果实际存储起来的数据库对象（SQLite不支持物化视图）
+
+**⑦ 触发器**
+
+**当指定的数据操作发生时，数据库自动执行预先定义的一组 SQL 语句**
+
+```sql
+CREATE TRIGGER trigger_name
+AFTER UPDATE ON table_name
+FOR EACH ROW
+WHEN condition
+BEGIN
+    sql_statement;
+END;
+```
+
+**⑧ Python与SQLite交互**
+
+基本流程：**建立数据库连接 → 创建游标（Cursor）→ 执行SQL → 获取查询结果 → 提交数据修改 → 关闭数据库连接。代码如下：**
+
+```python
+import sqlite3
+conn = sqlite3.connect("example.db")
+cursor = conn.cursor()
+cursor.execute("SELECT * FROM table_name")
+data = cursor.fetchall()
+cursor.close()
+conn.close()
+```
+
+其中，最核心的两个对象就是：**Connection** 和 **Cursor**
+
+![](../content/assets/notes/python程序设计与数据科学/image-122.png)
+
+`sqlite3\.connect()` 返回一个 `sqlite3\.Connection` 对象，用于管理 Python 程序与 SQLite 数据库之间的连接。Connection可以创建多个Cursor，Cursor和Connection都具有 `execute()`、`executemany()` 和 `executescript()` 方法。（实际上，Connection 提供的这三个方法是快捷方法，会自动创建 Cursor 并返回该对象）。Cursor还拥有`cursor\.fetchone()` 、`cursor\.fetchmany()` 、`cursor\.fetchall()` 方法，用于查询一条（**元组返回**）；多条（**列表返回**）以及所有尚未读取的记录。
+
+**参数化查询**是指将 SQL 语句的结构与实际传入的数据分离，通过占位符传递参数，这样的好处是可以防止**SQL注入**：
+
+```python
+sql = """SELECT * FROM records WHERE name = ? AND value > ?"""
+cursor.execute(sql, ("A", 10))
+```
+
+Pandas提供了从数据库读取数据和写入数据的方式：
+
+```python
+# 从数据库读取数据(read_sql_query()更精确)
+df = pd.read_sql(sql, conn)
+
+# 向数据库写入数据
+df.to_sql(
+    name="table_name",
+    con=conn,
+    if_exists="append",
+    index=False
+)
+```
+
+**⑨ 事务与并发控制**
+
+**事务（Transaction）**是数据库中一个独立的逻辑工作单元，可以包含一条或多条 SQL 语句，其修改操作作为一个整体**提交（COMMIT）**或**回滚（ROLLBACK）**。例如在银行转账业务中，账户 A 向账户 B 转账 100 元，需要执行两个操作：
+
+```python
+UPDATE accounts
+SET balance = balance - 100
+WHERE id = 'A';
+
+UPDATE accounts
+SET balance = balance + 100
+WHERE id = 'B';
+```
+
+如果第一条语句执行成功，第二条语句执行失败，就会造成数据不一致。因此，需要将两个操作组织在同一个事务中。除此之外，还可以在事务中**保存点（SAVEPOINT）**，用于在事务内部设置一个可回滚的位置，从而实现局部回滚。
+
+事务具有四项基本特征，简称为ACID。
+
+| 特性 | 英文 | 含义 |
+| --- | --- | --- |
+| 原子性 | Atomicity | 事务中的修改作为一个整体提交或回滚 |
+| 一致性 | Consistency | 事务使数据库从一个合法状态转换到另一个合法状态 |
+| 隔离性 | Isolation | 控制并发事务之间的相互影响 |
+| 持久性 | Durability | 事务成功提交后，其结果应当能够持久保存 |
+
+![](../content/assets/notes/python程序设计与数据科学/image-123.png)
+
+**并发（Concurrency）**是指多个事务在时间上交叠执行。当多个事务同时访问或修改相同的数据时，如果缺乏适当的控制，就可能产生数据一致性问题（主要会出现以下问题）
+
+- **脏读：**一个事务读取了另一个事务尚未提交的数据。
+- **不可重复读：**同一个事务两次读取同一条记录，由于另一个事务在期间修改并提交了该记录，导致两次读取结果不一致。
+- **幻读：**同一个事务两次执行相同条件的查询，由于其他事务插入、删除或修改了满足查询条件的记录，导致结果集中的记录发生变化。
+- **丢失更新：**多个事务读取同一个旧值，并分别计算和写入新值，后一次写入覆盖了前一次更新，导致部分修改丢失。
+SQL 标准定义了四种事务隔离级别，其中最严格的隔离要求是**可串行化（Serializable），要求并发事务的执行结果等价于这些事务按照某种顺序串行执行的结果。**数据库主要通过**锁机制**和**多版本并发控制（MVCC）**等方式实现事务隔离。这里不再展开。
+
+SQLite 的WAL 模式具有【**单写多读，读写并发】**的特点，即允许多个读事务同时存在，但同一个数据库同一时刻只允许一个写事务。
+
+![](../content/assets/notes/python程序设计与数据科学/image-124.png)
+
+**SQLite 的事务开启方式：**
+
+| 语法 | 含义 |
+| --- | --- |
+| `BEGIN DEFERRED` | 默认方式，根据后续操作开启读事务或写事务 |
+| `BEGIN IMMEDIATE` | 立即尝试开启写事务 |
+| `BEGIN EXCLUSIVE` | 立即尝试开启写事务，在非 WAL 模式下还会阻止其他连接读取 |
+
+- 没写就是默认第一种，实际上对于个人开发者，第一种就够了。
+**在实际数据库开发中的原则：**
+
+- **业务原子性：** 将必须共同成功或失败的数据操作组织在同一个事务中。
+- **批量提交：** 避免逐条记录提交事务，合理使用 `executemany()`。
+- **短事务原则：** 尽量缩短事务持续时间，避免长时间占用写锁。
+- **职责分离：** 数据下载、清洗、复杂计算尽量在开启写事务之前完成。
+- **读写并发：** 存在多个连接同时读写时，可以考虑开启 WAL。
+- **连接管理：** 及时提交或回滚事务，并关闭不再使用的连接。
+### 8\.4 数据库工程
+
+【待补充】
+
 ## 九、WEB与爬虫篇
 
 【待补充】
