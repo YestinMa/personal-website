@@ -43,93 +43,20 @@
       <div class="article-meta">
         <span>笔记</span><span>2025-08-31</span><span>study</span>
       </div>
-      <div class="article-content"><h1 id="五-支持向量机">五、支持向量机</h1>
-<p>支持向量机（SVM）算法在分类问题中有着重要地位，其主要思想是最大化两类之间的间隔。按照数据集的特点：</p>
-<ol>
-<li>线性可分问题，如之前的感知机算法处理的问题
-</li>
-<li>线性可分，但只有一点点错误点，如感知机算法发展出来的 Pocket 算法处理的问题
-</li>
-<li>非线性问题，完全不可分，如多层感知机和深度学习处理的问题
-</li></ol>
-<p>这三种情况对于 SVM 分别有下面三种处理手段：</p>
-<ol>
-<li>hard-margin SVM
-</li>
-<li>soft-margin SVM
-</li>
-<li>kernel method
-</li></ol>
-<p>SVM 的求解中大量用到了 Lagrange 乘子法，首先对这种方法进行介绍。</p>
-<h2 id="约束优化问题">约束优化问题</h2>
-<p>一般地，约束优化问题（原问题）可以写成：</p>
-<p>定义 Lagrange 函数：</p>
-<p>那么原问题可以等价于无约束形式：</p>
-<p>这是由于，当满足原问题的不等式约束时，只有 lambda_i=0 才能取得最大值；如果不满足原问题的不等式约束，那么最大值就为 +infty，由于需要取最小值，于是不会取到这个情况。</p>
-<p>这个问题的对偶形式为：</p>
-<p>对偶问题是关于 lambda 和 eta 的最大化问题，并且总有：</p>
-<p>对偶问题的解小于等于原问题。对于一个凸优化问题，如果满足某些条件如 Slater 条件，那么它和其对偶问题满足强对偶关系。记问题的定义域为：</p>
-<p>于是 Slater 条件为：</p>
-<p>其中 Relint 表示相对内部（不包含边界的内部）。</p>
-<p>上面介绍了原问题和对偶问题的对偶关系，但是实际还需要对参数进行求解，求解方法使用 KKT 条件进行：</p>
-<ol>
-<li>可行域：
-</li></ol>
-<div class="math-block">$$	\begin{aligned}
+      <div class="article-content"><h1>五、支持向量机</h1><p>支持向量机（SVM）算法在分类问题中有着重要地位，其主要思想是最大化两类之间的间隔。按照数据集的特点：</p><ol><li>线性可分问题，如之前的感知机算法处理的问题</li><li>线性可分，但只有一点点错误点，如感知机算法发展出来的 Pocket 算法处理的问题</li><li>非线性问题，完全不可分，如多层感知机和深度学习处理的问题</li></ol><p>这三种情况对于 SVM 分别有下面三种处理手段：</p><ol><li>hard-margin SVM</li><li>soft-margin SVM</li><li>kernel method</li></ol><p>SVM 的求解中大量用到了 Lagrange 乘子法，首先对这种方法进行介绍。</p><h2>约束优化问题</h2><p>一般地，约束优化问题（原问题）可以写成：</p><div class="math-block" data-tex="display">	\begin{aligned}
+&amp;\min_{x\in\mathbb{R}^p}f(x)\\
+&amp;\text{s.t.}\quad m_i(x)\le 0,\ i=1,2,\cdots,M\\
+&amp;\qquad\ n_j(x)=0,\ j=1,2,\cdots,N
+\end{aligned}</div><p>定义 Lagrange 函数：</p><div class="math-block" data-tex="display">L(x,\lambda,\eta)=f(x)+\sum\limits_{i=1}^M\lambda_im_i(x)+\sum\limits_{j=1}^N\eta_jn_j(x)</div><p>那么原问题可以等价于无约束形式：</p><div class="math-block" data-tex="display">\min_{x\in\mathbb{R}^p}\max_{\lambda,\eta}L(x,\lambda,\eta),\qquad \lambda_i\ge 0</div><p>这是由于，当满足原问题的不等式约束时，只有 lambda_i=0 才能取得最大值；如果不满足原问题的不等式约束，那么最大值就为 +infty，由于需要取最小值，于是不会取到这个情况。</p><p>这个问题的对偶形式为：</p><div class="math-block" data-tex="display">\max_{\lambda,\eta}\min_{x\in\mathbb{R}^p}L(x,\lambda,\eta),\qquad \lambda_i\ge 0</div><p>对偶问题是关于 lambda 和 eta 的最大化问题，并且总有：</p><div class="math-block" data-tex="display">\max_{\lambda,\eta}\min_xL(x,\lambda,\eta)\le \min_x\max_{\lambda,\eta}L(x,\lambda,\eta)</div><p>对偶问题的解小于等于原问题。对于一个凸优化问题，如果满足某些条件如 Slater 条件，那么它和其对偶问题满足强对偶关系。记问题的定义域为：</p><div class="math-block" data-tex="display">\mathcal{D}=\mathrm{dom}\,f(x)\cap \mathrm{dom}\,m_i(x)\cap \mathrm{dom}\,n_j(x)</div><p>于是 Slater 条件为：</p><div class="math-block" data-tex="display">\exists\hat{x}\in \mathrm{Relint}\,\mathcal{D},\quad \forall i=1,2,\cdots,M,\ m_i(\hat{x})&lt;0</div><p>其中 Relint 表示相对内部（不包含边界的内部）。</p><p>上面介绍了原问题和对偶问题的对偶关系，但是实际还需要对参数进行求解，求解方法使用 KKT 条件进行：</p><ol><li>可行域：<div class="math-block" data-tex="display">	\begin{aligned}
 m_i(x^*)&amp;\le 0\\
 n_j(x^*)&amp;=0\\
 \lambda^*&amp;\ge 0
-\end{aligned}$$</div>
-<ol>
-<li>互补松弛：
-</li></ol>
-<div class="math-block">$$\lambda_i^*m_i(x^*)=0$$</div>
-<ol>
-<li>梯度为 0：
-</li></ol>
-<div class="math-block">$$\left.\frac{\partial L(x,\lambda^*,\eta^*)}{\partial x}\right|_{x=x^*}=0$$</div>
-<h2 id="hard-margin-svm">Hard-margin SVM</h2>
-<p>支撑向量机也是一种硬分类模型。在之前的感知机模型中，我们在线性模型的基础上叠加了符号函数。在几何直观上，如果两类分得很开，那么会存在无穷多条线可以将两类分开。在 SVM 中，我们引入最大化间隔这个概念，间隔指的是数据和直线的距离的最小值，因此最大化这个值反映了我们的模型倾向。</p>
-<p>分割的超平面可以写为：</p>
-<p>那么最大化间隔（约束为分类任务要求）可以写为：</p>
-<p>进一步化为：</p>
-<p>对于这个约束，不妨固定：</p>
-<p>这是由于分开两类的超平面的系数经过比例放缩不会改变这个平面，也相当于给超平面的系数作出了约束。化简后的式子可以表示为：</p>
-<p>这就是一个包含 N 个约束的凸优化问题。</p>
-<p>如果样本数量或维度非常高，直接求解困难甚至不可解，于是需要对这个问题进一步处理。引入 Lagrange 函数：</p>
-<p>原问题等价于：</p>
-<p>交换最小和最大值得到对偶问题：</p>
-<p>由于不等式约束是仿射函数，对偶问题和原问题等价。</p>
-<p>对 b 求偏导：</p>
-<p>对 w 求偏导：</p>
-<p>将上面两个参数代入，得到对偶问题：</p>
-<p>从 KKT 条件得到超平面的参数：</p>
-<p>于是对应的最佳参数为：</p>
-<p>于是这个超平面的参数 w 就是数据点的线性组合，最终的参数值就是部分满足 \(y_i(w^Tx_i+b)=1\) 的向量的线性组合，这些向量也叫支撑向量。</p>
-<h2 id="soft-margin-svm">Soft-margin SVM</h2>
-<p>Hard-margin SVM 只对可分数据可解。对于不可分的情况，我们的基本想法是在损失函数中加入错误分类的可能性。错误分类的个数可以写成：</p>
-<p>这个函数不连续，可以将其改写为：</p>
-<p>求和符号中的式子又叫做 Hinge Function。</p>
-<p>将这个错误加入 Hard-margin SVM 中，于是：</p>
-<p>这个式子中，常数 C 可以看作允许的错误水平。</p>
-<h2 id="kernel-method">Kernel Method</h2>
-<p>核方法可以应用在很多问题上。在分类问题中，对于严格不可分问题，我们引入一个特征转换函数，将原来的不可分数据集变为可分数据集，然后再应用已有模型。往往将低维空间的数据集变为高维空间的数据集后，数据会变得可分。</p>
-<p>应用在 SVM 中时，观察上面的 SVM 对偶问题，在求解的时候需要求得内积。于是不可分数据在通过特征变换后，需要求得变换后的内积。我们常常很难显式求得变换函数，于是直接引入内积的变换函数：</p>
-<p>称 \(k(x,x&#39;)\) 为一个正定核函数，其中 H 是 Hilbert 空间（完备的线性内积空间）。</p>
-<p>例如：</p>
-<p>是一个核函数。正定核函数有下面的等价定义：</p>
-<ol>
-<li>对称性
-</li>
-<li>正定性
-</li></ol>
-<p>也就是对于任意样本点 \(x_1,x_2,…,x_N\) 属于样本空间 X，对应的 Gram Matrix</p>
-<p>是半正定的。</p>
-<h2 id="小结-5">小结</h2>
-<p>分类问题在很长一段时间都依赖 SVM。对于严格可分的数据集，Hard-margin SVM 选定一个超平面，保证所有数据到这个超平面的距离最大。对这个平面施加约束，固定 \(y_i(w^Tx_i+b)=1\)，得到了一个凸优化问题。将这个问题变换成为对偶问题，可以得到等价的解，并求出约束参数：</p>
-<p>对需要的超平面参数的求解采用强对偶问题的 KKT 条件进行。</p>
-<p>当允许一点错误的时候，可以在 Hard-margin SVM 中加入错误项，用 Hinge Function 表示错误项的大小。</p>
-<p>对于完全不可分的问题，我们采用特征转换的方式。在 SVM 中，我们引入正定核函数来直接对内积进行变换，只要这个变换满足对称性和正定性，那么就可以用作核函数。</p></div>
+\end{aligned}</div></li><li>互补松弛：<div class="math-block" data-tex="display">\lambda_i^*m_i(x^*)=0</div></li><li>梯度为 0：<div class="math-block" data-tex="display">\left.\frac{\partial L(x,\lambda^*,\eta^*)}{\partial x}\right|_{x=x^*}=0</div></li></ol><h2>Hard-margin SVM</h2><p>支撑向量机也是一种硬分类模型。在之前的感知机模型中，我们在线性模型的基础上叠加了符号函数。在几何直观上，如果两类分得很开，那么会存在无穷多条线可以将两类分开。在 SVM 中，我们引入最大化间隔这个概念，间隔指的是数据和直线的距离的最小值，因此最大化这个值反映了我们的模型倾向。</p><p>分割的超平面可以写为：</p><div class="math-block" data-tex="display">0=w^Tx+b</div><p>那么最大化间隔（约束为分类任务要求）可以写为：</p><div class="math-block" data-tex="display">\arg\max_{w,b}\left[\min_i\frac{|w^Tx_i+b|}{\|w\|}\right],\qquad y_i(w^Tx_i+b)&gt;0</div><p>进一步化为：</p><div class="math-block" data-tex="display">\arg\max_{w,b}\left[\min_i\frac{y_i(w^Tx_i+b)}{\|w\|}\right],\qquad y_i(w^Tx_i+b)&gt;0</div><p>对于这个约束，不妨固定：</p><div class="math-block" data-tex="display">\min_i y_i(w^Tx_i+b)=1&gt;0</div><p>这是由于分开两类的超平面的系数经过比例放缩不会改变这个平面，也相当于给超平面的系数作出了约束。化简后的式子可以表示为：</p><div class="math-block" data-tex="display">\arg\min_{w,b}\frac{1}{2}w^Tw,\qquad \text{s.t.}\quad y_i(w^Tx_i+b)\ge 1,\ i=1,2,\cdots,N</div><p>这就是一个包含 N 个约束的凸优化问题。</p><p>如果样本数量或维度非常高，直接求解困难甚至不可解，于是需要对这个问题进一步处理。引入 Lagrange 函数：</p><div class="math-block" data-tex="display">L(w,b,\lambda)=\frac{1}{2}w^Tw+\sum\limits_{i=1}^N\lambda_i(1-y_i(w^Tx_i+b))</div><p>原问题等价于：</p><div class="math-block" data-tex="display">\arg\min_{w,b}\max_{\lambda}L(w,b,\lambda),\qquad \lambda_i\ge 0</div><p>交换最小和最大值得到对偶问题：</p><div class="math-block" data-tex="display">\max_{\lambda_i}\min_{w,b}L(w,b,\lambda_i),\qquad \lambda_i\ge 0</div><p>由于不等式约束是仿射函数，对偶问题和原问题等价。</p><p>对 b 求偏导：</p><div class="math-block" data-tex="display">\frac{\partial L}{\partial b}=0\Longrightarrow \sum\limits_{i=1}^N\lambda_iy_i=0</div><p>对 w 求偏导：</p><div class="math-block" data-tex="display">\frac{\partial L}{\partial w}=0\Longrightarrow w=\sum\limits_{i=1}^N\lambda_iy_ix_i</div><p>将上面两个参数代入，得到对偶问题：</p><div class="math-block" data-tex="display">\max_{\lambda}\left(-\frac{1}{2}\sum\limits_{i=1}^N\sum\limits_{j=1}^N\lambda_i\lambda_jy_iy_jx_i^Tx_j+\sum\limits_{i=1}^N\lambda_i\right),\qquad \lambda_i\ge 0</div><p>从 KKT 条件得到超平面的参数：</p><div class="math-block" data-tex="display">	\begin{aligned}
+&amp;\frac{\partial L}{\partial w}=0,\qquad \frac{\partial L}{\partial b}=0\\
+&amp;\lambda_k(1-y_k(w^Tx_k+b))=0\\
+&amp;\lambda_i\ge 0\\
+&amp;1-y_i(w^Tx_i+b)\le 0
+\end{aligned}</div><p>于是对应的最佳参数为：</p><div class="math-block" data-tex="display">\hat{w}=\sum\limits_{i=1}^N\lambda_iy_ix_i</div><div class="math-block" data-tex="display">\hat{b}=y_k-w^Tx_k=y_k-\sum\limits_{i=1}^N\lambda_iy_ix_i^Tx_k,\qquad \exists k,\ 1-y_k(w^Tx_k+b)=0</div><p>于是这个超平面的参数 w 就是数据点的线性组合，最终的参数值就是部分满足 <span data-tex="inline">y_i(w^Tx_i+b)=1</span> 的向量的线性组合，这些向量也叫支撑向量。</p><h2>Soft-margin SVM</h2><p>Hard-margin SVM 只对可分数据可解。对于不可分的情况，我们的基本想法是在损失函数中加入错误分类的可能性。错误分类的个数可以写成：</p><div class="math-block" data-tex="display">error=\sum\limits_{i=1}^N\mathbb{I}\{y_i(w^Tx_i+b)&lt;1\}</div><p>这个函数不连续，可以将其改写为：</p><div class="math-block" data-tex="display">error=\sum\limits_{i=1}^N\max\{0,1-y_i(w^Tx_i+b)\}</div><p>求和符号中的式子又叫做 Hinge Function。</p><p>将这个错误加入 Hard-margin SVM 中，于是：</p><div class="math-block" data-tex="display">\arg\min_{w,b}\frac{1}{2}w^Tw+C\sum\limits_{i=1}^N\xi_i,\qquad \text{s.t.}\quad y_i(w^Tx_i+b)\ge 1-\xi_i,\ \xi_i\ge 0</div><p>这个式子中，常数 C 可以看作允许的错误水平。</p><h2>Kernel Method</h2><p>核方法可以应用在很多问题上。在分类问题中，对于严格不可分问题，我们引入一个特征转换函数，将原来的不可分数据集变为可分数据集，然后再应用已有模型。往往将低维空间的数据集变为高维空间的数据集后，数据会变得可分。</p><p>应用在 SVM 中时，观察上面的 SVM 对偶问题，在求解的时候需要求得内积。于是不可分数据在通过特征变换后，需要求得变换后的内积。我们常常很难显式求得变换函数，于是直接引入内积的变换函数：</p><div class="math-block" data-tex="display">\forall x,x&#39;\in\mathcal{X},\ \exists\phi\in\mathcal{H},\quad k(x,x&#39;)=\phi(x)^T\phi(x&#39;)</div><p>称 <span data-tex="inline">k(x,x&#39;)</span> 为一个正定核函数，其中 H 是 Hilbert 空间（完备的线性内积空间）。</p><p>例如：</p><div class="math-block" data-tex="display">k(x,x&#39;)=\exp\left(-\frac{(x-x&#39;)^2}{2\sigma^2}\right)</div><p>是一个核函数。正定核函数有下面的等价定义：</p><ol><li>对称性</li><li>正定性</li></ol><p>也就是对于任意样本点 <span data-tex="inline">x_1,x_2,…,x_N</span> 属于样本空间 X，对应的 Gram Matrix</p><div class="math-block" data-tex="display">K=[k(x_i,x_j)]</div><p>是半正定的。</p><h2>小结</h2><p>分类问题在很长一段时间都依赖 SVM。对于严格可分的数据集，Hard-margin SVM 选定一个超平面，保证所有数据到这个超平面的距离最大。对这个平面施加约束，固定 <span data-tex="inline">y_i(w^Tx_i+b)=1</span>，得到了一个凸优化问题。将这个问题变换成为对偶问题，可以得到等价的解，并求出约束参数：</p><div class="math-block" data-tex="display">\max_{\lambda}\left(-\frac{1}{2}\sum\limits_{i=1}^N\sum\limits_{j=1}^N\lambda_i\lambda_jy_iy_jx_i^Tx_j+\sum\limits_{i=1}^N\lambda_i\right),\qquad \lambda_i\ge 0</div><p>对需要的超平面参数的求解采用强对偶问题的 KKT 条件进行。</p><p>当允许一点错误的时候，可以在 Hard-margin SVM 中加入错误项，用 Hinge Function 表示错误项的大小。</p><p>对于完全不可分的问题，我们采用特征转换的方式。在 SVM 中，我们引入正定核函数来直接对内积进行变换，只要这个变换满足对称性和正定性，那么就可以用作核函数。</p></div>
     <nav class="chapter-pagination" aria-label="相邻章节"><a href="机器学习的数学原理.chapter-4.html">← 四、降维</a> </nav></article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">

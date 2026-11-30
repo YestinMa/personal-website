@@ -43,28 +43,7 @@
       <div class="article-meta">
         <span>笔记</span><span>2026-06-25</span><span>study</span>
       </div>
-      <div class="article-content"><h2 id="九-约束优化与罚函数方法">九、约束优化与罚函数方法</h2>
-<h3 id="9-1-约束优化问题">9.1 约束优化问题</h3>
-<p>一般形式： \(\min_x f(x)\)，约束： \(c_i(x) = 0,\ i \in E,\ c_j(x) \le 0,\ j \in I\)</p>
-<p>难点：既要降低目标函数，又要满足约束，下降方向未必留在可行域里</p>
-<h3 id="9-2-外点罚函数法">9.2 外点罚函数法</h3>
-<p>外点罚函数法允许迭代过程中暂时违反约束。</p>
-<p> 等式约束下：\(P_E(x,\sigma) = f(x) + \frac{\sigma}{2}\sum_{i \in E} c_i(x)^2\)</p>
-<p>不等式约束下：\(P_I(x,\sigma) = f(x) + \frac{\sigma}{2}\sum_{j \in I}\tilde c_j(x)^2\)， \(\tilde c_j(x) = \max\{c_j(x),0\}\)</p>
-<figure><a href="../content/assets/notes/最优化方法/image-12.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）Notion image"><img loading="lazy" decoding="async" src="../content/assets/notes/最优化方法/image-12.png" alt="Notion image"></a><figcaption>Notion image</figcaption></figure>
-<p>统一写为：\(P(x,\sigma) = f(x) + \frac{\sigma}{2}\left(\sum_{i \in E} c_i(x)^2 + \sum_{j \in I}\tilde c_j(x)^2\right)\)</p>
-<ul>
-<li>迭代点允许暂时不可行，通过增大 \(\sigma\) 逐步拉回可行域。先允许犯规，再逐步把犯规成本抬高
-</li>
-<li>罚参数的作用：\(\sigma\) 越大，约束违反通常越小，但是子问题会变得病态
-</li>
-<li>停止准则： \(||c(x_{k+1})||_2 \le \varepsilon\) ，\(||x_{k+1} - x_k||_2 \le \varepsilon\)
-</li></ul>
-<h3 id="9-3-罚函数法思想的应用-lasso和低秩矩阵修复">9.3 罚函数法思想的应用：LASSO和低秩矩阵修复</h3>
-<h3 id="9-4-内点罚函数法">9.4 内点罚函数法</h3>
-<p>内点罚函数要求迭代始终严格可行</p>
-<p> \(P_{\log}(x,\sigma) = f(x) - \sigma \sum_{i \in I}\ln(-c_i(x))\)，定义域要求： \(c_i(x) &lt; 0\)</p>
-</div>
+      <div class="article-content"><h2>九、约束优化与罚函数方法</h2><h3>9.1 约束优化问题</h3><p>一般形式： <span data-tex="inline">\min_x f(x)</span>，约束： <span data-tex="inline">c_i(x) = 0,\ i \in E,\ c_j(x) \le 0,\ j \in I</span></p><p>难点：既要降低目标函数，又要满足约束，下降方向未必留在可行域里</p><h3>9.2 外点罚函数法</h3><p>外点罚函数法允许迭代过程中暂时违反约束。</p><p> 等式约束下：<span data-tex="inline">P_E(x,\sigma) = f(x) + \frac{\sigma}{2}\sum_{i \in E} c_i(x)^2</span></p><p>不等式约束下：<span data-tex="inline">P_I(x,\sigma) = f(x) + \frac{\sigma}{2}\sum_{j \in I}\tilde c_j(x)^2</span>， <span data-tex="inline">\tilde c_j(x) = \max\{c_j(x),0\}</span></p><figure><a href="../content/assets/notes/最优化方法/image-12.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/最优化方法/image-12.png" alt=""></a></figure><p>统一写为：<span data-tex="inline">P(x,\sigma) = f(x) + \frac{\sigma}{2}\left(\sum_{i \in E} c_i(x)^2 + \sum_{j \in I}\tilde c_j(x)^2\right)</span></p><ul><li>迭代点允许暂时不可行，通过增大 <span data-tex="inline">\sigma</span> 逐步拉回可行域。先允许犯规，再逐步把犯规成本抬高</li><li>罚参数的作用：<span data-tex="inline">\sigma</span> 越大，约束违反通常越小，但是子问题会变得病态</li><li>停止准则： <span data-tex="inline">||c(x_{k+1})||_2 \le \varepsilon</span> ，<span data-tex="inline">||x_{k+1} - x_k||_2 \le \varepsilon</span></li></ul><h3>9.3 罚函数法思想的应用：LASSO和低秩矩阵修复</h3><h3>9.4 内点罚函数法</h3><p>内点罚函数要求迭代始终严格可行</p><p> <span data-tex="inline">P_{\log}(x,\sigma) = f(x) - \sigma \sum_{i \in I}\ln(-c_i(x))</span>，定义域要求： <span data-tex="inline">c_i(x) &lt; 0</span></p><p><br></p></div>
     <nav class="chapter-pagination" aria-label="相邻章节"><a href="最优化方法.chapter-8.html">← 八、最小二乘问题</a> <a href="最优化方法.chapter-10.html">十、KKT 条件 →</a></nav></article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">

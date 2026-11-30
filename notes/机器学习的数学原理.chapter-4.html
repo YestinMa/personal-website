@@ -43,50 +43,29 @@
       <div class="article-meta">
         <span>笔记</span><span>2025-08-31</span><span>study</span>
       </div>
-      <div class="article-content"><h1 id="四-降维">四、降维</h1>
-<p>我们知道，解决过拟合的问题除了正则化和添加数据之外，降维就是最好的方法。降维的思路来源于维度灾难的问题，我们知道 n 维球的体积为：</p>
-<p>那么在球体积与边长为 2R 的超立方体比值为：</p>
-<p>这就是所谓的维度灾难，在高维数据中，主要样本都分布在立方体的边缘，所以数据集更加稀疏。</p>
-<p>降维的算法分为：</p>
-<ol>
-<li>直接降维，特征选择
-</li>
-<li>线性降维，PCA，MDS 等
-</li>
-<li>分线性，流形包括 Isomap，LLE 等
-</li></ol>
-<p>为了方便，我们首先将协方差矩阵（数据集）写成中心化的形式：</p>
-<p>这个式子利用了中心矩阵 H 的对称性，这也是一个投影矩阵。</p>
-<h2 id="线性降维-主成分分析-pca">线性降维-主成分分析 PCA</h2>
-<h3 id="损失函数">损失函数</h3>
-<p>主成分分析中，我们的基本想法是将所有数据投影到一个子空间中，从而达到降维的目标。为了寻找这个子空间，我们基本想法是：</p>
-<ol>
-<li>所有数据在子空间中更为分散
-</li>
-<li>损失的信息最小，即在补空间的分量少
-</li></ol>
-<p>原来的数据很有可能各个维度之间是相关的，于是我们希望找到一组 p 个新的线性无关的单位基 \(u_i\)，降维就是取其中的 q 个基。于是对于一个样本 \(x_i\)，经过这个坐标变换后：</p>
-<p>对于数据集来说，我们首先将其中心化然后再取上面的式子的第一项，并使用其系数的平方平均作为损失函数并最大化：</p>
-<p>由于每个基都是线性无关的，于是每一个 \(u_j\) 的求解可以分别进行，使用拉格朗日乘子法：</p>
-<p>于是：</p>
-<p>可见，我们需要的基就是协方差矩阵的本征矢。损失函数最大取在本征值前 q 个最大值。</p>
-<p>下面看其“损失的信息最少”这个条件，同样使用系数的平方平均作为损失函数，并最小化：</p>
-<p>同样地：</p>
-<p>损失函数最小取在本征值中剩下的较小几个值。数据集的协方差矩阵可以写成 \(S = UΛU^T\)，直接对这个表达式当然可以得到本征矢。</p>
-<h3 id="svd-与-pcoa">SVD 与 PCoA</h3>
-<p>下面使用实际训练时常常使用的 SVD 直接求得这 q 个本征矢。</p>
-<p>对中心化后的数据集进行奇异值分解：</p>
-<p>于是：</p>
-<p>因此，我们直接对中心化后的数据集进行 SVD，就可以得到特征值和特征向量 V，在新坐标系中的坐标就是：</p>
-<p>由上面的推导，我们也可以得到另一种方法 PCoA 主坐标分析，定义并进行特征值分解：</p>
-<p>由于：</p>
-<p>于是可以直接得到坐标。这两种方法都可以得到主成分，但是由于方差矩阵是 p×p 的，而 T 是 N×N 的，所以对样本量较少的时候可以采用 PCoA 的方法。</p>
-<h3 id="p-pca">p-PCA</h3>
-<p>下面从概率的角度对 PCA 进行分析，概率方法也叫 p-PCA。我们使用线性模型，类似之前 LDA，我们选定一个方向。对原数据 x 属于 p 维实空间，降维后的数据 z 属于 q 维实空间，且 q&lt;p。降维通过一个矩阵变换（投影）进行：</p>
-<p>对于这个模型，我们可以使用期望-最大（EM）的算法进行学习。在进行推断的时候需要求得 \(p(z|x)\)，推断的求解过程和线性高斯模型类似。</p>
-<h2 id="小结-4">小结</h2>
-<p>降维是解决维度灾难和过拟合的重要方法，除了直接的特征选择外，我们还可以采用算法的途径对特征进行筛选。线性的降维方法以 PCA 为代表，在 PCA 中，我们只要直接对数据矩阵进行中心化，然后求奇异值分解或者对数据的协方差矩阵进行分解，就可以得到其主要维度。非线性学习的方法如流形学习则将投影面从平面改为超曲面。</p>
-</div>
+      <div class="article-content"><h1>四、降维</h1><p>我们知道，解决过拟合的问题除了正则化和添加数据之外，降维就是最好的方法。降维的思路来源于维度灾难的问题，我们知道 n 维球的体积为：</p><div class="math-block" data-tex="display">CR^n</div><p>那么在球体积与边长为 2R 的超立方体比值为：</p><div class="math-block" data-tex="display">\lim\limits_{n\rightarrow 0}\frac{CR^n}{2^nR^n}=0</div><p>这就是所谓的维度灾难，在高维数据中，主要样本都分布在立方体的边缘，所以数据集更加稀疏。</p><p>降维的算法分为：</p><ol><li>直接降维，特征选择</li><li>线性降维，PCA，MDS 等</li><li>分线性，流形包括 Isomap，LLE 等</li></ol><p>为了方便，我们首先将协方差矩阵（数据集）写成中心化的形式：</p><div class="math-block" data-tex="display">	\begin{align}
+S&amp;=\frac{1}{N}\sum\limits_{i=1}^N(x_i-\overline{x})(x_i-\overline{x})^T\nonumber\\
+&amp;=\frac{1}{N}(x_1-\overline{x},x_2-\overline{x},\cdots,x_N-\overline{x})(x_1-\overline{x},x_2-\overline{x},\cdots,x_N-\overline{x})^T\nonumber\\
+&amp;=\frac{1}{N}(X^T-\frac{1}{N}X^T\mathbb{I}_{N1}\mathbb{I}_{N1}^T)(X^T-\frac{1}{N}X^T\mathbb{I}_{N1}\mathbb{I}_{N1}^T)^T\nonumber\\
+&amp;=\frac{1}{N}X^T(E_N-\frac{1}{N}\mathbb{I}_{N1}\mathbb{I}_{1N})(E_N-\frac{1}{N}\mathbb{I}_{N1}\mathbb{I}_{1N})^TX\nonumber\\
+&amp;=\frac{1}{N}X^TH_NH_N^TX\nonumber\\
+&amp;=\frac{1}{N}X^TH_NH_NX=\frac{1}{N}X^THX
+\end{align}</div><p>这个式子利用了中心矩阵 H 的对称性，这也是一个投影矩阵。</p><h2>线性降维-主成分分析 PCA</h2><h3>损失函数</h3><p>主成分分析中，我们的基本想法是将所有数据投影到一个子空间中，从而达到降维的目标。为了寻找这个子空间，我们基本想法是：</p><ol><li>所有数据在子空间中更为分散</li><li>损失的信息最小，即在补空间的分量少</li></ol><p>原来的数据很有可能各个维度之间是相关的，于是我们希望找到一组 p 个新的线性无关的单位基 <span data-tex="inline">u_i</span>，降维就是取其中的 q 个基。于是对于一个样本 <span data-tex="inline">x_i</span>，经过这个坐标变换后：</p><div class="math-block" data-tex="display">\hat{x_i}=\sum\limits_{i=1}^p(u_i^Tx_i)u_i=\sum\limits_{i=1}^q(u_i^Tx_i)u_i+\sum\limits_{i=q+1}^p(u_i^Tx_i)u_i</div><p>对于数据集来说，我们首先将其中心化然后再取上面的式子的第一项，并使用其系数的平方平均作为损失函数并最大化：</p><div class="math-block" data-tex="display">	\begin{align}
+J&amp;=\frac{1}{N}\sum\limits_{i=1}^N\sum\limits_{j=1}^q((x_i-\overline{x})^Tu_j)^2\nonumber\\
+&amp;=\sum\limits_{j=1}^qu_j^TSu_j,\quad s.t.\ u_j^Tu_j=1
+\end{align}</div><p>由于每个基都是线性无关的，于是每一个 <span data-tex="inline">u_j</span> 的求解可以分别进行，使用拉格朗日乘子法：</p><div class="math-block" data-tex="display">\mathop{argmax}_{u_j}L(u_j,\lambda)=\mathop{argmax}_{u_j}u_j^TSu_j+\lambda(1-u_j^Tu_j)</div><p>于是：</p><div class="math-block" data-tex="display">Su_j=\lambda u_j</div><p>可见，我们需要的基就是协方差矩阵的本征矢。损失函数最大取在本征值前 q 个最大值。</p><p>下面看其“损失的信息最少”这个条件，同样使用系数的平方平均作为损失函数，并最小化：</p><div class="math-block" data-tex="display">	\begin{align}
+J&amp;=\frac{1}{N}\sum\limits_{i=1}^N\sum\limits_{j=q+1}^p((x_i-\overline{x})^Tu_j)^2\nonumber\\
+&amp;=\sum\limits_{j=q+1}^pu_j^TSu_j,\quad s.t.\ u_j^Tu_j=1
+\end{align}</div><p>同样地：</p><div class="math-block" data-tex="display">\mathop{argmin}_{u_j}L(u_j,\lambda)=\mathop{argmin}_{u_j}u_j^TSu_j+\lambda(1-u_j^Tu_j)</div><p>损失函数最小取在本征值中剩下的较小几个值。数据集的协方差矩阵可以写成 <span data-tex="inline">S = UΛU^T</span>，直接对这个表达式当然可以得到本征矢。</p><h3>SVD 与 PCoA</h3><p>下面使用实际训练时常常使用的 SVD 直接求得这 q 个本征矢。</p><p>对中心化后的数据集进行奇异值分解：</p><div class="math-block" data-tex="display">HX=U\Sigma V^T,\quad U^TU=E_N,\ V^TV=E_p,\ \Sigma:N\times p</div><p>于是：</p><div class="math-block" data-tex="display">S=\frac{1}{N}X^THX=\frac{1}{N}X^TH^THX=\frac{1}{N}V\Sigma^T\Sigma V^T</div><p>因此，我们直接对中心化后的数据集进行 SVD，就可以得到特征值和特征向量 V，在新坐标系中的坐标就是：</p><div class="math-block" data-tex="display">HX\cdot V</div><p>由上面的推导，我们也可以得到另一种方法 PCoA 主坐标分析，定义并进行特征值分解：</p><div class="math-block" data-tex="display">T=HXX^TH=U\Sigma\Sigma^TU^T</div><p>由于：</p><div class="math-block" data-tex="display">TU\Sigma=U\Sigma(\Sigma^T\Sigma)</div><p>于是可以直接得到坐标。这两种方法都可以得到主成分，但是由于方差矩阵是 p×p 的，而 T 是 N×N 的，所以对样本量较少的时候可以采用 PCoA 的方法。</p><h3>p-PCA</h3><p>下面从概率的角度对 PCA 进行分析，概率方法也叫 p-PCA。我们使用线性模型，类似之前 LDA，我们选定一个方向。对原数据 x 属于 p 维实空间，降维后的数据 z 属于 q 维实空间，且 q&lt;p。降维通过一个矩阵变换（投影）进行：</p><div class="math-block" data-tex="display">	\begin{align}
+z&amp;\sim\mathcal{N}(\mathbb{O}_{q1},\mathbb{I}_{qq})\\
+x&amp;=Wz+\mu+\varepsilon\\
+\varepsilon&amp;\sim\mathcal{N}(0,\sigma^2\mathbb{I}_{pp})
+\end{align}</div><p>对于这个模型，我们可以使用期望-最大（EM）的算法进行学习。在进行推断的时候需要求得 <span data-tex="inline">p(z|x)</span>，推断的求解过程和线性高斯模型类似。</p><div class="math-block" data-tex="display">	\begin{align}
+&amp;p(z|x)=\frac{p(x|z)p(z)}{p(x)}\\
+&amp;\mathbb{E}[x]=\mathbb{E}[Wz+\mu+\varepsilon]=\mu\\
+&amp;Var[x]=WW^T+\sigma^2\mathbb{I}_{pp}\\
+&amp;\Longrightarrow p(z|x)=\mathcal{N}(W^T(WW^T+\sigma^2\mathbb{I})^{-1}(x-\mu),\mathbb{I}-W^T(WW^T+\sigma^2\mathbb{I})^{-1}W)
+\end{align}</div><h2>小结</h2><p>降维是解决维度灾难和过拟合的重要方法，除了直接的特征选择外，我们还可以采用算法的途径对特征进行筛选。线性的降维方法以 PCA 为代表，在 PCA 中，我们只要直接对数据矩阵进行中心化，然后求奇异值分解或者对数据的协方差矩阵进行分解，就可以得到其主要维度。非线性学习的方法如流形学习则将投影面从平面改为超曲面。</p></div>
     <nav class="chapter-pagination" aria-label="相邻章节"><a href="机器学习的数学原理.chapter-3.html">← 三、线性分类</a> <a href="机器学习的数学原理.chapter-5.html">五、支持向量机 →</a></nav></article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">

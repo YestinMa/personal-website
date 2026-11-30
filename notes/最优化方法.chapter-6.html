@@ -43,43 +43,7 @@
       <div class="article-meta">
         <span>笔记</span><span>2026-06-25</span><span>study</span>
       </div>
-      <div class="article-content"><h2 id="六-牛顿法-newton-method">六、牛顿法（Newton Method）</h2>
-<h3 id="6-1-基本概念">6.1 基本概念</h3>
-<p>牛顿法使用二阶Taylor展开近似原函数： \(f(x_k + d) \approx f(x_k) + \nabla f(x_k)^T d + \frac12 d^T \nabla^2 f(x_k) d\)</p>
-<p>核心逻辑：梯度给斜率，Hessian 给曲率，牛顿法同时利用两者决定一步更新</p>
-<p>牛顿方程： \(\nabla^2 f(x_k)d_k = -\nabla f(x_k)\)，若 Hessian 可逆，则 \(d_k = -[\nabla^2 f(x_k)]^{-1}\nabla f(x_k)\)</p>
-<p>纯牛顿迭代： \(x_{k+1} = x_k + d_k\)（ \(\alpha_k = 1\)），若 \(f\) 是严格凸二次函数，则牛顿法一步到达最优点</p>
-<p>牛顿法在适当条件下局部二次收敛（quadratic convergence）：若 \(\nabla^2 f(x^*) \succ 0\)，且 \(\nabla^2 f(x)\) 在 \(x^*\) 附近 Lipschitz 连续，则在初值足够接近时： \(||x_{k+1} - x^*|| \le C ||x_k - x^*||^2\)。直观上理解：靠近解后，精度会突然提升得非常快。</p>
-<p>牛顿法的缺陷：</p>
-<ul>
-<li>每步需解线性方程组，代价高
-</li>
-<li>Hessian 可能不正定或奇异
-</li>
-<li>只具局部收敛性，对初值敏感
-</li>
-<li>固定取 \(\alpha_k = 1\) 可能发散
-</li></ul>
-<h3 id="6-2-修正牛顿法-modified-newton-method">6.2 修正牛顿法（Modified Newton Method）</h3>
-<p>\(B_k = \nabla^2 f(x_k) + \tau_k I\)，再解： \(B_k d_k = -\nabla f(x_k)\)</p>
-<p>（当二阶信息不可靠时，给 Hessian 加一个保守修正）</p>
-<h3 id="6-3-阻尼牛顿法-damped-newton-method">6.3 阻尼牛顿法（Damped Newton Method）</h3>
-<p>\(x_{k+1} = x_k + \alpha_k d_k\)，其中 \(\alpha_k\) 由线搜索确定，常配合 Armijo 条件</p>
-<h3 id="6-4-cg-与牛顿子问题">6.4 CG 与牛顿子问题</h3>
-<p>牛顿步需要求解： \(\nabla^2 f(x_k)d_k = -\nabla f(x_k)\)，对大规模问题，直接分解代价约为 \(O(n^3)\)，若矩阵对称正定，可用共轭梯度（Conjugate Gradient, CG）近似求解，这样就把求牛顿步转成了高效解一个线性系统。</p>
-<ul>
-<li>解 \(Ax = b\) 等价于最小化： \(\phi(x) = \frac12 x^T A x - b^T x\)，梯度为残差： \(\nabla \phi(x) = Ax - b = r\)
-</li>
-<li>CG 沿 \(A\)-共轭方向做精确线搜索。
-</li>
-<li>若 \(A\) 有 \(r\) 个不同特征值，则 CG 至多 \(r\) 步终止
-</li></ul>
-<figure><a href="../content/assets/notes/最优化方法/image-07.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）Notion image"><img loading="lazy" decoding="async" src="../content/assets/notes/最优化方法/image-07.png" alt="Notion image"></a><figcaption>Notion image</figcaption></figure>
-<h3 id="6-5-不精确牛顿法">6.5 不精确牛顿法</h3>
-<p>允许残差： \(\nabla^2 f(x_k)d_k = -\nabla f(x_k) + r_k\)</p>
-<p>常用准则： \(||r_k|| \le \eta_k ||\nabla f(x_k)||,\ 0 \le \eta_k &lt; 1\)</p>
-<p>结论： \(\eta_k\) 有界时可得线性收敛； \(\eta_k \to 0\) 时可得超线性收敛</p>
-</div>
+      <div class="article-content"><h2>六、牛顿法（Newton Method）</h2><h3>6.1 基本概念</h3><p>牛顿法使用二阶Taylor展开近似原函数： <span data-tex="inline">f(x_k + d) \approx f(x_k) + \nabla f(x_k)^T d + \frac12 d^T \nabla^2 f(x_k) d</span></p><p>核心逻辑：梯度给斜率，Hessian 给曲率，牛顿法同时利用两者决定一步更新</p><p>牛顿方程： <span data-tex="inline">\nabla^2 f(x_k)d_k = -\nabla f(x_k)</span>，若 Hessian 可逆，则 <span data-tex="inline">d_k = -[\nabla^2 f(x_k)]^{-1}\nabla f(x_k)</span></p><p>纯牛顿迭代： <span data-tex="inline">x_{k+1} = x_k + d_k</span>（ <span data-tex="inline">\alpha_k = 1</span>），若 <span data-tex="inline">f</span> 是严格凸二次函数，则牛顿法一步到达最优点</p><p>牛顿法在适当条件下局部二次收敛（quadratic convergence）：若 <span data-tex="inline">\nabla^2 f(x^*) \succ 0</span>，且 <span data-tex="inline">\nabla^2 f(x)</span> 在 <span data-tex="inline">x^*</span> 附近 Lipschitz 连续，则在初值足够接近时： <span data-tex="inline">||x_{k+1} - x^*|| \le C ||x_k - x^*||^2</span>。直观上理解：靠近解后，精度会突然提升得非常快。</p><p>牛顿法的缺陷：</p><ul><li>每步需解线性方程组，代价高</li><li>Hessian 可能不正定或奇异</li><li>只具局部收敛性，对初值敏感</li><li>固定取 <span data-tex="inline">\alpha_k = 1</span> 可能发散</li></ul><h3>6.2 修正牛顿法（Modified Newton Method）</h3><p><span data-tex="inline">B_k = \nabla^2 f(x_k) + \tau_k I</span>，再解： <span data-tex="inline">B_k d_k = -\nabla f(x_k)</span></p><p>（当二阶信息不可靠时，给 Hessian 加一个保守修正）</p><h3>6.3 阻尼牛顿法（Damped Newton Method）</h3><p><span data-tex="inline">x_{k+1} = x_k + \alpha_k d_k</span>，其中 <span data-tex="inline">\alpha_k</span> 由线搜索确定，常配合 Armijo 条件</p><h3>6.4 CG 与牛顿子问题</h3><p>牛顿步需要求解： <span data-tex="inline">\nabla^2 f(x_k)d_k = -\nabla f(x_k)</span>，对大规模问题，直接分解代价约为 <span data-tex="inline">O(n^3)</span>，若矩阵对称正定，可用共轭梯度（Conjugate Gradient, CG）近似求解，这样就把求牛顿步转成了高效解一个线性系统。</p><ul><li>解 <span data-tex="inline">Ax = b</span> 等价于最小化： <span data-tex="inline">\phi(x) = \frac12 x^T A x - b^T x</span>，梯度为残差： <span data-tex="inline">\nabla \phi(x) = Ax - b = r</span></li><li>CG 沿 <span data-tex="inline">A</span>-共轭方向做精确线搜索。</li><li>若 <span data-tex="inline">A</span> 有 <span data-tex="inline">r</span> 个不同特征值，则 CG 至多 <span data-tex="inline">r</span> 步终止<figure><a href="../content/assets/notes/最优化方法/image-07.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/最优化方法/image-07.png" alt=""></a></figure></li></ul><h3>6.5 不精确牛顿法</h3><p>允许残差： <span data-tex="inline">\nabla^2 f(x_k)d_k = -\nabla f(x_k) + r_k</span></p><p>常用准则： <span data-tex="inline">||r_k|| \le \eta_k ||\nabla f(x_k)||,\ 0 \le \eta_k &lt; 1</span></p><p>结论： <span data-tex="inline">\eta_k</span> 有界时可得线性收敛； <span data-tex="inline">\eta_k \to 0</span> 时可得超线性收敛</p></div>
     <nav class="chapter-pagination" aria-label="相邻章节"><a href="最优化方法.chapter-5.html">← 五、梯度下降法与线搜索</a> <a href="最优化方法.chapter-7.html">七、拟牛顿方法（Quasi-Newton Method） →</a></nav></article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">

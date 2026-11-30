@@ -79,7 +79,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\publish-website.ps1 -Validate
 
 ## 本地预览
 
-含多个章标题的笔记按章生成独立页面，原笔记链接仍从第一章进入。每次修改笔记正文、样式或生成规则后，从仓库根目录运行 `npm --prefix frontend run render`，用本地正文重建全部笔记和章节页。GitHub Pages 部署使用仓库中已生成的页面。
+含多个章标题的笔记按章生成独立页面，原笔记链接仍从第一章进入。在 Notion 修改正文后，先从仓库根目录运行 `npm --prefix frontend run sync` 拉取最新内容，再运行 `npm --prefix frontend run render` 重建全部笔记和章节页。只改本地正文、样式或生成规则时，直接重建即可。GitHub Pages 部署使用仓库中已生成的页面。
 
 站点需要通过 HTTP 打开，以便文章列表读取 `content/index.json`：
 

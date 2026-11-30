@@ -43,91 +43,25 @@
       <div class="article-meta">
         <span>笔记</span><span>2025-09-01</span><span>study</span>
       </div>
-      <div class="article-content"><h2 id="lecture-1-平稳性与-arma-模型">Lecture 1 平稳性与 ARMA 模型</h2>
-<h3 id="1-1-时间序列与基本模型">1.1 时间序列与基本模型</h3>
-<p>时间序列是一组按照时间索引排列的随机变量。若时间指标集合为 \(\mathcal{T}=\{0,1,2,\ldots,T\}\)，则时间序列记为 \(\{X_t:t\in\mathcal{T}\}\)。其关键特征是观测值之间通常存在动态依赖。</p>
-<h3 id="1-2-白噪声">1.2 白噪声</h3>
-<p>白噪声是最简单的平稳过程。若 \(\{\varepsilon_t\}\sim WN(0,\sigma_\varepsilon^2)\)，则 \(\mathbb{E}(\varepsilon_t)=0\)、\(\operatorname{Var}(\varepsilon_t)=\sigma_\varepsilon^2\)，并且当 \(t\neq s\) 时有 \(\operatorname{Cov}(\varepsilon_t,\varepsilon_s)=0\)。</p>
-<p>白噪声不要求独立。如果进一步假设各期扰动独立同分布，则通常记为独立白噪声。</p>
-<h3 id="1-3-自回归模型">1.3 自回归模型</h3>
-<p>一阶自回归模型 AR(1) 为 \(X_t=\mu+\phi X_{t-1}+\varepsilon_t\)。用上一期的观测解释当前值。当 \(|\phi|&lt;1\) 时，冲击的影响会逐期衰减，过程可以保持平稳。</p>
-<p>一般的 AR(p) 模型为 \(X_t=\mu+\phi_1X_{t-1}+\phi_2X_{t-2}+\cdots+\phi_pX_{t-p}+\varepsilon_t\)。</p>
-<h3 id="1-4-移动平均模型">1.4 移动平均模型</h3>
-<p>MA(q) 模型用<strong>当前和过去的随机冲击</strong>解释当前值：</p>
-<p>\(X_t=\mu+\varepsilon_t+\theta_1\varepsilon_{t-1}+\cdots+\theta_q\varepsilon_{t-q}\)。</p>
-<h3 id="1-5-arma-模型">1.5 ARMA 模型</h3>
-<p>ARMA(p,q) 同时包含自回归项和移动平均项：</p>
-<p>\(X_t=\mu+\sum_{i=1}^{p}\phi_iX_{t-i}+\varepsilon_t+\sum_{j=1}^{q}\theta_j\varepsilon_{t-j}\)。</p>
-<h3 id="1-6-滞后算子">1.6 滞后算子</h3>
-<p>定义滞后算子 \(LX_t=X_{t-1}\) 和 \(L^kX_t=X_{t-k}\)。进一步定义 AR 多项式 \(\phi(L)=1-\phi_1L-\phi_2L^2-\cdots-\phi_pL^p\)，以及 MA 多项式 \(\theta(L)=1+\theta_1L+\theta_2L^2+\cdots+\theta_qL^q\)。</p>
-<p>于是 ARMA(p,q) 可以紧凑地写成 \(\phi(L)X_t=\mu+\theta(L)\varepsilon_t\)。</p>
-<p>以 AR(1) 为例，\((1-\phi L)X_t=\mu+\varepsilon_t\)。当 \(|\phi|&lt;1\) 时，</p>
-<div class="math-block">$$\begin{aligned}
+      <div class="article-content"><h2>Lecture 1 平稳性与 ARMA 模型</h2><h3>1.1 时间序列与基本模型</h3><p>时间序列是一组按照时间索引排列的随机变量。若时间指标集合为 <span data-tex="inline">\mathcal{T}=\{0,1,2,\ldots,T\}</span>，则时间序列记为 <span data-tex="inline">\{X_t:t\in\mathcal{T}\}</span>。其关键特征是观测值之间通常存在动态依赖。</p><h3>1.2 白噪声</h3><p>白噪声是最简单的平稳过程。若 <span data-tex="inline">\{\varepsilon_t\}\sim WN(0,\sigma_\varepsilon^2)</span>，则 <span data-tex="inline">\mathbb{E}(\varepsilon_t)=0</span>、<span data-tex="inline">\operatorname{Var}(\varepsilon_t)=\sigma_\varepsilon^2</span>，并且当 <span data-tex="inline">t\neq s</span> 时有 <span data-tex="inline">\operatorname{Cov}(\varepsilon_t,\varepsilon_s)=0</span>。</p><p>白噪声不要求独立。如果进一步假设各期扰动独立同分布，则通常记为独立白噪声。</p><h3>1.3 自回归模型</h3><p>一阶自回归模型 AR(1) 为 <span data-tex="inline">X_t=\mu+\phi X_{t-1}+\varepsilon_t</span>。用上一期的观测解释当前值。当 <span data-tex="inline">|\phi|&lt;1</span> 时，冲击的影响会逐期衰减，过程可以保持平稳。</p><p>一般的 AR(p) 模型为 <span data-tex="inline">X_t=\mu+\phi_1X_{t-1}+\phi_2X_{t-2}+\cdots+\phi_pX_{t-p}+\varepsilon_t</span>。</p><h3>1.4 移动平均模型</h3><p>MA(q) 模型用<strong>当前和过去的随机冲击</strong>解释当前值：</p><p><span data-tex="inline">X_t=\mu+\varepsilon_t+\theta_1\varepsilon_{t-1}+\cdots+\theta_q\varepsilon_{t-q}</span>。</p><h3>1.5 ARMA 模型</h3><p>ARMA(p,q) 同时包含自回归项和移动平均项：</p><p><span data-tex="inline">X_t=\mu+\sum_{i=1}^{p}\phi_iX_{t-i}+\varepsilon_t+\sum_{j=1}^{q}\theta_j\varepsilon_{t-j}</span>。</p><h3>1.6 滞后算子</h3><p>定义滞后算子 <span data-tex="inline">LX_t=X_{t-1}</span> 和 <span data-tex="inline">L^kX_t=X_{t-k}</span>。进一步定义 AR 多项式 <span data-tex="inline">\phi(L)=1-\phi_1L-\phi_2L^2-\cdots-\phi_pL^p</span>，以及 MA 多项式 <span data-tex="inline">\theta(L)=1+\theta_1L+\theta_2L^2+\cdots+\theta_qL^q</span>。</p><p>于是 ARMA(p,q) 可以紧凑地写成 <span data-tex="inline">\phi(L)X_t=\mu+\theta(L)\varepsilon_t</span>。</p><p>以 AR(1) 为例，<span data-tex="inline">(1-\phi L)X_t=\mu+\varepsilon_t</span>。当 <span data-tex="inline">|\phi|&lt;1</span> 时，</p><div class="math-block" data-tex="display">\begin{aligned}
 (1-\phi L)^{-1}&amp;=\sum_{k=0}^{\infty}\phi^kL^k,\\
 X_t&amp;=\frac{\mu}{1-\phi}+\sum_{k=0}^{\infty}\phi^k\varepsilon_{t-k}.
-\end{aligned}$$</div>
-<p>这说明平稳 AR(1) 可以表示为 MA(∞)：当前值是过去所有冲击的加权和，而且权重按照几何速度衰减。</p>
-<h3 id="1-7-平稳性与相关结构">1.7 平稳性与相关结构</h3>
-<ul>
-<li>若随机过程满足以下条件，则称其为<strong>协方差平稳</strong>，也称弱平稳：
-</li></ul>
-<ol>
-<li>均值不随时间变化；
-</li>
-<li>方差不随时间变化；
-</li>
-<li>两期之间的协方差只依赖时间间隔，而不依赖具体时点。
-</li></ol>
-<p>形式化地，\(\mathbb{E}(X_t)=\mu_X\)、\(\operatorname{Var}(X_t)=\gamma(0)&lt;\infty\)，并且 \(\operatorname{Cov}(X_t,X_{t-k})=\gamma(k)\)。</p>
-<ul>
-<li>若对任意时点、任意正整数和任意平移量，随机向量 \((X_t,X_{t+1},\ldots,X_{t+m})\) 与 \((X_{t+h},X_{t+h+1},\ldots,X_{t+h+m})\) 具有相同的联合分布，则称过程严格平稳。
-</li></ul>
-<p>如果二阶矩存在，严格平稳可以推出协方差平稳；反过来一般不成立。高斯过程中，联合分布由均值和协方差完全确定，因此协方差平稳也会带来严格平稳。</p>
-<h3 id="1-8-自协方差函数与自相关函数">1.8 自协方差函数与自相关函数</h3>
-<p>协方差平稳过程的自协方差函数定义为 \(\gamma(k)=\operatorname{Cov}(X_t,X_{t-k})\)，自相关函数 ACF 定义为 \(\rho(k)=\gamma(k)/\gamma(0)\)。它们满足 \(\gamma(k)=\gamma(-k)\)、\(\rho(k)=\rho(-k)\)、\(\rho(0)=1\) 以及 \(|\rho(k)|\leq 1\)。白噪声的相关结构最简单：\(\gamma(0)=\sigma_\varepsilon^2\)，而当 \(k\neq0\) 时 \(\gamma(k)=0\)。因此白噪声没有线性可预测性，但“不相关”仍不等于“独立”。</p>
-<ul>
-<li>考虑零均值 AR(1)：\(X_t=\phi X_{t-1}+\varepsilon_t\)，其中 \(|\phi|&lt;1\)。利用 MA(∞) 表示，\(X_t=\sum_{j=0}^{\infty}\phi^j\varepsilon_{t-j}\)，可以得到
-</li></ul>
-<div class="math-block">$$\begin{aligned}
+\end{aligned}</div><p>这说明平稳 AR(1) 可以表示为 MA(∞)：当前值是过去所有冲击的加权和，而且权重按照几何速度衰减。</p><h3>1.7 平稳性与相关结构</h3><ul><li>若随机过程满足以下条件，则称其为<strong>协方差平稳</strong>，也称弱平稳：</li></ul><ol><li>均值不随时间变化；</li><li>方差不随时间变化；</li><li>两期之间的协方差只依赖时间间隔，而不依赖具体时点。</li></ol><p>形式化地，<span data-tex="inline">\mathbb{E}(X_t)=\mu_X</span>、<span data-tex="inline">\operatorname{Var}(X_t)=\gamma(0)&lt;\infty</span>，并且 <span data-tex="inline">\operatorname{Cov}(X_t,X_{t-k})=\gamma(k)</span>。</p><ul><li>若对任意时点、任意正整数和任意平移量，随机向量 <span data-tex="inline">(X_t,X_{t+1},\ldots,X_{t+m})</span> 与 <span data-tex="inline">(X_{t+h},X_{t+h+1},\ldots,X_{t+h+m})</span> 具有相同的联合分布，则称过程严格平稳。</li></ul><p>如果二阶矩存在，严格平稳可以推出协方差平稳；反过来一般不成立。高斯过程中，联合分布由均值和协方差完全确定，因此协方差平稳也会带来严格平稳。</p><h3>1.8 自协方差函数与自相关函数</h3><p>协方差平稳过程的自协方差函数定义为 <span data-tex="inline">\gamma(k)=\operatorname{Cov}(X_t,X_{t-k})</span>，自相关函数 ACF 定义为 <span data-tex="inline">\rho(k)=\gamma(k)/\gamma(0)</span>。它们满足 <span data-tex="inline">\gamma(k)=\gamma(-k)</span>、<span data-tex="inline">\rho(k)=\rho(-k)</span>、<span data-tex="inline">\rho(0)=1</span> 以及 <span data-tex="inline">|\rho(k)|\leq 1</span>。白噪声的相关结构最简单：<span data-tex="inline">\gamma(0)=\sigma_\varepsilon^2</span>，而当 <span data-tex="inline">k\neq0</span> 时 <span data-tex="inline">\gamma(k)=0</span>。因此白噪声没有线性可预测性，但“不相关”仍不等于“独立”。</p><ul><li>考虑零均值 AR(1)：<span data-tex="inline">X_t=\phi X_{t-1}+\varepsilon_t</span>，其中 <span data-tex="inline">|\phi|&lt;1</span>。利用 MA(∞) 表示，<span data-tex="inline">X_t=\sum_{j=0}^{\infty}\phi^j\varepsilon_{t-j}</span>，可以得到</li></ul><div class="math-block" data-tex="display">\begin{aligned}
 \gamma(0)
 &amp;=\sigma_\varepsilon^2\sum_{j=0}^{\infty}\phi^{2j}
 =\frac{\sigma_\varepsilon^2}{1-\phi^2},\\
 \gamma(k)&amp;=\phi^{|k|}\gamma(0),\\
 \rho(k)&amp;=\phi^{|k|}.
-\end{aligned}$$</div>
-<p>所以 AR(1) 的 ACF 不截尾，而是按照几何速度拖尾。当参数为负时，ACF 会正负交替地衰减。</p>
-<ul>
-<li>对零均值 AR(p) 模型 \(X_t=\sum_{j=1}^{p}\phi_jX_{t-j}+\varepsilon_t\)，两边分别乘以滞后变量并取期望（Yule-Walker方程），可得：
-</li></ul>
-<div class="math-block">$$\begin{aligned}
+\end{aligned}</div><p>所以 AR(1) 的 ACF 不截尾，而是按照几何速度拖尾。当参数为负时，ACF 会正负交替地衰减。</p><ul><li>对零均值 AR(p) 模型 <span data-tex="inline">X_t=\sum_{j=1}^{p}\phi_jX_{t-j}+\varepsilon_t</span>，两边分别乘以滞后变量并取期望（Yule-Walker方程），可得：</li></ul><div class="math-block" data-tex="display">\begin{aligned}
 \gamma(0)&amp;=\sum_{j=1}^{p}\phi_j\gamma(j)+\sigma_\varepsilon^2,\\
 \gamma(k)&amp;=\sum_{j=1}^{p}\phi_j\gamma(k-j),\qquad k\geq1,\\
 \rho(k)&amp;=\sum_{j=1}^{p}\phi_j\rho(k-j),\qquad k\geq1.
-\end{aligned}$$</div>
-<p>因此 AR(p) 的 ACF 由一个 p 阶齐次差分方程决定，一般表现为指数衰减或阻尼振荡。</p>
-<ul>
-<li>对 MA(q) 模型 \(X_t=\sum_{j=0}^{q}\theta_j\varepsilon_{t-j}\)，其自协方差为
-</li></ul>
-<div class="math-block">$$\gamma(k)=
+\end{aligned}</div><p>因此 AR(p) 的 ACF 由一个 p 阶齐次差分方程决定，一般表现为指数衰减或阻尼振荡。</p><ul><li>对 MA(q) 模型 <span data-tex="inline">X_t=\sum_{j=0}^{q}\theta_j\varepsilon_{t-j}</span>，其自协方差为</li></ul><div class="math-block" data-tex="display">\gamma(k)=
 \begin{cases}
 \sigma_\varepsilon^2\displaystyle\sum_{j=0}^{q-k}\theta_j\theta_{j+k},
 &amp;0\leq k\leq q,\\
 0,&amp;k&gt;q.
-\end{cases}$$</div>
-<p>所以 MA(q) 的 ACF 在 q 阶后截尾。任何有限阶 MA 过程都是协方差平稳的。</p>
-<ul>
-<li>ARMA(p,q) 在前 q 阶的自协方差同时受到 AR 和 MA 参数影响；当 \(k&gt;q\) 时，自协方差满足 AR 部分决定的递推式 \(\gamma(k)=\sum_{j=1}^{p}\phi_j\gamma(k-j)\)。因此：
-</li>
-<li>AR(p)：ACF 拖尾，PACF 在 p 阶后截尾；
-<ul>
-<li>MA(q)：ACF 在 q 阶后截尾，PACF 拖尾；
-</li>
-<li>ARMA(p,q)：ACF 与 PACF 通常都拖尾。
-</li></ul>
-</li>
-<li>样本自相关估计为
-</li></ul>
-<div class="math-block">$$\widehat{\rho}(k)
+\end{cases}</div><p>所以 MA(q) 的 ACF 在 q 阶后截尾。任何有限阶 MA 过程都是协方差平稳的。</p><ul><li>ARMA(p,q) 在前 q 阶的自协方差同时受到 AR 和 MA 参数影响；当 <span data-tex="inline">k&gt;q</span> 时，自协方差满足 AR 部分决定的递推式 <span data-tex="inline">\gamma(k)=\sum_{j=1}^{p}\phi_j\gamma(k-j)</span>。因此：<ul><li>AR(p)：ACF 拖尾，PACF 在 p 阶后截尾；</li><li>MA(q)：ACF 在 q 阶后截尾，PACF 拖尾；</li><li>ARMA(p,q)：ACF 与 PACF 通常都拖尾。</li></ul></li><li>样本自相关估计为</li></ul><div class="math-block" data-tex="display">\widehat{\rho}(k)
 =
 \frac{
 \sum_{t=k+1}^{T}
@@ -136,37 +70,9 @@ X_t&amp;=\frac{\mu}{1-\phi}+\sum_{k=0}^{\infty}\phi^k\varepsilon_{t-k}.
 }{
 \sum_{t=1}^{T}
 (X_t-\overline{X})^2
-}.$$</div>
-<p>对于白噪声，大样本下单个样本自相关大致落在 \(\pm1.96/\sqrt{T}\) 范围内。这个区间只适合逐阶观察，同时检查多个滞后时还应进行联合检验。</p>
-<h3 id="1-9-非平稳过程-arima-与长记忆">1.9 非平稳过程、ARIMA 与长记忆</h3>
-<ul>
-<li><strong>随机游走</strong>
-</li></ul>
-<p>随机游走定义为 \(Y_t=Y_{t-1}+\varepsilon_t\)。反复代入可得 \(Y_t=Y_0+\sum_{j=1}^{t}\varepsilon_j\)，因此 \(\operatorname{Var}(Y_t)=\operatorname{Var}(Y_0)+t\sigma_\varepsilon^2\)。方差随时间增长，所以随机游走不是协方差平稳过程。但一阶差分 \(\Delta Y_t=Y_t-Y_{t-1}=\varepsilon_t\) 是平稳的。</p>
-<ul>
-<li><strong>ARIMA 模型</strong>
-</li></ul>
-<p>若经过 d 次差分后成为 ARMA(p,q)，则原过程服从 ARIMA(p,d,q)：\(\phi(L)(1-L)^dX_t=\theta(L)\varepsilon_t\)。</p>
-<ul>
-<li><strong>ARFIMA 与长记忆</strong>
-</li></ul>
-<p>当差分阶数允许为非整数时，得到 ARFIMA 模型。分数差分算子通过二项式展开定义：</p>
-<div class="math-block">$$(1-L)^d
+}.</div><p>对于白噪声，大样本下单个样本自相关大致落在 <span data-tex="inline">\pm1.96/\sqrt{T}</span> 范围内。这个区间只适合逐阶观察，同时检查多个滞后时还应进行联合检验。</p><h3>1.9 非平稳过程、ARIMA 与长记忆</h3><ul><li><strong>随机游走</strong></li></ul><p>随机游走定义为 <span data-tex="inline">Y_t=Y_{t-1}+\varepsilon_t</span>。反复代入可得 <span data-tex="inline">Y_t=Y_0+\sum_{j=1}^{t}\varepsilon_j</span>，因此 <span data-tex="inline">\operatorname{Var}(Y_t)=\operatorname{Var}(Y_0)+t\sigma_\varepsilon^2</span>。方差随时间增长，所以随机游走不是协方差平稳过程。但一阶差分 <span data-tex="inline">\Delta Y_t=Y_t-Y_{t-1}=\varepsilon_t</span> 是平稳的。</p><ul><li><strong>ARIMA 模型</strong></li></ul><p>若经过 d 次差分后成为 ARMA(p,q)，则原过程服从 ARIMA(p,d,q)：<span data-tex="inline">\phi(L)(1-L)^dX_t=\theta(L)\varepsilon_t</span>。</p><ul><li><strong>ARFIMA 与长记忆</strong></li></ul><p>当差分阶数允许为非整数时，得到 ARFIMA 模型。分数差分算子通过二项式展开定义：</p><div class="math-block" data-tex="display">(1-L)^d
 =1-dL+\frac{d(d-1)}{2!}L^2
--\frac{d(d-1)(d-2)}{3!}L^3+\cdots.$$</div>
-<p>当 \(-\frac{1}{2}&lt;d&lt;\frac{1}{2}\) 时，过程可以保持平稳；当 \(0&lt;d&lt;\frac{1}{2}\) 时，自相关以很慢的速度衰减，表现为长记忆。长记忆过程通常满足 \(\sum_{k=0}^{\infty}|\rho(k)|=\infty\)，而短记忆过程的自相关绝对可和。</p>
-<h3 id="1-10-因果表示与可逆性">1.10 因果表示与可逆性</h3>
-<h3 id="ar-模型的因果表示">AR 模型的因果表示</h3>
-<ul>
-<li>如果 AR 多项式的根都在单位圆外，则 \(\phi(L)^{-1}\) 可以展开为收敛的幂级数，因此 \(X_t=\phi(L)^{-1}\theta(L)\varepsilon_t=\sum_{j=0}^{\infty}\psi_j\varepsilon_{t-j}\)。这通常称为因果表示：当前值只依赖当前和过去的冲击，不依赖未来冲击。
-</li>
-<li>以 MA(1) 为例，\(X_t=\varepsilon_t+\theta\varepsilon_{t-1}\)。若 \(|\theta|&lt;1\)，则 \(\varepsilon_t=(1+\theta L)^{-1}X_t=X_t-\theta X_{t-1}+\theta^2X_{t-2}-\cdots\)。一般 MA(q) 可逆的充分必要条件是 \(\theta(z)=1+\theta_1z+\cdots+\theta_qz^q=0\) 的所有根都位于单位圆外。
-</li>
-<li>对因果 ARMA 模型 \(\phi(L)X_t=\theta(L)\varepsilon_t\)，可以写成 \(X_t=\psi(L)\varepsilon_t\)，其中 \(\psi(L)=\theta(L)/\phi(L)=\sum_{j=0}^{\infty}\psi_jL^j\)。系数 \(\psi_j\) 就是 j 期脉冲响应，表示 t 期一个单位冲击对 \(X_{t+j}\) 的影响。脉冲响应把抽象参数转化为动态影响路径，因此在经济解释和政策分析中通常比单个系数更直观。
-</li></ul>
-<h3 id="1-11-最佳线性预测与偏自相关">1.11 最佳线性预测与偏自相关</h3>
-<p>用最近 k 期信息线性预测当前值：\(\widehat{X}_t=\beta_1X_{t-1}+\cdots+\beta_kX_{t-k}\)。最优系数通过最小化均方预测误差得到： \(\beta^*=\arg\min_{\beta}\mathbb{E}\left[\left(X_t-\sum_{j=1}^{k}\beta_jX_{t-j}\right)^2\right]\)。一阶条件意味着预测误差与所有解释变量正交。记</p>
-<div class="math-block">$$\Gamma_k=
+-\frac{d(d-1)(d-2)}{3!}L^3+\cdots.</div><p>当 <span data-tex="inline">-\frac{1}{2}&lt;d&lt;\frac{1}{2}</span> 时，过程可以保持平稳；当 <span data-tex="inline">0&lt;d&lt;\frac{1}{2}</span> 时，自相关以很慢的速度衰减，表现为长记忆。长记忆过程通常满足 <span data-tex="inline">\sum_{k=0}^{\infty}|\rho(k)|=\infty</span>，而短记忆过程的自相关绝对可和。</p><h3>1.10 因果表示与可逆性</h3><h3>AR 模型的因果表示</h3><ul><li>如果 AR 多项式的根都在单位圆外，则 <span data-tex="inline">\phi(L)^{-1}</span> 可以展开为收敛的幂级数，因此 <span data-tex="inline">X_t=\phi(L)^{-1}\theta(L)\varepsilon_t=\sum_{j=0}^{\infty}\psi_j\varepsilon_{t-j}</span>。这通常称为因果表示：当前值只依赖当前和过去的冲击，不依赖未来冲击。</li><li>以 MA(1) 为例，<span data-tex="inline">X_t=\varepsilon_t+\theta\varepsilon_{t-1}</span>。若 <span data-tex="inline">|\theta|&lt;1</span>，则 <span data-tex="inline">\varepsilon_t=(1+\theta L)^{-1}X_t=X_t-\theta X_{t-1}+\theta^2X_{t-2}-\cdots</span>。一般 MA(q) 可逆的充分必要条件是 <span data-tex="inline">\theta(z)=1+\theta_1z+\cdots+\theta_qz^q=0</span> 的所有根都位于单位圆外。</li><li>对因果 ARMA 模型 <span data-tex="inline">\phi(L)X_t=\theta(L)\varepsilon_t</span>，可以写成 <span data-tex="inline">X_t=\psi(L)\varepsilon_t</span>，其中 <span data-tex="inline">\psi(L)=\theta(L)/\phi(L)=\sum_{j=0}^{\infty}\psi_jL^j</span>。系数 <span data-tex="inline">\psi_j</span> 就是 j 期脉冲响应，表示 t 期一个单位冲击对 <span data-tex="inline">X_{t+j}</span> 的影响。脉冲响应把抽象参数转化为动态影响路径，因此在经济解释和政策分析中通常比单个系数更直观。</li></ul><h3>1.11 最佳线性预测与偏自相关</h3><p>用最近 k 期信息线性预测当前值：<span data-tex="inline">\widehat{X}_t=\beta_1X_{t-1}+\cdots+\beta_kX_{t-k}</span>。最优系数通过最小化均方预测误差得到： <span data-tex="inline">\beta^*=\arg\min_{\beta}\mathbb{E}\left[\left(X_t-\sum_{j=1}^{k}\beta_jX_{t-j}\right)^2\right]</span>。一阶条件意味着预测误差与所有解释变量正交。记</p><div class="math-block" data-tex="display">\Gamma_k=
 \begin{pmatrix}
 \gamma(0)&amp;\gamma(1)&amp;\cdots&amp;\gamma(k-1)\\
 \gamma(1)&amp;\gamma(0)&amp;\cdots&amp;\gamma(k-2)\\
@@ -180,106 +86,30 @@ X_t&amp;=\frac{\mu}{1-\phi}+\sum_{k=0}^{\infty}\phi^k\varepsilon_{t-k}.
 \gamma(2)\\
 \vdots\\
 \gamma(k)
-\end{pmatrix}.$$</div>
-<p>则 \(\beta^*=\Gamma_k^{-1}\gamma_k\)。</p>
-<p>k 阶偏自相关系数等于上述回归中最后一个系数，即 \(\rho^*(k)=\beta_k^*\)。它衡量在控制 \(X_{t-1},\ldots,X_{t-k+1}\) 之后，\(X_t\) 与 \(X_{t-k}\) 之间剩余的线性关系。</p>
-<p>对 AR(p)，当加入前 p 个滞后后，更远滞后不再提供额外线性解释，因此 \(\rho^*(k)=0\)，其中 \(k&gt;p\)。对可逆 MA(q)，其 AR 表示通常是无限阶的，因此 PACF 一般拖尾。</p>
-<h3 id="1-12-自协方差生成函数与频域分析">1.12 自协方差生成函数与频域分析</h3>
-<p>定义自协方差生成函数 AGF：\(g(z)=\sum_{k=-\infty}^{\infty}\gamma(k)z^k\)。对白噪声，\(g(z)=\sigma_\varepsilon^2\)；对MA(q)，\(g(z)=\theta(z)\theta(z^{-1})\sigma_\varepsilon^2\)；对 ARMA(p,q)，\(g(z)=\theta(z)\theta(z^{-1})\sigma_\varepsilon^2/[\phi(z)\phi(z^{-1})]\)。</p>
-<p>AGF 把整条自协方差序列压缩成一个函数，适合处理线性滤波和 ARMA 模型。</p>
-<h3 id="1-13-谱函数">1.13 谱函数</h3>
-<p>谱函数是自协方差函数的傅里叶变换：</p>
-<div class="math-block">$$\begin{aligned}
+\end{pmatrix}.</div><p>则 <span data-tex="inline">\beta^*=\Gamma_k^{-1}\gamma_k</span>。</p><p>k 阶偏自相关系数等于上述回归中最后一个系数，即 <span data-tex="inline">\rho^*(k)=\beta_k^*</span>。它衡量在控制 <span data-tex="inline">X_{t-1},\ldots,X_{t-k+1}</span> 之后，<span data-tex="inline">X_t</span> 与 <span data-tex="inline">X_{t-k}</span> 之间剩余的线性关系。</p><p>对 AR(p)，当加入前 p 个滞后后，更远滞后不再提供额外线性解释，因此 <span data-tex="inline">\rho^*(k)=0</span>，其中 <span data-tex="inline">k&gt;p</span>。对可逆 MA(q)，其 AR 表示通常是无限阶的，因此 PACF 一般拖尾。</p><h3>1.12 自协方差生成函数与频域分析</h3><p>定义自协方差生成函数 AGF：<span data-tex="inline">g(z)=\sum_{k=-\infty}^{\infty}\gamma(k)z^k</span>。对白噪声，<span data-tex="inline">g(z)=\sigma_\varepsilon^2</span>；对MA(q)，<span data-tex="inline">g(z)=\theta(z)\theta(z^{-1})\sigma_\varepsilon^2</span>；对 ARMA(p,q)，<span data-tex="inline">g(z)=\theta(z)\theta(z^{-1})\sigma_\varepsilon^2/[\phi(z)\phi(z^{-1})]</span>。</p><p>AGF 把整条自协方差序列压缩成一个函数，适合处理线性滤波和 ARMA 模型。</p><h3>1.13 谱函数</h3><p>谱函数是自协方差函数的傅里叶变换：</p><div class="math-block" data-tex="display">\begin{aligned}
 S(\omega)
 &amp;=\frac{1}{2\pi}\sum_{k=-\infty}^{\infty}\gamma(k)e^{-ik\omega}\\
 &amp;=\frac{1}{2\pi}
 \left[
 \gamma(0)+2\sum_{k=1}^{\infty}\gamma(k)\cos(k\omega)
 \right].
-\end{aligned}$$</div>
-<p>逆变换及方差分解为</p>
-<div class="math-block">$$\gamma(k)=\int_{-\pi}^{\pi}e^{ik\omega}S(\omega)\,d\omega,
+\end{aligned}</div><p>逆变换及方差分解为</p><div class="math-block" data-tex="display">\gamma(k)=\int_{-\pi}^{\pi}e^{ik\omega}S(\omega)\,d\omega,
 \qquad
-\gamma(0)=\int_{-\pi}^{\pi}S(\omega)\,d\omega.$$</div>
-<p>时域中的自协方差与频域中的谱函数是一一对应的，两种分析方式在信息上等价。标准化后得到谱密度 \(f(\omega)=S(\omega)/\gamma(0)\)，并满足 \(\int_{-\pi}^{\pi}f(\omega)\,d\omega=1\)。</p>
-<ul>
-<li>白噪声的谱为常数 \(S(\omega)=\sigma_\varepsilon^2/(2\pi)\)，表示所有频率对方差的贡献相同。
-</li>
-<li>ARMA(p,q) 的谱为
-</li></ul>
-<div class="math-block">$$S(\omega)
+\gamma(0)=\int_{-\pi}^{\pi}S(\omega)\,d\omega.</div><p>时域中的自协方差与频域中的谱函数是一一对应的，两种分析方式在信息上等价。标准化后得到谱密度 <span data-tex="inline">f(\omega)=S(\omega)/\gamma(0)</span>，并满足 <span data-tex="inline">\int_{-\pi}^{\pi}f(\omega)\,d\omega=1</span>。</p><ul><li>白噪声的谱为常数 <span data-tex="inline">S(\omega)=\sigma_\varepsilon^2/(2\pi)</span>，表示所有频率对方差的贡献相同。</li><li>ARMA(p,q) 的谱为</li></ul><div class="math-block" data-tex="display">S(\omega)
 =\frac{\sigma_\varepsilon^2}{2\pi}
 \frac{\left|\theta(e^{-i\omega})\right|^2}
-{\left|\phi(e^{-i\omega})\right|^2}.$$</div>
-<ul>
-<li>AR(1)，\(S(\omega)=\frac{\sigma_\varepsilon^2}{2\pi}[1+\phi^2-2\phi\cos\omega]^{-1}\)。当参数为正且接近 1 时，低频附近的谱较高，说明序列变化缓慢、持续性强。
-</li>
-<li>MA(1)，\(S(\omega)=\frac{\sigma_\varepsilon^2}{2\pi}(1+\theta^2+2\theta\cos\omega)\)。
-</li></ul>
-<h3 id="1-14-wold-分解定理">1.14 Wold 分解定理</h3>
-<p>Wold 分解定理指出，任何零均值协方差平稳过程都可以写成\(X_t=X_t^{(d)}+\sum_{j=0}^{\infty}\psi_j\varepsilon_{t-j}\)，其中：</p>
-<ul>
-<li>确定性部分 \(X_t^{(d)}\) 可以由过去信息完全预测；
-</li>
-<li>创新项 \(\varepsilon_t\) 是白噪声；
-</li>
-<li>随机部分的系数平方可和，即 \(\sum_{j=0}^{\infty}\psi_j^2&lt;\infty\)。
-</li></ul>
-<p>Wold 分解说明，MA(∞) 不是少数特殊模型，而是平稳随机过程的一般表示。ARMA 模型的价值在于用有限数量的参数近似这个无限阶表示。</p>
-<h3 id="1-15-估计-定阶与诊断">1.15 估计、定阶与诊断</h3>
-<ul>
-<li>AR(p) 可以直接通过最小二乘估计：
-</li></ul>
-<div class="math-block">$$\min_{\mu,\phi_1,\ldots,\phi_p}
+{\left|\phi(e^{-i\omega})\right|^2}.</div><ul><li>AR(1)，<span data-tex="inline">S(\omega)=\frac{\sigma_\varepsilon^2}{2\pi}[1+\phi^2-2\phi\cos\omega]^{-1}</span>。当参数为正且接近 1 时，低频附近的谱较高，说明序列变化缓慢、持续性强。</li><li>MA(1)，<span data-tex="inline">S(\omega)=\frac{\sigma_\varepsilon^2}{2\pi}(1+\theta^2+2\theta\cos\omega)</span>。</li></ul><h3>1.14 Wold 分解定理</h3><p>Wold 分解定理指出，任何零均值协方差平稳过程都可以写成<span data-tex="inline">X_t=X_t^{(d)}+\sum_{j=0}^{\infty}\psi_j\varepsilon_{t-j}</span>，其中：</p><ul><li>确定性部分 <span data-tex="inline">X_t^{(d)}</span> 可以由过去信息完全预测；</li><li>创新项 <span data-tex="inline">\varepsilon_t</span> 是白噪声；</li><li>随机部分的系数平方可和，即 <span data-tex="inline">\sum_{j=0}^{\infty}\psi_j^2&lt;\infty</span>。</li></ul><p>Wold 分解说明，MA(∞) 不是少数特殊模型，而是平稳随机过程的一般表示。ARMA 模型的价值在于用有限数量的参数近似这个无限阶表示。</p><h3>1.15 估计、定阶与诊断</h3><ul><li>AR(p) 可以直接通过最小二乘估计：</li></ul><div class="math-block" data-tex="display">\min_{\mu,\phi_1,\ldots,\phi_p}
 \sum_{t=p+1}^{T}
 \left(
 X_t-\mu-\sum_{j=1}^{p}\phi_jX_{t-j}
-\right)^2.$$</div>
-<p>如果误差服从正态分布，条件最大似然估计与最小二乘估计一致。</p>
-<ul>
-<li>增加滞后阶数通常会降低残差平方和，但会提高模型复杂度。常见信息准则为
-</li></ul>
-<div class="math-block">$$\begin{aligned}
+\right)^2.</div><p>如果误差服从正态分布，条件最大似然估计与最小二乘估计一致。</p><ul><li>增加滞后阶数通常会降低残差平方和，但会提高模型复杂度。常见信息准则为</li></ul><div class="math-block" data-tex="display">\begin{aligned}
 AIC(p)&amp;=\log\widehat{\sigma}_p^2+\frac{2p}{T},\\
 BIC(p)&amp;=\log\widehat{\sigma}_p^2+\frac{p\log T}{T},\\
 HQIC(p)&amp;=\log\widehat{\sigma}_p^2+\frac{2p\log\log T}{T}.
-\end{aligned}$$</div>
-<p>选择使信息准则最小的阶数。BIC 的复杂度惩罚更强，通常偏向更简洁的模型；AIC 更关注预测表现，可能选择较大的阶数。</p>
-<ul>
-<li>将 ARMA 写成 \(X_t=z_t^\top\beta+u_t\)，其中 \(u_t=\varepsilon_t+\theta_1\varepsilon_{t-1}+\cdots+\theta_q\varepsilon_{t-q}\)，会出现两个问题：
-</li></ul>
-<ol>
-<li>复合误差 \(u_t\) 存在序列相关；
-<ol>
-<li>过去的创新 \(\varepsilon_{t-j}\) 不可直接观测。
-</li></ol>
-</li></ol>
-<p>因此 ARMA 通常采用<strong>非线性最小二乘、条件最大似然或精确最大似然估计</strong>。</p>
-<h3 id="1-16-box-pierce-与-ljung-box-检验">1.16 Box-Pierce 与 Ljung-Box 检验</h3>
-<p>要联合检验 \(H_0:\rho(1)=\rho(2)=\cdots=\rho(m)=0\)，可以使用</p>
-<div class="math-block">$$Q_{BP}=T\sum_{k=1}^{m}\widehat{\rho}(k)^2,
+\end{aligned}</div><p>选择使信息准则最小的阶数。BIC 的复杂度惩罚更强，通常偏向更简洁的模型；AIC 更关注预测表现，可能选择较大的阶数。</p><ul><li>将 ARMA 写成 <span data-tex="inline">X_t=z_t^\top\beta+u_t</span>，其中 <span data-tex="inline">u_t=\varepsilon_t+\theta_1\varepsilon_{t-1}+\cdots+\theta_q\varepsilon_{t-q}</span>，会出现两个问题：<ol><li>复合误差 <span data-tex="inline">u_t</span> 存在序列相关；</li><li>过去的创新 <span data-tex="inline">\varepsilon_{t-j}</span> 不可直接观测。</li></ol></li></ul><p>因此 ARMA 通常采用<strong>非线性最小二乘、条件最大似然或精确最大似然估计</strong>。</p><h3>1.16 Box-Pierce 与 Ljung-Box 检验</h3><p>要联合检验 <span data-tex="inline">H_0:\rho(1)=\rho(2)=\cdots=\rho(m)=0</span>，可以使用</p><div class="math-block" data-tex="display">Q_{BP}=T\sum_{k=1}^{m}\widehat{\rho}(k)^2,
 \qquad
 Q_{LB}=T(T+2)\sum_{k=1}^{m}
-\frac{\widehat{\rho}(k)^2}{T-k}.$$</div>
-<p>在原假设下，它们渐近服从卡方分布。对已估计的 ARMA(p,q) 残差，实践中常以 \(m-p-q\) 作为近似自由度。若拒绝原假设，说明残差仍保留可预测结构，当前模型尚未充分提取时间依赖。</p>
-<h3 id="模型识别的整体逻辑">模型识别的整体逻辑</h3>
-<p>对一条实际时间序列，可以按照以下顺序思考：</p>
-<ol>
-<li>画出原序列，检查趋势、结构突变、波动聚集和季节性；
-</li>
-<li>判断是否需要取对数、去趋势或差分；
-</li>
-<li>观察 ACF 与 PACF，提出少量候选 ARMA 模型；
-</li>
-<li>用 AIC、BIC 或 HQIC 比较候选模型；
-</li>
-<li>检查参数显著性、平稳性与可逆性；
-</li>
-<li>对残差进行相关图和 Ljung-Box 检验；
-</li>
-<li>在诊断通过后，再解释脉冲响应、进行预测或分析频谱。
-</li></ol>
-</div>
+\frac{\widehat{\rho}(k)^2}{T-k}.</div><p>在原假设下，它们渐近服从卡方分布。对已估计的 ARMA(p,q) 残差，实践中常以 <span data-tex="inline">m-p-q</span> 作为近似自由度。若拒绝原假设，说明残差仍保留可预测结构，当前模型尚未充分提取时间依赖。</p><h3>模型识别的整体逻辑</h3><p>对一条实际时间序列，可以按照以下顺序思考：</p><ol><li>画出原序列，检查趋势、结构突变、波动聚集和季节性；</li><li>判断是否需要取对数、去趋势或差分；</li><li>观察 ACF 与 PACF，提出少量候选 ARMA 模型；</li><li>用 AIC、BIC 或 HQIC 比较候选模型；</li><li>检查参数显著性、平稳性与可逆性；</li><li>对残差进行相关图和 Ljung-Box 检验；</li><li>在诊断通过后，再解释脉冲响应、进行预测或分析频谱。</li></ol></div>
     <nav class="chapter-pagination" aria-label="相邻章节"> <a href="时间序列分析.chapter-2.html">Lecture 2 渐近理论 →</a></nav></article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">
