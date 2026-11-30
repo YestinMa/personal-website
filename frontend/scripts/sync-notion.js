@@ -835,7 +835,17 @@ function buildArticleHtml(meta, markdownBody, nativeBody) {
   const title = escapeHtml(meta.title);
   const category = escapeHtml(meta.category || meta.kind);
   const date = escapeHtml(meta.date || "");
-  const tags = [...new Set(meta.tags || [])].filter((tag) => tag.toLowerCase() !== (meta.category || meta.kind || "").toLowerCase()).map((tag) => `<span>${escapeHtml(tag)}</span>`).join("");
+  const categoryKey = (meta.category || meta.kind || "").toLowerCase();
+  const tags = [...new Set(meta.tags || [])]
+    .filter((tag) => tag.toLowerCase() !== categoryKey && !(isNote && tag.toLowerCase() === "notes"))
+    .map((tag) => `<span>${escapeHtml(tag)}</span>`).join("");
+  const articlePath = isNote
+    ? `<nav class="article-breadcrumb" aria-label="面包屑导航">
+        <a href="../notes-blogs.html">Notes &amp; Blogs</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">${title}</span>
+      </nav>`
+    : '<a class="article-back" href="../notes-blogs.html">← Notes &amp; Blogs</a>';
   const mathStylesheet = hasMath
     ? '  <link rel="stylesheet" href="../css/vendor/katex-0.16.11/katex.min.css">'
     : "";
@@ -847,7 +857,7 @@ function buildArticleHtml(meta, markdownBody, nativeBody) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="${escapeHtml(meta.title)}">
   <title>${title} — Yuyao Ma</title>
-  <link rel="stylesheet" href="../css/style.css?v=2.1.3">
+  <link rel="stylesheet" href="../css/style.css?v=2.1.4">
 ${mathStylesheet}
 </head>
 <body class="article-page${isNote ? " article-notes-page" : ""}">
@@ -866,7 +876,7 @@ ${mathStylesheet}
   </header>
 
   <main class="article-layout">
-    <aside class="article-nav article-side-nav" aria-label="All notes">
+    <aside class="article-nav article-side-nav article-library" aria-label="All notes">
       <h2>All Notes</h2>
       <ol data-note-list></ol>
     </aside>
@@ -876,16 +886,16 @@ ${mathStylesheet}
         <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
         <details><summary>${tocLabel}</summary><ol class="article-nav" data-toc-list></ol></details>
       </div>
-      <a class="article-back" href="../notes-blogs.html">← Notes &amp; Blogs</a>
+      ${articlePath}
       <h1 class="article-title">${title}</h1>
       <div class="article-meta">
-        <span>${isNote ? "笔记" : escapeHtml(meta.kind)}</span><span>${date}</span><span>${category}</span>
-        <span class="article-tags">${tags}</span>
+        <span>${isNote ? "笔记" : escapeHtml(meta.kind)}</span><span>${date}</span><span>${category}</span>${tags ? `
+        <span class="article-tags">${tags}</span>` : ""}
       </div>
       <div class="article-content">${articleHtml}</div>
     </article>
 
-    <aside class="article-nav article-side-nav" aria-label="${tocLabel}">
+    <aside class="article-nav article-side-nav article-outline" aria-label="${tocLabel}">
       <h2>${tocLabel}</h2>
       <ol data-toc-list></ol>
     </aside>
@@ -898,7 +908,7 @@ ${mathStylesheet}
   </footer>
 
   <script src="../js/main.js?v=2.3.0"></script>
-  <script src="../js/article.js?v=2.5.2"></script>
+  <script src="../js/article.js?v=2.5.3"></script>
 ${
     hasCode
       ? `<script defer data-manual src="../js/vendor/prism-1.30.0/prism-core.min.js"></script>

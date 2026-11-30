@@ -119,12 +119,44 @@ function readHashId() {
   }
 }
 
+function trackNoteLocation(entries) {
+  const linksById = new Map();
+  document.querySelectorAll("[data-toc-list] a[data-heading-id], [data-chapter-links] a[data-heading-id]").forEach((link) => {
+    const id = link.dataset.headingId;
+    if (!linksById.has(id)) linksById.set(id, []);
+    linksById.get(id).push(link);
+  });
+  const sections = entries.filter(({ id }) => linksById.has(id));
+  if (!sections.length) return;
+
+  // 以阅读线之前最后一个目录标题为当前位置；正文中的隐藏层级不改变高亮。
+  let currentId;
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const readingLine = atBottom ? window.innerHeight : Math.min(160, window.innerHeight * 0.22);
+    const id = (sections.findLast(({ heading }) => heading.getBoundingClientRect().top <= readingLine) || sections[0]).id;
+    if (id === currentId) return;
+    linksById.get(currentId)?.forEach((link) => link.removeAttribute("aria-current"));
+    linksById.get(id).forEach((link) => link.setAttribute("aria-current", "location"));
+    currentId = id;
+  };
+  const schedule = () => {
+    if (!frame) frame = window.requestAnimationFrame(update);
+  };
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  window.addEventListener("hashchange", schedule);
+  update();
+}
+
 function populateArticleNavigation() {
   const { entries, headings, rootLevel } = collectHeadingEntries();
+  const isNote = document.body.classList.contains("article-notes-page");
   if(document.body.dataset.noteFile){
     const sections=entries.filter(e=>e.level===rootLevel+1);
     document.querySelectorAll("[data-chapter-links] a[aria-current=page]").forEach(link=>{
-      link.classList.add("is-active");
       if(!sections.length)return;
       const ol=document.createElement("ol");ol.className="toc-children";
       ol.append(...sections.map(e=>createNavItem(createTocLink(e,rootLevel),"toc-level-2")));
@@ -133,7 +165,7 @@ function populateArticleNavigation() {
     addConstructionPlaceholder(document.querySelector(".article-content"));
   }
   if (!entries.length) {
-    if (document.body.classList.contains("article-notes-page")) {
+    if (isNote) {
       const content = document.querySelector(".article-content");
       if (content) addConstructionPlaceholder(content);
     }
@@ -145,12 +177,14 @@ function populateArticleNavigation() {
     return;
   }
 
-  if (document.body.classList.contains("article-notes-page")) {
+  if (isNote) {
     // 笔记目录只展示章节与其下一层知识点，三级标题仍保留正文锚点。
     populateHierarchicalToc(entries.filter((entry) => entry.level <= rootLevel + 1), rootLevel);
-  } else {
-    populateFlatToc(entries, rootLevel);
+    if (location.hash) document.getElementById(readHashId())?.scrollIntoView({ behavior: "instant" });
+    trackNoteLocation(entries);
+    return;
   }
+  populateFlatToc(entries, rootLevel);
   if (location.hash) document.getElementById(readHashId())?.scrollIntoView();
   if (!("IntersectionObserver" in window)) return;
   const observer = new IntersectionObserver((observedEntries) => {
