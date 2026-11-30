@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="机器学习的数学原理">
   <title>机器学习的数学原理 — Yuyao Ma</title>
-  <link rel="stylesheet" href="../css/style.css?v=2.1.3">
+  <link rel="stylesheet" href="../css/style.css?v=2.1.4">
   <link rel="stylesheet" href="../css/vendor/katex-0.16.11/katex.min.css">
 <script>if(location.hash){try{const f=new Map([["二-线性回归","机器学习的数学原理.chapter-2.html"],["最小二乘法","机器学习的数学原理.chapter-2.html"],["噪声为高斯分布的-mle","机器学习的数学原理.chapter-2.html"],["权重先验也为高斯分布的-map","机器学习的数学原理.chapter-2.html"],["正则化","机器学习的数学原理.chapter-2.html"],["l1-lasso","机器学习的数学原理.chapter-2.html"],["l2-ridge","机器学习的数学原理.chapter-2.html"],["小结-2","机器学习的数学原理.chapter-2.html"],["三-线性分类","机器学习的数学原理.chapter-3.html"],["两分类-硬分类-感知机算法","机器学习的数学原理.chapter-3.html"],["两分类-硬分类-线性判别分析-lda","机器学习的数学原理.chapter-3.html"],["两分类-软分类-概率判别模型-logistic-回归","机器学习的数学原理.chapter-3.html"],["两分类-软分类-概率生成模型-高斯判别分析-gda","机器学习的数学原理.chapter-3.html"],["两分类-软分类-概率生成模型-朴素贝叶斯","机器学习的数学原理.chapter-3.html"],["小结-3","机器学习的数学原理.chapter-3.html"],["四-降维","机器学习的数学原理.chapter-4.html"],["线性降维-主成分分析-pca","机器学习的数学原理.chapter-4.html"],["损失函数","机器学习的数学原理.chapter-4.html"],["svd-与-pcoa","机器学习的数学原理.chapter-4.html"],["p-pca","机器学习的数学原理.chapter-4.html"],["小结-4","机器学习的数学原理.chapter-4.html"],["五-支持向量机","机器学习的数学原理.chapter-5.html"],["约束优化问题","机器学习的数学原理.chapter-5.html"],["hard-margin-svm","机器学习的数学原理.chapter-5.html"],["soft-margin-svm","机器学习的数学原理.chapter-5.html"],["kernel-method","机器学习的数学原理.chapter-5.html"],["小结-5","机器学习的数学原理.chapter-5.html"]]).get(decodeURIComponent(location.hash.slice(1)));if(f)location.replace(f+location.hash)}catch{}}</script></head>
 <body data-note-file="机器学习的数学原理.html" class="article-page article-notes-page">
@@ -24,7 +24,7 @@
   </header>
 
   <main class="article-layout">
-    <aside class="article-nav article-side-nav" aria-label="All notes">
+    <aside class="article-nav article-side-nav article-library" aria-label="All notes">
       <h2>All Notes</h2>
       <ol data-note-list></ol>
     </aside>
@@ -34,11 +34,14 @@
         <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
         <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="机器学习的数学原理.html" aria-current="page">一、引入</a></li><li><a href="机器学习的数学原理.chapter-2.html">二、线性回归</a></li><li><a href="机器学习的数学原理.chapter-3.html">三、线性分类</a></li><li><a href="机器学习的数学原理.chapter-4.html">四、降维</a></li><li><a href="机器学习的数学原理.chapter-5.html">五、支持向量机</a></li></ol></details>
       </div>
-      <a class="article-back" href="../notes-blogs.html">← Notes &amp; Blogs</a>
+      <nav class="article-breadcrumb" aria-label="面包屑导航">
+        <a href="../notes-blogs.html">Notes &amp; Blogs</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">机器学习的数学原理</span>
+      </nav>
       <h1 class="article-title">机器学习的数学原理</h1>
       <div class="article-meta">
         <span>笔记</span><span>2025-08-31</span><span>study</span>
-        <span class="article-tags"><span>notes</span></span>
       </div>
       <div class="article-content"><h1 id="一-引入">一、引入</h1>
 <p>对概率的诠释有两大学派，一种是频率派，另一种是贝叶斯派。后面我们对观测集采用下面记号：</p>
@@ -208,7 +211,7 @@ Cov(x,y)&amp;=\mathbb{E}[(x-\mu)(Ax-A\mu+\epsilon)^T]\\
 </div>
     <nav class="chapter-pagination" aria-label="相邻章节"> <a href="机器学习的数学原理.chapter-2.html">二、线性回归 →</a></nav></article>
 
-    <aside class="article-nav article-side-nav" aria-label="Chapters">
+    <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">
       <h2>Chapters</h2>
       <ol data-chapter-links><li><a href="机器学习的数学原理.html" aria-current="page">一、引入</a></li><li><a href="机器学习的数学原理.chapter-2.html">二、线性回归</a></li><li><a href="机器学习的数学原理.chapter-3.html">三、线性分类</a></li><li><a href="机器学习的数学原理.chapter-4.html">四、降维</a></li><li><a href="机器学习的数学原理.chapter-5.html">五、支持向量机</a></li></ol>
     </aside>
@@ -221,7 +224,7 @@ Cov(x,y)&amp;=\mathbb{E}[(x-\mu)(Ax-A\mu+\epsilon)^T]\\
   </footer>
 
   <script src="../js/main.js?v=2.3.0"></script>
-  <script src="../js/article.js?v=2.5.2"></script>
+  <script src="../js/article.js?v=2.5.3"></script>
 
 <script defer src="../js/vendor/katex-0.16.11/katex.min.js"></script>
   <script defer src="../js/vendor/katex-0.16.11/auto-render.min.js"></script>
