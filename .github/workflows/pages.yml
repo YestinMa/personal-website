@@ -38,7 +38,7 @@ jobs:
         run: |
           mkdir -p dist
           mapfile -t public_paths < <(git ls-tree --name-only HEAD | grep -E '^(.*\.html|css|js|images|notes|blog|content|factor-dashboard|fcn-research)$')
-          git archive HEAD -- "${public_paths[@]}" | tar -x -C dist
+          git archive HEAD -- VERSION "${public_paths[@]}" | tar -x -C dist
           node scripts/generate-logs.mjs dist/content/logs.json
           touch dist/.nojekyll
       - name: Verify packaged article assets

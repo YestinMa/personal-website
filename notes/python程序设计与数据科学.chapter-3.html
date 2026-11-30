@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Python程序设计与数据科学">
   <title>Python程序设计与数据科学 — Yuyao Ma</title>
-  <link rel="stylesheet" href="../css/style.css?v=2.1.2">
+  <link rel="stylesheet" href="../css/style.css?v=2.1.3">
   <link rel="stylesheet" href="../css/vendor/katex-0.16.11/katex.min.css">
 </head>
 <body data-note-file="python程序设计与数据科学.html" class="article-page article-notes-page">
@@ -37,7 +37,7 @@
       <a class="article-back" href="../notes-blogs.html">← Notes &amp; Blogs</a>
       <h1 class="article-title">Python程序设计与数据科学</h1>
       <div class="article-meta">
-        <span>笔记 · v1.2</span><span>2024-11-10</span><span>study</span>
+        <span>笔记</span><span>2024-11-10</span><span>study</span>
         <span class="article-tags"><span>coding</span></span>
       </div>
       <div class="article-content"><h2>三、算法篇</h2><h3>3.1 算法与复杂度</h3><h4>（1）什么是算法</h4><p><strong>① 图灵机</strong></p><p><strong>算法</strong>是为解决一类问题而规定的一组明确步骤。对约定的有效输入，它应能在有限步内结束并给出结果。</p><p><strong>图灵机</strong>是图灵于 1936 年提出的计算模型：读写头根据当前状态和纸带上的符号执行规则，更新符号、移动并改变状态。它用来研究哪些问题可计算，而不是描述实际计算机的硬件。一个重要边界是<strong>停机问题</strong>：不存在能对任意程序及输入都正确判定其是否停机的通用算法。</p><p><strong>② 抽象与实现</strong></p><p><strong>抽象描述做什么，实现说明怎么做。</strong> <code>print(&quot;hello&quot;)</code> 表达的是将文本写入输出流；输出流可以连接终端，也可以重定向到文件。调用者使用相同接口，不必依赖某个解释器或操作系统的输出步骤。</p><p><strong>③ 程序与算法</strong></p><p><strong>算法与程序：</strong>算法说明求解步骤；程序用具体语言实现这些步骤，还要处理输入输出、异常和控制流。下面的例子说明，实际执行路径由语言规则决定，而不是由代码看起来的缩进决定。</p><p>Apple经典&quot;goto fail&quot; BUG</p><pre><code class="language-c">if ((err = SSLHashSHA1.update(&amp;hashCtx, &amp;serverRandom)) != 0)
@@ -651,7 +651,7 @@ def prim(graph, start):
         for nbr, weight in n.connectedTo.items():
             if nbr not in visited:
                 heapq.heappush(edges, (weight, next(order), n, nbr))
-    return mst, total_weight</code></pre><p><br></p><p><br></p><p><br></p><p><br></p><p><br></p><p><br></p><hr></div>
+    return mst, total_weight</code></pre></div>
     <nav class="chapter-pagination" aria-label="相邻章节"><a href="python程序设计与数据科学.chapter-2.html">← 二、数据结构篇</a> <a href="python程序设计与数据科学.chapter-4.html">四、数据分析篇（上） →</a></nav></article>
 
     <aside class="article-nav article-side-nav" aria-label="Chapters">
@@ -667,7 +667,7 @@ def prim(graph, start):
   </footer>
 
   <script src="../js/main.js?v=2.3.0"></script>
-  <script src="../js/article.js?v=2.5.1"></script>
+  <script src="../js/article.js?v=2.5.2"></script>
 <script defer data-manual src="../js/vendor/prism-1.30.0/prism-core.min.js"></script>
   <script defer src="../js/vendor/prism-1.30.0/prism-python.min.js"></script>
   <script defer src="../js/vendor/prism-1.30.0/prism-clike.min.js"></script>

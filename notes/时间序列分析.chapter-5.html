@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="时间序列分析">
+  <title>时间序列分析 — Yuyao Ma</title>
+  <link rel="stylesheet" href="../css/style.css?v=2.1.3">
+  <link rel="stylesheet" href="../css/vendor/katex-0.16.11/katex.min.css">
+</head>
+<body data-note-file="时间序列分析.html" class="article-page article-notes-page">
+  <header class="site-header">
+    <a class="site-mark" href="../index.html" aria-label="Yuyao Ma home">YM</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+      <span></span><span></span><span></span><span class="sr-only">Toggle navigation</span>
+    </button>
+    <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+      <a href="../work.html">Work</a>
+      <a class="active" href="../notes-blogs.html" aria-current="page">Notes</a>
+      <a href="../logs.html">Logs</a>
+      <a href="../index.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="article-layout">
+    <aside class="article-nav article-side-nav" aria-label="All notes">
+      <h2>All Notes</h2>
+      <ol data-note-list></ol>
+    </aside>
+
+    <article class="article-main">
+      <div class="article-mobile-nav">
+        <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
+        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="时间序列分析.html">Lecture 1 平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">Lecture 2 渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">Lecture 3 GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">Lecture 4 GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html" aria-current="page">Lecture 5 单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">Lecture 6 向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">Lecture 7 协整</a></li><li><a href="时间序列分析.chapter-8.html">Lecture 8 因子模型</a></li><li><a href="时间序列分析.chapter-9.html">Lecture 9 动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">Lecture 10 ARCH 与 GARCH</a></li></ol></details>
+      </div>
+      <a class="article-back" href="../notes-blogs.html">← Notes &amp; Blogs</a>
+      <h1 class="article-title">时间序列分析</h1>
+      <div class="article-meta">
+        <span>笔记</span><span>2025-09-01</span><span>study</span>
+        <span class="article-tags"><span>notes</span></span>
+      </div>
+      <div class="article-content"><h2 id="lecture-5-单位根与非平稳性">Lecture 5 单位根与非平稳性</h2>
+<h3 id="5-1-单位根与非平稳性">5.1 单位根与非平稳性</h3>
+<p>对 AR(1) 模型 \(X_t=\phi X_{t-1}+\varepsilon_t\)，当 \(|\phi|&lt;1\) 时过程平稳；当 \(\phi=1\) 时，\(X_t=X_{t-1}+\varepsilon_t\)，过程成为随机游走并含有单位根。反复代入得到 \(X_t=X_0+\sum_{j=1}^{t}\varepsilon_j\)。任意一次冲击都会永久进入未来水平，而且 \(\operatorname{Var}(X_t)=\operatorname{Var}(X_0)+t\sigma_\varepsilon^2\) 随时间增长。</p>
+<p>若序列经过一次差分变为平稳，即 \(\Delta X_t=X_t-X_{t-1}\sim I(0)\)，则称 \(X_t\) 为一阶单整过程，记为 \(X_t\sim I(1)\)。一般地，差分 d 次后平稳的过程记为 \(I(d)\)。</p>
+<h3 id="5-2-趋势平稳与差分平稳">5.2 趋势平稳与差分平稳</h3>
+<p><strong>趋势平稳过程</strong>可写成 \(Y_t=\alpha+\delta t+u_t\)，其中 \(u_t\) 平稳。去除确定性趋势后，偏离趋势的冲击会逐渐消失，长期预测会回到确定性趋势线。</p>
+<p>差分平稳过程：带漂移随机游走可写成 \(Y_t=\delta+Y_{t-1}+\varepsilon_t\)。一阶差分为 \(\Delta Y_t=\delta+\varepsilon_t\)，因此差分后平稳，但水平中的冲击具有永久影响。</p>
+<h3 id="5-3-brownian-motion-与函数型中心极限定理">5.3 Brownian Motion 与函数型中心极限定理</h3>
+<p>单位根统计量包含随机游走的部分和，普通中心极限定理不足以描述其极限。定义标准 Brownian motion \(W(r)\)，其中 \(0\leq r\leq1\)，满足：\(W(0)=0\)；增量独立；\(W(r)-W(s)\sim\mathcal{N}(0,r-s)\)；样本路径连续。对均值为零、方差为一的独立同分布序列，</p>
+<div class="math-block">$$\frac{1}{\sqrt{T}}
+\sum_{t=1}^{\lfloor Tr\rfloor}
+\varepsilon_t
+\Rightarrow W(r),
+\qquad 0\leq r\leq1.$$</div>
+<p>符号 \(\Rightarrow\) 表示随机函数的弱收敛。若误差存在弱序列相关，则尺度由长期方差决定：</p>
+<p>\(T^{-1/2}\sum_{t=1}^{\lfloor Tr\rfloor}u_t\Rightarrow\lambda W(r)\)。</p>
+<p>许多单位根统计量的极限是 Brownian motion 的积分比值，而不是正态或普通卡方分布。</p>
+<h3 id="5-4-dickey-fuller-检验">5.4 Dickey-Fuller 检验</h3>
+<p>单位根检验的原假设通常为 \(H_0:\rho=1\)，备择为 \(H_1:|\rho|&lt;1\)。将 \(Y_t=\rho Y_{t-1}+\varepsilon_t\) 改写为 \(\Delta Y_t=\gamma Y_{t-1}+\varepsilon_t\)，其中 \(\gamma=\rho-1\)，于是检验 \(H_0:\gamma=0\)。</p>
+<p><strong>1. 无常数项</strong></p>
+<p>回归式为 \(\Delta Y_t=\gamma Y_{t-1}+\varepsilon_t\)。DF rho 统计量为 \(T(\widehat{\rho}-1)\)，DF t 统计量是 \(\widehat{\gamma}/se(\widehat{\gamma})\)。</p>
+<p>在单位根原假设下，</p>
+<div class="math-block">$$T(\widehat{\rho}-1)
+\Rightarrow
+\frac{\frac{1}{2}[W(1)^2-1]}
+{\int_0^1W(r)^2\,dr},$$</div>
+<p>而 t 统计量也收敛到 Brownian motion 泛函。二者都不能使用普通正态临界值。</p>
+<p><strong>2. 含常数项</strong></p>
+<p>若备择模型允许非零均值，回归式为 \(\Delta Y_t=\alpha+\gamma Y_{t-1}+\varepsilon_t\)。加入常数相当于在极限中对 Brownian motion 去均值，因此临界值与无常数项情形不同。</p>
+<p><strong>3. 含常数和趋势项</strong></p>
+<p>若备择模型允许确定性线性趋势，回归式为\(\Delta Y_t=\alpha+\delta t+\gamma Y_{t-1}+\varepsilon_t\)。极限过程需要同时去除常数和线性趋势，临界值进一步变化。</p>
+<p><strong>确定项必须依据数据生成过程选择。遗漏必要趋势会降低检验有效性；加入不必要趋势会损失检验功效。</strong></p>
+<h3 id="5-5-augmented-dickey-fuller-检验">5.5 Augmented Dickey-Fuller 检验</h3>
+<p>普通 DF 检验要求回归误差为白噪声。若 \(\Delta Y_t\) 存在序列相关，可加入滞后差分：</p>
+<div class="math-block">$$\Delta Y_t
+=
+\alpha+\delta t+\gamma Y_{t-1}
++\sum_{j=1}^{p}\varphi_j\Delta Y_{t-j}
++\varepsilon_t.$$</div>
+<p>检验仍针对 \(H_0:\gamma=0\)。滞后差分吸收短期动态，使残差近似白噪声。在适当条件下，ADF t 统计量具有与相应确定项设定下 DF 检验相同的非标准极限分布。滞后阶数过小会留下残差相关，过大则降低功效。可结合 AIC、BIC、残差相关检验或从较大阶数逐步删减。</p>
+<p><strong>Phillips-Perron（PP）检验</strong>保留简单 DF 回归，但对统计量进行非参数修正，以允许误差存在异方差和序列相关。记短期方差为 \(\gamma_0=\operatorname{Var}(u_t)\)，长期方差为 \(\lambda^2=\sum_{k=-\infty}^{\infty}\operatorname{Cov}(u_t,u_{t-k})\)。PP 检验使用核方法估计 \(\lambda^2\)，修正 DF rho 或 t 统计量，使其在原假设下具有相应 DF 极限。ADF 通过参数化增加滞后项处理相关性，PP 通过 HAC 长期方差进行非参数修正。两者有限样本表现可能对滞后阶数或带宽敏感。</p>
+<p>对资产价格对数水平进行 ADF 检验，往往不能拒绝单位根；对其一阶差分，即对数收益率，通常可以拒绝单位根。这意味着价格水平可近似为 I(1)，而收益率为 I(0)。</p>
+<p>“不拒绝单位根”并不是证明存在单位根。单位根检验在有限样本下功效较低，特别是当真实根接近 1、存在结构突变或非线性调整时。应结合图形、经济机制、其他检验和结构稳定性分析。</p>
+</div>
+    <nav class="chapter-pagination" aria-label="相邻章节"><a href="时间序列分析.chapter-4.html">← Lecture 4 GMM 检验</a> <a href="时间序列分析.chapter-6.html">Lecture 6 向量自回归（VAR） →</a></nav></article>
+
+    <aside class="article-nav article-side-nav" aria-label="Chapters">
+      <h2>Chapters</h2>
+      <ol data-chapter-links><li><a href="时间序列分析.html">Lecture 1 平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">Lecture 2 渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">Lecture 3 GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">Lecture 4 GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html" aria-current="page">Lecture 5 单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">Lecture 6 向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">Lecture 7 协整</a></li><li><a href="时间序列分析.chapter-8.html">Lecture 8 因子模型</a></li><li><a href="时间序列分析.chapter-9.html">Lecture 9 动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">Lecture 10 ARCH 与 GARCH</a></li></ol>
+    </aside>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <p>© 2026 YUYAO MA</p>
+    <div class="footer-contact"><a class="text-link" href="mailto:yestyn_ma@163.com">yestyn_ma@163.com</a><span aria-hidden="true">·</span><span>Shanghai, China</span></div>
+    <a class="text-link footer-social" href="https://github.com/YestinMa" target="_blank" rel="noreferrer">GitHub</a>
+  </footer>
+
+  <script src="../js/main.js?v=2.3.0"></script>
+  <script src="../js/article.js?v=2.5.2"></script>
+
+<script defer src="../js/vendor/katex-0.16.11/katex.min.js"></script>
+  <script defer src="../js/vendor/katex-0.16.11/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof renderMathInElement !== "function") return;
+      document.querySelectorAll("[data-tex]").forEach(el => katex.render(el.textContent, el, {displayMode: el.dataset.tex === "display", throwOnError:false}));
+      renderMathInElement(document.querySelector(".article-content"), {
+        ignoredClasses: ["katex"],
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="时间序列分析">
+  <title>时间序列分析 — Yuyao Ma</title>
+  <link rel="stylesheet" href="../css/style.css?v=2.1.3">
+  <link rel="stylesheet" href="../css/vendor/katex-0.16.11/katex.min.css">
+</head>
+<body data-note-file="时间序列分析.html" class="article-page article-notes-page">
+  <header class="site-header">
+    <a class="site-mark" href="../index.html" aria-label="Yuyao Ma home">YM</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+      <span></span><span></span><span></span><span class="sr-only">Toggle navigation</span>
+    </button>
+    <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+      <a href="../work.html">Work</a>
+      <a class="active" href="../notes-blogs.html" aria-current="page">Notes</a>
+      <a href="../logs.html">Logs</a>
+      <a href="../index.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="article-layout">
+    <aside class="article-nav article-side-nav" aria-label="All notes">
+      <h2>All Notes</h2>
+      <ol data-note-list></ol>
+    </aside>
+
+    <article class="article-main">
+      <div class="article-mobile-nav">
+        <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
+        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="时间序列分析.html">Lecture 1 平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">Lecture 2 渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">Lecture 3 GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">Lecture 4 GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">Lecture 5 单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">Lecture 6 向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">Lecture 7 协整</a></li><li><a href="时间序列分析.chapter-8.html">Lecture 8 因子模型</a></li><li><a href="时间序列分析.chapter-9.html" aria-current="page">Lecture 9 动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">Lecture 10 ARCH 与 GARCH</a></li></ol></details>
+      </div>
+      <a class="article-back" href="../notes-blogs.html">← Notes &amp; Blogs</a>
+      <h1 class="article-title">时间序列分析</h1>
+      <div class="article-meta">
+        <span>笔记</span><span>2025-09-01</span><span>study</span>
+        <span class="article-tags"><span>notes</span></span>
+      </div>
+      <div class="article-content"><h2 id="lecture-9-动态因子模型">Lecture 9 动态因子模型</h2>
+<h3 id="动态因子的静态堆叠">动态因子的静态堆叠</h3>
+<p>若观测方程包含动态因子 fₜ 的 0 至 s 阶滞后，可定义：</p>
+<div class="math-block">$$F_t
+=
+(f_t^\top,f_{t-1}^\top,\ldots,f_{t-s}^\top)^\top,
+\qquad
+X_t=\Lambda F_t+e_t.$$</div>
+<p>动态模型因此可写成静态因子形式；若动态因子维数为 q，堆叠后的静态因子数最多为 q(s+1)。</p>
+<h3 id="状态空间模型">状态空间模型</h3>
+<p>线性高斯状态空间模型由状态方程和观测方程组成：</p>
+<div class="math-block">$$s_t=As_{t-1}+B\eta_t,
+\qquad
+X_t=Cs_t+\nu_t,$$</div>
+<p>其中 sₜ 是不可观测状态，Xₜ 是含测量误差的观测。动态因子及其滞后可放入 sₜ。</p>
+<h3 id="kalman-filter-prediction-update">Kalman filter：prediction–update</h3>
+<p><strong>Prediction</strong></p>
+<div class="math-block">$$s_{t|t-1}=As_{t-1|t-1},
+\qquad
+P_{t|t-1}=AP_{t-1|t-1}A^\top+BQB^\top.$$</div>
+<p>创新及其方差为：</p>
+<div class="math-block">$$v_t=X_t-Cs_{t|t-1},
+\qquad
+S_t=CP_{t|t-1}C^\top+R.$$</div>
+<p><strong>Update</strong></p>
+<div class="math-block">$$K_t=P_{t|t-1}C^\top S_t^{-1},$$</div>
+<div class="math-block">$$s_{t|t}=s_{t|t-1}+K_tv_t,
+\qquad
+P_{t|t}=(I-K_tC)P_{t|t-1}.$$</div>
+<p>Kalman gain Kₜ 在模型预测与新观测之间分配权重：观测噪声越大，越依赖预测；状态不确定性越大，越依赖新数据。</p>
+<h3 id="filter-与-smoother">Filter 与 smoother</h3>
+<ul>
+<li><strong>Filter：sₜ|ₜ</strong> 只使用截至 t 的信息，适合实时估计和预测。
+</li>
+<li><strong>Smoother：sₜ|T</strong> 使用完整样本及未来信息，适合历史状态估计和参数分析。
+</li>
+<li>实时应用不能使用 smoother，否则会产生前视偏差。
+</li></ul>
+<blockquote><p>来源：Lecture 9 Dynamic Factor Models.pdf（Xu Zheng）。</p></blockquote>
+</div>
+    <nav class="chapter-pagination" aria-label="相邻章节"><a href="时间序列分析.chapter-8.html">← Lecture 8 因子模型</a> <a href="时间序列分析.chapter-10.html">Lecture 10 ARCH 与 GARCH →</a></nav></article>
+
+    <aside class="article-nav article-side-nav" aria-label="Chapters">
+      <h2>Chapters</h2>
+      <ol data-chapter-links><li><a href="时间序列分析.html">Lecture 1 平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">Lecture 2 渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">Lecture 3 GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">Lecture 4 GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">Lecture 5 单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">Lecture 6 向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">Lecture 7 协整</a></li><li><a href="时间序列分析.chapter-8.html">Lecture 8 因子模型</a></li><li><a href="时间序列分析.chapter-9.html" aria-current="page">Lecture 9 动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">Lecture 10 ARCH 与 GARCH</a></li></ol>
+    </aside>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <p>© 2026 YUYAO MA</p>
+    <div class="footer-contact"><a class="text-link" href="mailto:yestyn_ma@163.com">yestyn_ma@163.com</a><span aria-hidden="true">·</span><span>Shanghai, China</span></div>
+    <a class="text-link footer-social" href="https://github.com/YestinMa" target="_blank" rel="noreferrer">GitHub</a>
+  </footer>
+
+  <script src="../js/main.js?v=2.3.0"></script>
+  <script src="../js/article.js?v=2.5.2"></script>
+
+<script defer src="../js/vendor/katex-0.16.11/katex.min.js"></script>
+  <script defer src="../js/vendor/katex-0.16.11/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof renderMathInElement !== "function") return;
+      document.querySelectorAll("[data-tex]").forEach(el => katex.render(el.textContent, el, {displayMode: el.dataset.tex === "display", throwOnError:false}));
+      renderMathInElement(document.querySelector(".article-content"), {
+        ignoredClasses: ["katex"],
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      });
+    });
+  </script>
+
+</body>
+</html>

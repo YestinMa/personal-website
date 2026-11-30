@@ -444,8 +444,12 @@ img { display: block; max-width: 100%; }
 .article-notes-page .article-content h2 {font-size:1.85em}
 .article-notes-page .article-content h3 {font-size:1.45em}
 .article-notes-page .article-content h4 {font-size:1.15em}
-.article-notes-page .article-content :is(p,ul,ol,blockquote) {margin:.25em 0}
-.article-notes-page .article-content li { margin:.16em 0; }
+.article-notes-page .article-content :is(p, ul, ol, blockquote) { margin: .85em 0; }
+/* 一级圆点挂在正文栏外；子列表保留缩进，续段和条目首行对齐。 */
+.article-notes-page .article-content ul { list-style-position: outside; }
+.article-notes-page .article-content > ul { padding-inline-start: 0; }
+.article-notes-page .article-content li + li { margin-block-start: .55em; }
+.article-notes-page .article-content li > :is(p, ul, ol, figure) { margin-block: .65em 0; }
 .article-notes-page .article-content blockquote {font:inherit;color:inherit;border-left:3px solid currentColor;padding:.15em 0 .15em .9em;}
 .article-notes-page .article-content :not(pre)>code {color:#a83938;background:#f1f1ef;border-radius:4px;}
 .article-notes-page .note-table { overflow-x:auto; margin:.75rem 0; }

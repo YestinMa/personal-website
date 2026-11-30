@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="最优化方法">
+  <title>最优化方法 — Yuyao Ma</title>
+  <link rel="stylesheet" href="../css/style.css?v=2.1.3">
+  <link rel="stylesheet" href="../css/vendor/katex-0.16.11/katex.min.css">
+</head>
+<body data-note-file="最优化方法.html" class="article-page article-notes-page">
+  <header class="site-header">
+    <a class="site-mark" href="../index.html" aria-label="Yuyao Ma home">YM</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+      <span></span><span></span><span></span><span class="sr-only">Toggle navigation</span>
+    </button>
+    <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+      <a href="../work.html">Work</a>
+      <a class="active" href="../notes-blogs.html" aria-current="page">Notes</a>
+      <a href="../logs.html">Logs</a>
+      <a href="../index.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="article-layout">
+    <aside class="article-nav article-side-nav" aria-label="All notes">
+      <h2>All Notes</h2>
+      <ol data-note-list></ol>
+    </aside>
+
+    <article class="article-main">
+      <div class="article-mobile-nav">
+        <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
+        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="最优化方法.html">一、优化问题的基本概念</a></li><li><a href="最优化方法.chapter-2.html">二、向量范数与矩阵范数</a></li><li><a href="最优化方法.chapter-3.html" aria-current="page">三、仿射集、凸集与凸锥</a></li><li><a href="最优化方法.chapter-4.html">四、凸函数与最优性基础</a></li><li><a href="最优化方法.chapter-5.html">五、梯度下降法与线搜索</a></li><li><a href="最优化方法.chapter-6.html">六、牛顿法（Newton Method）</a></li><li><a href="最优化方法.chapter-7.html">七、拟牛顿方法（Quasi-Newton Method）</a></li><li><a href="最优化方法.chapter-8.html">八、最小二乘问题</a></li><li><a href="最优化方法.chapter-9.html">九、约束优化与罚函数方法</a></li><li><a href="最优化方法.chapter-10.html">十、KKT 条件</a></li><li><a href="最优化方法.chapter-11.html">十一、增广拉格朗日方法（Augmented Lagrangian Method）</a></li></ol></details>
+      </div>
+      <a class="article-back" href="../notes-blogs.html">← Notes &amp; Blogs</a>
+      <h1 class="article-title">最优化方法</h1>
+      <div class="article-meta">
+        <span>笔记</span><span>2026-06-25</span><span>study</span>
+        <span class="article-tags"><span>notes</span></span>
+      </div>
+      <div class="article-content"><h2 id="三-仿射集-凸集与凸锥">三、仿射集、凸集与凸锥</h2>
+<h3 id="3-1-基本概念">3.1 基本概念</h3>
+<p>仿射组合（affine combination）： \(x=\theta_1x_1+\theta_2x_2+\cdots+\theta_kx_k\) ，其中 \(\sum_{i=1}^k\theta_i=1\)</p>
+<p>仿射包（affine hull）： \(aff(S)\) ，表示包含 \(S\) 的最小仿射集合</p>
+<p>仿射集合（affine set）：若 \(x_1,x_2\in C\) ，则对任意 \(\theta\in R\) ，有 \(\theta x_1+(1-\theta)x_2\in C\)</p>
+<ul>
+<li>几何含义：包含两点确定的整条直线。例： \(Ax=b\) 的解集是仿射集合
+</li></ul>
+<p>凸组合（convex combination）： \(x=\theta_1x_1+\cdots+\theta_kx_k\) ，其中 \(\theta_i\ge 0\) 且 \(\sum_{i=1}^k\theta_i=1\)</p>
+<p>凸包（convex hull）： \(conv(S)\) ，表示包含 \(S\) 的最小凸集</p>
+<p>凸集（convex set）：若 \(x_1,x_2\in C\) ，则对任意 \(\theta\in [0,1]\) ，有 \(\theta x_1+(1-\theta)x_2\in C\)</p>
+<p>几何含义：两点连线段仍在集合中</p>
+<p><strong>仿射集一定是凸集</strong></p>
+<p>锥组合（conic combination）： \(x=\theta_1x_1+\cdots+\theta_kx_k\) ，其中 \(\theta_i\ge 0\)</p>
+<p>锥（cone）：若 \(x\in K\) 且 \(\lambda\ge 0\) ，则 \(\lambda x\in K\)</p>
+<p>凸锥（convex cone）：若 \(x,y\in K\) 且 \(\alpha,\beta\ge 0\) ，则 \(\alpha x+\beta y\in K\)</p>
+<p>锥包（conic hull）： \(cone(S)\)</p>
+<p><strong>三种组合的比较</strong></p>
+<p>仿射组合：系数和为 \(1\) ，系数可正可负</p>
+<p>凸组合：系数和为 \(1\) ，系数非负</p>
+<p>锥组合：系数非负，但不要求和为 \(1\)</p>
+<p><strong>常见例子与性质</strong></p>
+<p>半空间（halfspace）、超平面（hyperplane）、球（ball）、椭球（ellipsoid）、多面体（polyhedron）都是凸集</p>
+<p>二阶锥（second-order cone）： \(Q^{n+1}=\{(x,t): ||x||_2\le t,\ t\ge 0\}\)</p>
+<p>凸集的交集仍为凸集</p>
+<p>若 \(S,T\) 是凸集，则 \(S+T\) 是凸集</p>
+<p><strong>仿射变换与分式线性变换</strong></p>
+<p>仿射变换（affine transformation）： \(f(x)=Ax+b\)。若 \(S\) 是凸集，则 \(f(S)\) 是凸集；若 \(C\) 是凸集，则 \(f^{-1}(C)\) 是凸集</p>
+<p>透视变换（perspective transformation）： \(P(x,t)=x/t\) ，其中 \(t&gt;0\)</p>
+<p>分式线性变换（fractional linear transformation）： \(f(x)=(Ax+b)/(c^Tx+d)\) ，其中 \(c^Tx+d&gt;0\)。透视变换与分式线性变换都保持凸性的像（image）与原像（preimage）</p>
+</div>
+    <nav class="chapter-pagination" aria-label="相邻章节"><a href="最优化方法.chapter-2.html">← 二、向量范数与矩阵范数</a> <a href="最优化方法.chapter-4.html">四、凸函数与最优性基础 →</a></nav></article>
+
+    <aside class="article-nav article-side-nav" aria-label="Chapters">
+      <h2>Chapters</h2>
+      <ol data-chapter-links><li><a href="最优化方法.html">一、优化问题的基本概念</a></li><li><a href="最优化方法.chapter-2.html">二、向量范数与矩阵范数</a></li><li><a href="最优化方法.chapter-3.html" aria-current="page">三、仿射集、凸集与凸锥</a></li><li><a href="最优化方法.chapter-4.html">四、凸函数与最优性基础</a></li><li><a href="最优化方法.chapter-5.html">五、梯度下降法与线搜索</a></li><li><a href="最优化方法.chapter-6.html">六、牛顿法（Newton Method）</a></li><li><a href="最优化方法.chapter-7.html">七、拟牛顿方法（Quasi-Newton Method）</a></li><li><a href="最优化方法.chapter-8.html">八、最小二乘问题</a></li><li><a href="最优化方法.chapter-9.html">九、约束优化与罚函数方法</a></li><li><a href="最优化方法.chapter-10.html">十、KKT 条件</a></li><li><a href="最优化方法.chapter-11.html">十一、增广拉格朗日方法（Augmented Lagrangian Method）</a></li></ol>
+    </aside>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <p>© 2026 YUYAO MA</p>
+    <div class="footer-contact"><a class="text-link" href="mailto:yestyn_ma@163.com">yestyn_ma@163.com</a><span aria-hidden="true">·</span><span>Shanghai, China</span></div>
+    <a class="text-link footer-social" href="https://github.com/YestinMa" target="_blank" rel="noreferrer">GitHub</a>
+  </footer>
+
+  <script src="../js/main.js?v=2.3.0"></script>
+  <script src="../js/article.js?v=2.5.2"></script>
+
+<script defer src="../js/vendor/katex-0.16.11/katex.min.js"></script>
+  <script defer src="../js/vendor/katex-0.16.11/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof renderMathInElement !== "function") return;
+      document.querySelectorAll("[data-tex]").forEach(el => katex.render(el.textContent, el, {displayMode: el.dataset.tex === "display", throwOnError:false}));
+      renderMathInElement(document.querySelector(".article-content"), {
+        ignoredClasses: ["katex"],
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      });
+    });
+  </script>
+
+</body>
+</html>

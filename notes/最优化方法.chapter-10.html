@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="最优化方法">
+  <title>最优化方法 — Yuyao Ma</title>
+  <link rel="stylesheet" href="../css/style.css?v=2.1.3">
+  <link rel="stylesheet" href="../css/vendor/katex-0.16.11/katex.min.css">
+</head>
+<body data-note-file="最优化方法.html" class="article-page article-notes-page">
+  <header class="site-header">
+    <a class="site-mark" href="../index.html" aria-label="Yuyao Ma home">YM</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+      <span></span><span></span><span></span><span class="sr-only">Toggle navigation</span>
+    </button>
+    <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+      <a href="../work.html">Work</a>
+      <a class="active" href="../notes-blogs.html" aria-current="page">Notes</a>
+      <a href="../logs.html">Logs</a>
+      <a href="../index.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="article-layout">
+    <aside class="article-nav article-side-nav" aria-label="All notes">
+      <h2>All Notes</h2>
+      <ol data-note-list></ol>
+    </aside>
+
+    <article class="article-main">
+      <div class="article-mobile-nav">
+        <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
+        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="最优化方法.html">一、优化问题的基本概念</a></li><li><a href="最优化方法.chapter-2.html">二、向量范数与矩阵范数</a></li><li><a href="最优化方法.chapter-3.html">三、仿射集、凸集与凸锥</a></li><li><a href="最优化方法.chapter-4.html">四、凸函数与最优性基础</a></li><li><a href="最优化方法.chapter-5.html">五、梯度下降法与线搜索</a></li><li><a href="最优化方法.chapter-6.html">六、牛顿法（Newton Method）</a></li><li><a href="最优化方法.chapter-7.html">七、拟牛顿方法（Quasi-Newton Method）</a></li><li><a href="最优化方法.chapter-8.html">八、最小二乘问题</a></li><li><a href="最优化方法.chapter-9.html">九、约束优化与罚函数方法</a></li><li><a href="最优化方法.chapter-10.html" aria-current="page">十、KKT 条件</a></li><li><a href="最优化方法.chapter-11.html">十一、增广拉格朗日方法（Augmented Lagrangian Method）</a></li></ol></details>
+      </div>
+      <a class="article-back" href="../notes-blogs.html">← Notes &amp; Blogs</a>
+      <h1 class="article-title">最优化方法</h1>
+      <div class="article-meta">
+        <span>笔记</span><span>2026-06-25</span><span>study</span>
+        <span class="article-tags"><span>notes</span></span>
+      </div>
+      <div class="article-content"><h2 id="十-kkt-条件">十、KKT 条件</h2>
+<p>无约束问题常以 \(\nabla f(x^*) = 0\) 作为一阶条件。约束优化中，变量不能沿任意方向移动，因此一般不能要求 \(\nabla f(x^*) = 0\)。受约束时，最优点可能仍有非零梯度，只是没有可行下降方向</p>
+<h3 id="10-1-约束形式与-lagrangian">10.1 约束形式与 Lagrangian</h3>
+<ul>
+<li>统一记号： \(c_i(x) = 0,\ i \in E,\ c_i(x) \le 0,\ i \in I\)
+</li>
+<li>Lagrangian： \(L(x,\lambda) = f(x) + \sum_{i \in E}\lambda_i c_i(x) + \sum_{i \in I}\lambda_i c_i(x)\)
+</li></ul>
+<p>等式罚函数子问题的一阶条件可写成： \(\nabla f(x) + \sum_{i \in E}\sigma c_i(x)\nabla c_i(x) \approx 0\)</p>
+<p>若定义 \(\lambda_i = \sigma c_i(x)\)，则形式上接近： \(\nabla f(x) + \sum_{i \in E}\lambda_i \nabla c_i(x) \approx 0\)（Lagrangian梯度）</p>
+<p>（ KKT是 penalty 观点自然逼近出的条件）</p>
+<h3 id="10-2-切锥-线性化可行锥与licq">10.2 切锥、线性化可行锥与LICQ</h3>
+<p>对可行集 \(X\)，切锥（tangent cone） \(T_X(x)\) 表示点 \(x\) 处的一阶可行方向集合</p>
+<p>活跃集（active set）： \(A(x) = E \cup \{i \in I : c_i(x) = 0\}\)</p>
+<p>线性化可行锥（linearized feasible cone）： \(F(x) = \{d : \nabla c_i(x)^T d = 0,\ i \in E;\ \nabla c_i(x)^T d \le 0,\ i \in A(x)\cap I\}\)，它是切锥的可计算一阶近似</p>
+<figure><a href="../content/assets/notes/最优化方法/image-13.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）Notion image"><img loading="lazy" decoding="async" src="../content/assets/notes/最优化方法/image-13.png" alt="Notion image"></a><figcaption>Notion image</figcaption></figure>
+<p>LICQ（Linear Independence Constraint Qualification）：活跃约束的梯度线性无关（在适当约束资格条件下，可由线性化可行锥推导 KKT 条件）</p>
+<h3 id="10-3-kkt-条件">10.3 KKT 条件</h3>
+<ul>
+<li>平衡条件（stationarity）： \(\nabla_x L(x^*,\lambda^*) = 0\)（目标函数的下降趋势被约束梯度平衡）
+</li>
+<li>原始可行性（primal feasibility）： \(c_i(x^*) = 0,\ i \in E,\ c_i(x^*) \le 0,\ i \in I\)
+</li>
+<li>对偶可行性（dual feasibility）： \(\lambda_i^* \ge 0,\ i \in I\)
+</li>
+<li>互补松弛（complementary slackness）： \(\lambda_i^* c_i(x^*) = 0,\ i \in I\)
+</li>
+<li>若 \(c_i(x^*) &lt; 0\)，则该不等式约束不活跃，故 \(\lambda_i^* = 0\)
+<ul>
+<li>若 \(\lambda_i^* &gt; 0\)，则必有 \(c_i(x^*) = 0\)
+</li>
+<li>即：不活跃约束不起作用，真正起作用的只能是边界上的活跃约束
+</li></ul>
+</li></ul>
+<p>对一般非凸问题：KKT 是必要条件，不一定充分；对凸优化问题：在适当条件下，KKT 往往既必要又充分。因此在算法中，KKT 点通常先作为候选最优点来逼近</p>
+</div>
+    <nav class="chapter-pagination" aria-label="相邻章节"><a href="最优化方法.chapter-9.html">← 九、约束优化与罚函数方法</a> <a href="最优化方法.chapter-11.html">十一、增广拉格朗日方法（Augmented Lagrangian Method） →</a></nav></article>
+
+    <aside class="article-nav article-side-nav" aria-label="Chapters">
+      <h2>Chapters</h2>
+      <ol data-chapter-links><li><a href="最优化方法.html">一、优化问题的基本概念</a></li><li><a href="最优化方法.chapter-2.html">二、向量范数与矩阵范数</a></li><li><a href="最优化方法.chapter-3.html">三、仿射集、凸集与凸锥</a></li><li><a href="最优化方法.chapter-4.html">四、凸函数与最优性基础</a></li><li><a href="最优化方法.chapter-5.html">五、梯度下降法与线搜索</a></li><li><a href="最优化方法.chapter-6.html">六、牛顿法（Newton Method）</a></li><li><a href="最优化方法.chapter-7.html">七、拟牛顿方法（Quasi-Newton Method）</a></li><li><a href="最优化方法.chapter-8.html">八、最小二乘问题</a></li><li><a href="最优化方法.chapter-9.html">九、约束优化与罚函数方法</a></li><li><a href="最优化方法.chapter-10.html" aria-current="page">十、KKT 条件</a></li><li><a href="最优化方法.chapter-11.html">十一、增广拉格朗日方法（Augmented Lagrangian Method）</a></li></ol>
+    </aside>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <p>© 2026 YUYAO MA</p>
+    <div class="footer-contact"><a class="text-link" href="mailto:yestyn_ma@163.com">yestyn_ma@163.com</a><span aria-hidden="true">·</span><span>Shanghai, China</span></div>
+    <a class="text-link footer-social" href="https://github.com/YestinMa" target="_blank" rel="noreferrer">GitHub</a>
+  </footer>
+
+  <script src="../js/main.js?v=2.3.0"></script>
+  <script src="../js/article.js?v=2.5.2"></script>
+
+<script defer src="../js/vendor/katex-0.16.11/katex.min.js"></script>
+  <script defer src="../js/vendor/katex-0.16.11/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof renderMathInElement !== "function") return;
+      document.querySelectorAll("[data-tex]").forEach(el => katex.render(el.textContent, el, {displayMode: el.dataset.tex === "display", throwOnError:false}));
+      renderMathInElement(document.querySelector(".article-content"), {
+        ignoredClasses: ["katex"],
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      });
+    });
+  </script>
+
+</body>
+</html>

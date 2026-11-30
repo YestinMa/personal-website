@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="最优化方法">
+  <title>最优化方法 — Yuyao Ma</title>
+  <link rel="stylesheet" href="../css/style.css?v=2.1.3">
+  <link rel="stylesheet" href="../css/vendor/katex-0.16.11/katex.min.css">
+</head>
+<body data-note-file="最优化方法.html" class="article-page article-notes-page">
+  <header class="site-header">
+    <a class="site-mark" href="../index.html" aria-label="Yuyao Ma home">YM</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+      <span></span><span></span><span></span><span class="sr-only">Toggle navigation</span>
+    </button>
+    <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+      <a href="../work.html">Work</a>
+      <a class="active" href="../notes-blogs.html" aria-current="page">Notes</a>
+      <a href="../logs.html">Logs</a>
+      <a href="../index.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="article-layout">
+    <aside class="article-nav article-side-nav" aria-label="All notes">
+      <h2>All Notes</h2>
+      <ol data-note-list></ol>
+    </aside>
+
+    <article class="article-main">
+      <div class="article-mobile-nav">
+        <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
+        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="最优化方法.html">一、优化问题的基本概念</a></li><li><a href="最优化方法.chapter-2.html">二、向量范数与矩阵范数</a></li><li><a href="最优化方法.chapter-3.html">三、仿射集、凸集与凸锥</a></li><li><a href="最优化方法.chapter-4.html" aria-current="page">四、凸函数与最优性基础</a></li><li><a href="最优化方法.chapter-5.html">五、梯度下降法与线搜索</a></li><li><a href="最优化方法.chapter-6.html">六、牛顿法（Newton Method）</a></li><li><a href="最优化方法.chapter-7.html">七、拟牛顿方法（Quasi-Newton Method）</a></li><li><a href="最优化方法.chapter-8.html">八、最小二乘问题</a></li><li><a href="最优化方法.chapter-9.html">九、约束优化与罚函数方法</a></li><li><a href="最优化方法.chapter-10.html">十、KKT 条件</a></li><li><a href="最优化方法.chapter-11.html">十一、增广拉格朗日方法（Augmented Lagrangian Method）</a></li></ol></details>
+      </div>
+      <a class="article-back" href="../notes-blogs.html">← Notes &amp; Blogs</a>
+      <h1 class="article-title">最优化方法</h1>
+      <div class="article-meta">
+        <span>笔记</span><span>2026-06-25</span><span>study</span>
+        <span class="article-tags"><span>notes</span></span>
+      </div>
+      <div class="article-content"><h2 id="四-凸函数与最优性基础">四、凸函数与最优性基础</h2>
+<h3 id="4-1-凸函数-凹函数-严格凸函数-强凸函数">4.1 凸函数、凹函数、严格凸函数、强凸函数</h3>
+<p>凸函数（convex function）： \(f(\theta x+(1-\theta)y)\le \theta f(x)+(1-\theta)f(y)\) ，其中 \(\theta\in [0,1]\)</p>
+<p>凹函数（concave function）： \(f\) 凹当且仅当 \(-f\) 凸</p>
+<p>严格凸函数（strictly convex）：当 \(x\ne y\) 且 \(0&lt;\theta&lt;1\) 时， \(f(\theta x+(1-\theta)y)&lt;\theta f(x)+(1-\theta)f(y)\)</p>
+<p>强凸（strongly convex）：若存在 \(m&gt;0\) ，使 \(g(x)=f(x)-\frac{m}{2}||x||_2^2\) 为凸函数，则 \(f\) 是 \(m\)-强凸。强凸函数若有极小点，则极小点唯一</p>
+<p><strong>常见例子：</strong></p>
+<p>仿射函数 \(a^Tx+b\) ：既凸又凹。\(e^x\) ：凸。\(\log x\) ：在 \((0,\infty)\) 上凹。\(|x|\) ：凸，但在 \(0\) 处不可导。\(x\log x\) ：在 \((0,\infty)\) 上凸。范数（norm）是凸函数</p>
+<h3 id="4-2-凸函数判别工具">4.2 凸函数判别工具</h3>
+<p>直线判别定理： \(f\) 凸当且仅当对任意 \(x,v\) ，函数 \(g(t)=f(x+tv)\) 关于 \(t\) 是凸的</p>
+<p>一阶条件： \(f\) 凸当且仅当 \(f(y)\ge f(x)+\nabla f(x)^T(y-x)\)</p>
+<p>梯度单调性： \(f\) 凸当且仅当 \((\nabla f(x)-\nabla f(y))^T(x-y)\ge 0\)</p>
+<p>二阶条件：若 \(f\) 二次连续可微，则 \(f\) 凸当且仅当 \(\nabla^2 f(x)\succeq 0\)。若 \(\nabla^2 f(x)\succ 0\) ，则 \(f\) 严格凸</p>
+<h3 id="4-3-二次函数">4.3 二次函数</h3>
+<p>二次函数： \(f(x)=\frac12 x^TPx+q^Tx+r\)</p>
+<p>有 \(\nabla f(x)=Px+q\) ， \(\nabla^2 f(x)=P\)</p>
+<p>因而 \(f\) 凸当且仅当 \(P\succeq 0\)</p>
+<h3 id="4-4-无约束最优性条件">4.4 无约束最优性条件</h3>
+<p>一阶必要条件：若 \(x^*\) 是局部极小点，则 \(\nabla f(x^*)=0\)</p>
+<p>二阶必要条件： \(\nabla^2 f(x^*)\succeq 0\)</p>
+<p>二阶充分条件：若 \(\nabla f(x^*)=0\) 且 \(\nabla^2 f(x^*)\succ 0\) ，则 \(x^*\) 是严格局部极小点</p>
+<p>凸优化中，局部极小点就是全局极小点</p>
+<p>严格凸函数至多有一个全局极小点</p>
+<p>非凸问题中，一阶条件只给出驻点（stationary point），不保证全局最优</p>
+</div>
+    <nav class="chapter-pagination" aria-label="相邻章节"><a href="最优化方法.chapter-3.html">← 三、仿射集、凸集与凸锥</a> <a href="最优化方法.chapter-5.html">五、梯度下降法与线搜索 →</a></nav></article>
+
+    <aside class="article-nav article-side-nav" aria-label="Chapters">
+      <h2>Chapters</h2>
+      <ol data-chapter-links><li><a href="最优化方法.html">一、优化问题的基本概念</a></li><li><a href="最优化方法.chapter-2.html">二、向量范数与矩阵范数</a></li><li><a href="最优化方法.chapter-3.html">三、仿射集、凸集与凸锥</a></li><li><a href="最优化方法.chapter-4.html" aria-current="page">四、凸函数与最优性基础</a></li><li><a href="最优化方法.chapter-5.html">五、梯度下降法与线搜索</a></li><li><a href="最优化方法.chapter-6.html">六、牛顿法（Newton Method）</a></li><li><a href="最优化方法.chapter-7.html">七、拟牛顿方法（Quasi-Newton Method）</a></li><li><a href="最优化方法.chapter-8.html">八、最小二乘问题</a></li><li><a href="最优化方法.chapter-9.html">九、约束优化与罚函数方法</a></li><li><a href="最优化方法.chapter-10.html">十、KKT 条件</a></li><li><a href="最优化方法.chapter-11.html">十一、增广拉格朗日方法（Augmented Lagrangian Method）</a></li></ol>
+    </aside>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <p>© 2026 YUYAO MA</p>
+    <div class="footer-contact"><a class="text-link" href="mailto:yestyn_ma@163.com">yestyn_ma@163.com</a><span aria-hidden="true">·</span><span>Shanghai, China</span></div>
+    <a class="text-link footer-social" href="https://github.com/YestinMa" target="_blank" rel="noreferrer">GitHub</a>
+  </footer>
+
+  <script src="../js/main.js?v=2.3.0"></script>
+  <script src="../js/article.js?v=2.5.2"></script>
+
+<script defer src="../js/vendor/katex-0.16.11/katex.min.js"></script>
+  <script defer src="../js/vendor/katex-0.16.11/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof renderMathInElement !== "function") return;
+      document.querySelectorAll("[data-tex]").forEach(el => katex.render(el.textContent, el, {displayMode: el.dataset.tex === "display", throwOnError:false}));
+      renderMathInElement(document.querySelector(".article-content"), {
+        ignoredClasses: ["katex"],
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      });
+    });
+  </script>
+
+</body>
+</html>

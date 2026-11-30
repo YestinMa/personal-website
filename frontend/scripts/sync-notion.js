@@ -465,7 +465,7 @@ async function renderBlocks(token, blocks, context, depth = 0) {
         block.previewWidth = context.widths[block.id.replace(/-/g, "")];
         const caption = richTextToMarkdown(block.image.caption || []);
         const width = context.widths[block.id.replace(/-/g, "")];
-        lines.push(`![${caption}](${url})${Number.isFinite(width) && width > 0 ? `{width=${width}px}` : ""}`, "");
+        lines.push(`${indent}![${caption}](${url})${Number.isFinite(width) && width > 0 ? `{width=${width}px}` : ""}`, "");
         break;
       }
       case "table": {
@@ -770,10 +770,13 @@ function markdownToHtml(markdown) {
       continue;
     }
 
-    const imageMatch = line.match(/^!\[([^\]]*)\]\(([^)]+)\)(?:\{width=(\d+(?:\.\d+)?)px\})?$/);
+    const indent = (rawLine.match(/^[ \t]*/)[0]).replace(/\t/g, "  ").length;
+    const insideListItem = lists.length > 0 && indent > lists.at(-1).indent;
+    const imageMatch = line.trimStart().match(/^!\[([^\]]*)\]\(([^)]+)\)(?:\{width=(\d+(?:\.\d+)?)px\})?$/);
     if (imageMatch) {
       flushParagraph();
-      flushList();
+      // 缩进的图片与续段一样属于当前列表项，不应结束列表。
+      if (!insideListItem) flushList();
       flushQuote();
       const src = escapeHtml(imageMatch[2]);
       const caption = escapeHtml(imageMatch[1]);
@@ -804,8 +807,7 @@ function markdownToHtml(markdown) {
       continue;
     }
 
-    const indent = (rawLine.match(/^[ \t]*/)[0]).replace(/\t/g, "  ").length;
-    if (lists.length && indent > lists.at(-1).indent) {
+    if (insideListItem) {
       html.push(`<p>${parseInlineMarkdown(line.trim())}</p>`);
       continue;
     }
@@ -845,7 +847,7 @@ function buildArticleHtml(meta, markdownBody, nativeBody) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="${escapeHtml(meta.title)}">
   <title>${title} — Yuyao Ma</title>
-  <link rel="stylesheet" href="../css/style.css?v=2.1.2">
+  <link rel="stylesheet" href="../css/style.css?v=2.1.3">
 ${mathStylesheet}
 </head>
 <body class="article-page${isNote ? " article-notes-page" : ""}">
@@ -877,7 +879,7 @@ ${mathStylesheet}
       <a class="article-back" href="../notes-blogs.html">← Notes &amp; Blogs</a>
       <h1 class="article-title">${title}</h1>
       <div class="article-meta">
-        <span>${isNote ? "笔记 · v1.2" : escapeHtml(meta.kind)}</span><span>${date}</span><span>${category}</span>
+        <span>${isNote ? "笔记" : escapeHtml(meta.kind)}</span><span>${date}</span><span>${category}</span>
         <span class="article-tags">${tags}</span>
       </div>
       <div class="article-content">${articleHtml}</div>
@@ -896,7 +898,7 @@ ${mathStylesheet}
   </footer>
 
   <script src="../js/main.js?v=2.3.0"></script>
-  <script src="../js/article.js?v=2.5.1"></script>
+  <script src="../js/article.js?v=2.5.2"></script>
 ${
     hasCode
       ? `<script defer data-manual src="../js/vendor/prism-1.30.0/prism-core.min.js"></script>
@@ -990,12 +992,17 @@ export async function writeArticlePages(file,meta,md,nativeBody){
     const used=new Set(), routes=[];
     for(const h of headings){
       const base=h[2].replace(/<[^>]*>/g,"").normalize("NFKC").toLowerCase().trim().replace(/[^a-z0-9\u3400-\u9fff]+/g,"-").replace(/^-+|-+$/g,"")||"section";
-      let id=base,n=2;while(used.has(id))id=base+"-"+n++;used.add(id);
+      // Markdown 已带有整篇笔记的旧锚点，分页时沿用，避免带格式的标题失去跳转。
+      let id=h[0].match(/^<h[1-4] id="([^"]+)"/)?.[1];
+      if(!id){id=base;let n=2;while(used.has(id))id=base+"-"+n++;}
+      used.add(id);
       const chapter=chapters.findLastIndex(c=>c.index<=h.index);
       if(chapter>0)routes.push([id,name(chapter)]);
     }
     for(let i=0;i<chapters.length;i++){
-      const body=html.slice(i?chapters[i].index:0,chapters[i+1]?.index??html.length);
+      // 页尾由翻页导航统一分隔，去掉章末的横线及与之相邻的空段，保留正文内部横线。
+      const body=html.slice(i?chapters[i].index:0,chapters[i+1]?.index??html.length)
+        .replace(/(?:<p>\s*(?:<br\s*\/?>\s*)*<\/p>\s*)*<hr\s*\/?>(?:\s*(?:<hr\s*\/?>|<p>\s*(?:<br\s*\/?>\s*)*<\/p>))*\s*$/i, "");
       let page=buildArticleHtml(meta,body,body);
       const links=labels.map((label,j)=>`<li><a href="${escapeHtml(name(j))}"${j===i?' aria-current="page"':''}>${label}</a></li>`).join("");
       page=page.replaceAll("data-toc-list></ol>",`data-chapter-links>${links}</ol>`).replace('<body class=',`<body data-note-file="${escapeHtml(name(0))}" class=`);
@@ -1010,7 +1017,11 @@ export async function writeArticlePages(file,meta,md,nativeBody){
 }
 async function cleanChapterFiles(file,keep=new Set()){
   const dir=path.dirname(file), prefix=path.basename(file,".html")+".chapter-";
-  for(const f of await fs.readdir(dir))if(f.startsWith(prefix)&&/^\d+\.html$/.test(f.slice(prefix.length))&&!keep.has(f))await fs.unlink(path.join(dir,f));
+  const files = await fs.readdir(dir).catch((error) => {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  });
+  for(const f of files)if(f.startsWith(prefix)&&/^\d+\.html$/.test(f.slice(prefix.length))&&!keep.has(f))await fs.unlink(path.join(dir,f));
 }
 
 async function syncPage(token, page, ancestors, defaultStatus, isContainer, existingById, contentRoot, { strictImages = false } = {}) {
@@ -1199,6 +1210,7 @@ async function renderExistingContent(contentRoot) {
 
       // Draft 仅保留 Markdown 源文件，不进入公开页面或内容索引。
       if (!isPublishedStatus(nextMeta.status)) {
+        await cleanChapterFiles(htmlPath);
         await fs.rm(htmlPath, { force: true });
         continue;
       }

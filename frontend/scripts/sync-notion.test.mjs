@@ -1,9 +1,9 @@
 import { strict as assert } from "node:assert";
-import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, readdir, rm, rmdir, unlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { buildArticleHtml, markdownToHtml, writeContentIndex } from "./sync-notion.js";
+import { buildArticleHtml, markdownToHtml, writeArticlePages, writeContentIndex } from "./sync-notion.js";
 
 test("混合的二级列表仍位于父条目中，退出缩进后恢复原列表", () => {
   const html = markdownToHtml([
@@ -22,6 +22,11 @@ test("宽松列表中的缩进子项、备注及另起编号保留位置", () =>
   const html = markdownToHtml("1. 父项\n\n  - 子项\n\n    备注\n\n3. 新步骤");
   assert.match(html, /<li>父项\s*<ul>\s*<li>子项\s*<p>备注<\/p>\s*<\/li><\/ul>/);
   assert.match(markdownToHtml("3. 第三步\n4. 第四步"), /<ol start="3">/);
+});
+
+test("带续段和配图的知识点保持在同一个列表条目内", () => {
+  const html = markdownToHtml("- 分布\n\n  分布说明\n\n  ![示意](plot.png)\n\n  图后备注\n- 数字特征\n\n独立正文");
+  assert.match(html, /<ul>\s*<li>分布\s*<p>分布说明<\/p>\s*<figure>.*<\/figure>\s*<p>图后备注<\/p>\s*<\/li>\s*<li>数字特征\s*<\/li><\/ul>\s*<p>独立正文<\/p>/);
 });
 
 test("同一层级的不同标记不会让无编号列表吞掉后续编号", () => {
@@ -106,4 +111,27 @@ test("原生块区分行头与列头，并保留嵌套列表内的复合文字�
   assert.match(html,/<ul><li>.*<strong><code>&lt;key&gt;<\/code><\/strong>.*<blockquote>/);
   assert.match(html,/<\/blockquote><\/li><li>/);
   assert.match(html,/<th scope="row">/);assert.doesNotMatch(html,/scope="col"/);
+});
+
+test("笔记分章后仅保留正文内的分隔线，旧章节锚点仍能定位", async (t) => {
+  const dir = await mkdtemp(path.join(tmpdir(), "website-chapters-"));
+  t.after(async () => {
+    for (const file of await readdir(dir)) await unlink(path.join(dir, file));
+    await rmdir(dir);
+  });
+  const meta = { title: "笔记", kind: "notes" };
+  const entry = path.join(dir, "note.html");
+  const markdown = "## 第一章\n\n甲\n\n---\n\n乙\n\n---\n\n## 第二章\n\n### A & B\n\n第二章正文";
+  await writeArticlePages(entry, meta, markdown);
+  let first = await readFile(entry, "utf8");
+  const second = await readFile(path.join(dir, "note.chapter-2.html"), "utf8");
+  assert.match(first, /<hr>\s*<p>乙<\/p>\s*<\/div>\s*<nav class="chapter-pagination"/);
+  assert.doesNotMatch(first, /第二章正文/);
+  assert.match(first, /\["a-b","note\.chapter-2\.html"\]/);
+  assert.match(second, /<h3 id="a-b">A &amp; B<\/h3>/);
+
+  const nativeBody = "<h2>第一章</h2><p>甲</p><hr><p>乙</p><p><br></p><hr><p><br></p><h2>第二章</h2>";
+  await writeArticlePages(entry, meta, "", nativeBody);
+  first = await readFile(entry, "utf8");
+  assert.match(first, /<hr><p>乙<\/p><\/div>\s*<nav class="chapter-pagination"/);
 });
