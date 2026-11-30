@@ -43,56 +43,7 @@
       <div class="article-meta">
         <span>笔记</span><span>2026-06-25</span><span>study</span>
       </div>
-      <div class="article-content"><h2 id="一-优化问题的基本概念">一、优化问题的基本概念</h2>
-<h3 id="1-1-优化问题一般形式">1.1 优化问题一般形式</h3>
-<p>优化问题（optimization problem）的一般形式： \(min\ f(x),\ s.t.\ x\in X\)</p>
-<ul>
-<li>\(x=(x_1,x_2,\dots,x_n)^T\) ：决策向量（decision vector）
-</li>
-<li>\(f:R^n\to R\) ：目标函数（objective function）
-</li>
-<li>\(X\subset R^n\) ：约束集合（constraint set）或可行域（feasible region）
-</li>
-<li>约束集可由 \(c_i(x)\le 0\) 和 \(c_i(x)=0\) 给出
-</li></ul>
-<h3 id="1-2-基本术语">1.2 基本术语</h3>
-<ul>
-<li>可行点（feasible point）： \(x\in X\)
-</li>
-<li>可行域（feasible region）： \(X\)
-</li>
-<li>最优解（optimal solution） \(x^*\) ：对任意 \(x\in X\) ，有 \(f(x^*)\le f(x)\)
-</li>
-<li>最优值（optimal value）： \(f(x^*)\)
-</li>
-<li>最大化可改写为最小化： \(max\ f(x)\iff min(-f(x))\)
-</li>
-<li>若最小值或最大值在 \(X\) 上取不到，则考虑下确界 \(inf\ f(x)\) 和上确界\(sup\ f(x)\)
-</li></ul>
-<h3 id="1-3-全局最优与局部最优">1.3 全局最优与局部最优</h3>
-<ul>
-<li>全局极小点（global minimum）：若 \(x\in X\) 且 \(f(x)\le f(y)\) 对所有 \(y\in X\) 成立
-</li>
-<li>局部极小点（local minimum）：若存在 \(\varepsilon\) -邻域，使得附近可行点都满足 \(f(x)\le f(y)\)
-</li>
-<li>严格局部极小点（strict local minimum）：若附近所有 \(y\ne x\) 都满足 \(f(x)&lt;f(y)\)
-</li></ul>
-<figure><a href="../content/assets/notes/最优化方法/image-01.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）Notion image"><img loading="lazy" decoding="async" src="../content/assets/notes/最优化方法/image-01.png" alt="Notion image"></a><figcaption>Notion image</figcaption></figure>
-<h3 id="1-4-算法收敛">1.4 算法收敛</h3>
-<ul>
-<li>迭代算法（iterative algorithm）产生序列 \(x_k\)
-</li>
-<li>若 \(lim_{k\to\infty}||x_k-x^*||=0\) ，则称算法收敛到最优解
-</li>
-<li>Q-线性收敛： \(\frac{||x_{k+1}-x^*||}{||x_k-x^*||}\le a,\ a\in(0,1)\)
-</li>
-<li>Q-超线性收敛： \(lim_{k\to\infty}\frac{||x_{k+1}-x^*||}{||x_k-x^*||}=0\)
-</li>
-<li>Q-二次收敛： \(\frac{||x_{k+1}-x^*||}{||x_k-x^*||^2}\le a,\ a&gt;0\)
-</li>
-<li>无约束优化的常见停止准则： \(\frac{f(x_k)-f^*}{max(|f^*|,1)}\le \varepsilon_1,\ ||\nabla f(x_k)||\le \varepsilon_2\)
-</li></ul>
-</div>
+      <div class="article-content"><h2>一、优化问题的基本概念</h2><h3>1.1 优化问题一般形式</h3><p>优化问题（optimization problem）的一般形式： <span data-tex="inline">min\ f(x),\ s.t.\ x\in X</span></p><ul><li><span data-tex="inline">x=(x_1,x_2,\dots,x_n)^T</span> ：决策向量（decision vector）</li><li><span data-tex="inline">f:R^n\to R</span> ：目标函数（objective function）</li><li><span data-tex="inline">X\subset R^n</span> ：约束集合（constraint set）或可行域（feasible region）</li><li>约束集可由 <span data-tex="inline">c_i(x)\le 0</span> 和 <span data-tex="inline">c_i(x)=0</span> 给出</li></ul><h3>1.2 基本术语</h3><ul><li>可行点（feasible point）： <span data-tex="inline">x\in X</span></li><li>可行域（feasible region）： <span data-tex="inline">X</span></li><li>最优解（optimal solution） <span data-tex="inline">x^*</span> ：对任意 <span data-tex="inline">x\in X</span> ，有 <span data-tex="inline">f(x^*)\le f(x)</span></li><li>最优值（optimal value）： <span data-tex="inline">f(x^*)</span></li><li>最大化可改写为最小化： <span data-tex="inline">max\ f(x)\iff min(-f(x))</span></li><li>若最小值或最大值在 <span data-tex="inline">X</span> 上取不到，则考虑下确界 <span data-tex="inline">inf\ f(x)</span> 和上确界<span data-tex="inline">sup\ f(x)</span></li></ul><h3>1.3 全局最优与局部最优</h3><ul><li>全局极小点（global minimum）：若 <span data-tex="inline">x\in X</span> 且 <span data-tex="inline">f(x)\le f(y)</span> 对所有 <span data-tex="inline">y\in X</span> 成立</li><li>局部极小点（local minimum）：若存在 <span data-tex="inline">\varepsilon</span> -邻域，使得附近可行点都满足 <span data-tex="inline">f(x)\le f(y)</span></li><li>严格局部极小点（strict local minimum）：若附近所有 <span data-tex="inline">y\ne x</span> 都满足 <span data-tex="inline">f(x)&lt;f(y)</span><figure><a href="../content/assets/notes/最优化方法/image-01.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/最优化方法/image-01.png" alt=""></a></figure></li></ul><h3>1.4 算法收敛</h3><ul><li>迭代算法（iterative algorithm）产生序列 <span data-tex="inline">x_k</span></li><li>若 <span data-tex="inline">lim_{k\to\infty}||x_k-x^*||=0</span> ，则称算法收敛到最优解</li><li>Q-线性收敛： <span data-tex="inline">\frac{||x_{k+1}-x^*||}{||x_k-x^*||}\le a,\ a\in(0,1)</span></li><li>Q-超线性收敛： <span data-tex="inline">lim_{k\to\infty}\frac{||x_{k+1}-x^*||}{||x_k-x^*||}=0</span></li><li>Q-二次收敛： <span data-tex="inline">\frac{||x_{k+1}-x^*||}{||x_k-x^*||^2}\le a,\ a&gt;0</span></li><li>无约束优化的常见停止准则： <span data-tex="inline">\frac{f(x_k)-f^*}{max(|f^*|,1)}\le \varepsilon_1,\ ||\nabla f(x_k)||\le \varepsilon_2</span></li></ul><p><br></p></div>
     <nav class="chapter-pagination" aria-label="相邻章节"> <a href="最优化方法.chapter-2.html">二、向量范数与矩阵范数 →</a></nav></article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">

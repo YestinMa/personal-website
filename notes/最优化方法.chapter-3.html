@@ -43,37 +43,7 @@
       <div class="article-meta">
         <span>笔记</span><span>2026-06-25</span><span>study</span>
       </div>
-      <div class="article-content"><h2 id="三-仿射集-凸集与凸锥">三、仿射集、凸集与凸锥</h2>
-<h3 id="3-1-基本概念">3.1 基本概念</h3>
-<p>仿射组合（affine combination）： \(x=\theta_1x_1+\theta_2x_2+\cdots+\theta_kx_k\) ，其中 \(\sum_{i=1}^k\theta_i=1\)</p>
-<p>仿射包（affine hull）： \(aff(S)\) ，表示包含 \(S\) 的最小仿射集合</p>
-<p>仿射集合（affine set）：若 \(x_1,x_2\in C\) ，则对任意 \(\theta\in R\) ，有 \(\theta x_1+(1-\theta)x_2\in C\)</p>
-<ul>
-<li>几何含义：包含两点确定的整条直线。例： \(Ax=b\) 的解集是仿射集合
-</li></ul>
-<p>凸组合（convex combination）： \(x=\theta_1x_1+\cdots+\theta_kx_k\) ，其中 \(\theta_i\ge 0\) 且 \(\sum_{i=1}^k\theta_i=1\)</p>
-<p>凸包（convex hull）： \(conv(S)\) ，表示包含 \(S\) 的最小凸集</p>
-<p>凸集（convex set）：若 \(x_1,x_2\in C\) ，则对任意 \(\theta\in [0,1]\) ，有 \(\theta x_1+(1-\theta)x_2\in C\)</p>
-<p>几何含义：两点连线段仍在集合中</p>
-<p><strong>仿射集一定是凸集</strong></p>
-<p>锥组合（conic combination）： \(x=\theta_1x_1+\cdots+\theta_kx_k\) ，其中 \(\theta_i\ge 0\)</p>
-<p>锥（cone）：若 \(x\in K\) 且 \(\lambda\ge 0\) ，则 \(\lambda x\in K\)</p>
-<p>凸锥（convex cone）：若 \(x,y\in K\) 且 \(\alpha,\beta\ge 0\) ，则 \(\alpha x+\beta y\in K\)</p>
-<p>锥包（conic hull）： \(cone(S)\)</p>
-<p><strong>三种组合的比较</strong></p>
-<p>仿射组合：系数和为 \(1\) ，系数可正可负</p>
-<p>凸组合：系数和为 \(1\) ，系数非负</p>
-<p>锥组合：系数非负，但不要求和为 \(1\)</p>
-<p><strong>常见例子与性质</strong></p>
-<p>半空间（halfspace）、超平面（hyperplane）、球（ball）、椭球（ellipsoid）、多面体（polyhedron）都是凸集</p>
-<p>二阶锥（second-order cone）： \(Q^{n+1}=\{(x,t): ||x||_2\le t,\ t\ge 0\}\)</p>
-<p>凸集的交集仍为凸集</p>
-<p>若 \(S,T\) 是凸集，则 \(S+T\) 是凸集</p>
-<p><strong>仿射变换与分式线性变换</strong></p>
-<p>仿射变换（affine transformation）： \(f(x)=Ax+b\)。若 \(S\) 是凸集，则 \(f(S)\) 是凸集；若 \(C\) 是凸集，则 \(f^{-1}(C)\) 是凸集</p>
-<p>透视变换（perspective transformation）： \(P(x,t)=x/t\) ，其中 \(t&gt;0\)</p>
-<p>分式线性变换（fractional linear transformation）： \(f(x)=(Ax+b)/(c^Tx+d)\) ，其中 \(c^Tx+d&gt;0\)。透视变换与分式线性变换都保持凸性的像（image）与原像（preimage）</p>
-</div>
+      <div class="article-content"><h2>三、仿射集、凸集与凸锥</h2><h3>3.1 基本概念</h3><p>仿射组合（affine combination）： <span data-tex="inline">x=\theta_1x_1+\theta_2x_2+\cdots+\theta_kx_k</span> ，其中 <span data-tex="inline">\sum_{i=1}^k\theta_i=1</span></p><p>仿射包（affine hull）： <span data-tex="inline">aff(S)</span> ，表示包含 <span data-tex="inline">S</span> 的最小仿射集合</p><p>仿射集合（affine set）：若 <span data-tex="inline">x_1,x_2\in C</span> ，则对任意 <span data-tex="inline">\theta\in R</span> ，有 <span data-tex="inline">\theta x_1+(1-\theta)x_2\in C</span></p><ul><li>几何含义：包含两点确定的整条直线。例： <span data-tex="inline">Ax=b</span> 的解集是仿射集合</li></ul><p><br></p><p>凸组合（convex combination）： <span data-tex="inline">x=\theta_1x_1+\cdots+\theta_kx_k</span> ，其中 <span data-tex="inline">\theta_i\ge 0</span> 且 <span data-tex="inline">\sum_{i=1}^k\theta_i=1</span></p><p>凸包（convex hull）： <span data-tex="inline">conv(S)</span> ，表示包含 <span data-tex="inline">S</span> 的最小凸集</p><p>凸集（convex set）：若 <span data-tex="inline">x_1,x_2\in C</span> ，则对任意 <span data-tex="inline">\theta\in [0,1]</span> ，有 <span data-tex="inline">\theta x_1+(1-\theta)x_2\in C</span></p><p>几何含义：两点连线段仍在集合中</p><p><strong>仿射集一定是凸集</strong></p><p><br></p><p>锥组合（conic combination）： <span data-tex="inline">x=\theta_1x_1+\cdots+\theta_kx_k</span> ，其中 <span data-tex="inline">\theta_i\ge 0</span></p><p>锥（cone）：若 <span data-tex="inline">x\in K</span> 且 <span data-tex="inline">\lambda\ge 0</span> ，则 <span data-tex="inline">\lambda x\in K</span></p><p>凸锥（convex cone）：若 <span data-tex="inline">x,y\in K</span> 且 <span data-tex="inline">\alpha,\beta\ge 0</span> ，则 <span data-tex="inline">\alpha x+\beta y\in K</span></p><p>锥包（conic hull）： <span data-tex="inline">cone(S)</span></p><p><br></p><p><strong>三种组合的比较</strong></p><p>仿射组合：系数和为 <span data-tex="inline">1</span> ，系数可正可负</p><p>凸组合：系数和为 <span data-tex="inline">1</span> ，系数非负</p><p>锥组合：系数非负，但不要求和为 <span data-tex="inline">1</span></p><p><br></p><p><strong>常见例子与性质</strong></p><p>半空间（halfspace）、超平面（hyperplane）、球（ball）、椭球（ellipsoid）、多面体（polyhedron）都是凸集</p><p>二阶锥（second-order cone）： <span data-tex="inline">Q^{n+1}=\{(x,t): ||x||_2\le t,\ t\ge 0\}</span></p><p>凸集的交集仍为凸集</p><p>若 <span data-tex="inline">S,T</span> 是凸集，则 <span data-tex="inline">S+T</span> 是凸集</p><p><br></p><p><strong>仿射变换与分式线性变换</strong></p><p>仿射变换（affine transformation）： <span data-tex="inline">f(x)=Ax+b</span>。若 <span data-tex="inline">S</span> 是凸集，则 <span data-tex="inline">f(S)</span> 是凸集；若 <span data-tex="inline">C</span> 是凸集，则 <span data-tex="inline">f^{-1}(C)</span> 是凸集</p><p>透视变换（perspective transformation）： <span data-tex="inline">P(x,t)=x/t</span> ，其中 <span data-tex="inline">t&gt;0</span></p><p>分式线性变换（fractional linear transformation）： <span data-tex="inline">f(x)=(Ax+b)/(c^Tx+d)</span> ，其中 <span data-tex="inline">c^Tx+d&gt;0</span>。透视变换与分式线性变换都保持凸性的像（image）与原像（preimage）</p><p><br></p></div>
     <nav class="chapter-pagination" aria-label="相邻章节"><a href="最优化方法.chapter-2.html">← 二、向量范数与矩阵范数</a> <a href="最优化方法.chapter-4.html">四、凸函数与最优性基础 →</a></nav></article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">

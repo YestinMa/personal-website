@@ -43,105 +43,45 @@
       <div class="article-meta">
         <span>笔记</span><span>2025-09-01</span><span>study</span>
       </div>
-      <div class="article-content"><h2 id="lecture-10-arch-与-garch">Lecture 10 ARCH 与 GARCH</h2>
-<h3 id="波动聚集-条件方差与-arch">波动聚集、条件方差与 ARCH</h3>
-<p>金融收益常出现大波动成簇、小波动成簇，即 <strong>volatility clustering</strong>。令均值方程创新为 uₜ：</p>
-<div class="math-block">$$u_t=\sqrt{h_t}\varepsilon_t,
+      <div class="article-content"><h2>Lecture 10 ARCH 与 GARCH</h2><h3>波动聚集、条件方差与 ARCH</h3><p>金融收益常出现大波动成簇、小波动成簇，即 <strong>volatility clustering</strong>。令均值方程创新为 uₜ：</p><div class="math-block" data-tex="display">u_t=\sqrt{h_t}\varepsilon_t,
 \qquad
-h_t=\operatorname{Var}(u_t\mid\mathcal F_{t-1}).$$</div>
-<p>ARCH(q) 直接用过去平方冲击刻画条件方差：</p>
-<div class="math-block">$$h_t
+h_t=\operatorname{Var}(u_t\mid\mathcal F_{t-1}).</div><p>ARCH(q) 直接用过去平方冲击刻画条件方差：</p><div class="math-block" data-tex="display">h_t
 =
 \omega+\sum_{i=1}^{q}\alpha_i u_{t-i}^2,
 \qquad
-\omega&gt;0,\ \alpha_i\ge0.$$</div>
-<p>条件方差随时间变化会形成正态方差混合，因此即使 εₜ 条件正态，uₜ 的无条件分布也可表现出厚尾。</p>
-<h3 id="garch-1-1-持续性与长期方差">GARCH(1,1)、持续性与长期方差</h3>
-<div class="math-block">$$h_t
+\omega&gt;0,\ \alpha_i\ge0.</div><p>条件方差随时间变化会形成正态方差混合，因此即使 εₜ 条件正态，uₜ 的无条件分布也可表现出厚尾。</p><h3>GARCH(1,1)、持续性与长期方差</h3><div class="math-block" data-tex="display">h_t
 =
-\omega+\alpha u_{t-1}^2+\beta h_{t-1}.$$</div>
-<ul>
-<li><strong>α（news effect）</strong>：条件方差对最新平方冲击的反应强度。
-</li>
-<li><strong>β（persistence）</strong>：过去条件方差延续到本期的程度。
-</li>
-<li><strong>α+β</strong>：总体波动持续性；越接近 1，冲击消退越慢。
-</li>
-<li><strong>二阶平稳条件</strong>：α+β&lt;1。
-</li>
-<li><strong>长期方差</strong>：
-</li></ul>
-<div class="math-block">$$\bar h=\frac{\omega}{1-\alpha-\beta}.$$</div>
-<ul>
-<li><strong>半衰期</strong>：
-</li></ul>
-<div class="math-block">$$HL=\frac{\log(1/2)}{\log(\alpha+\beta)}.$$</div>
-<ul>
-<li><strong>IGARCH</strong>：α+β=1，波动冲击不按通常方式均值回复，有限的长期方差公式失效。
-</li></ul>
-<h3 id="波动预测">波动预测</h3>
-<p>一步预测为：</p>
-<div class="math-block">$$h_{t+1|t}
+\omega+\alpha u_{t-1}^2+\beta h_{t-1}.</div><ul><li><strong>α（news effect）</strong>：条件方差对最新平方冲击的反应强度。</li><li><strong>β（persistence）</strong>：过去条件方差延续到本期的程度。</li><li><strong>α+β</strong>：总体波动持续性；越接近 1，冲击消退越慢。</li><li><strong>二阶平稳条件</strong>：α+β&lt;1。</li><li><strong>长期方差</strong>：</li></ul><div class="math-block" data-tex="display">\bar h=\frac{\omega}{1-\alpha-\beta}.</div><ul><li><strong>半衰期</strong>：</li></ul><div class="math-block" data-tex="display">HL=\frac{\log(1/2)}{\log(\alpha+\beta)}.</div><ul><li><strong>IGARCH</strong>：α+β=1，波动冲击不按通常方式均值回复，有限的长期方差公式失效。</li></ul><h3>波动预测</h3><p>一步预测为：</p><div class="math-block" data-tex="display">h_{t+1|t}
 =
-\omega+\alpha u_t^2+\beta h_t.$$</div>
-<p>当 α+β&lt;1 时，多步预测向长期方差回复：</p>
-<div class="math-block">$$h_{t+s|t}
+\omega+\alpha u_t^2+\beta h_t.</div><p>当 α+β&lt;1 时，多步预测向长期方差回复：</p><div class="math-block" data-tex="display">h_{t+s|t}
 =
 \bar h
 +
 (\alpha+\beta)^{s-1}
-(h_{t+1|t}-\bar h).$$</div>
-<figure><a href="../content/assets/notes/时间序列分析/image-01.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）Notion image"><img loading="lazy" decoding="async" src="../content/assets/notes/时间序列分析/image-01.png" alt="Notion image"></a><figcaption>Notion image</figcaption></figure>
-<h3 id="arch-lm-与平方收益的-arma-结构">ARCH-LM 与平方收益的 ARMA 结构</h3>
-<ul>
-<li><strong>ARCH-LM</strong>：先估计均值方程，再将 ûₜ² 对常数和 p 阶滞后平方残差回归；在“无 ARCH 效应”下，TR² 渐近服从 χ²(p)。
-</li>
-<li>令 vₜ=uₜ²−hₜ，GARCH(1,1) 可写为：
-</li></ul>
-<div class="math-block">$$u_t^2
+(h_{t+1|t}-\bar h).</div><figure><a href="../content/assets/notes/时间序列分析/image-01.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/时间序列分析/image-01.png" alt=""></a></figure><h3>ARCH-LM 与平方收益的 ARMA 结构</h3><ul><li><strong>ARCH-LM</strong>：先估计均值方程，再将 ûₜ² 对常数和 p 阶滞后平方残差回归；在“无 ARCH 效应”下，TR² 渐近服从 χ²(p)。</li><li>令 vₜ=uₜ²−hₜ，GARCH(1,1) 可写为：</li></ul><div class="math-block" data-tex="display">u_t^2
 =
 \omega+(\alpha+\beta)u_{t-1}^2
-+v_t-\beta v_{t-1}.$$</div>
-<p>因此平方收益具有 ARMA(1,1) 型结构，其自相关持续性由 α+β 控制。</p>
-<h3 id="qmle-与厚尾">QMLE 与厚尾</h3>
-<p>Gaussian QMLE 最大化：</p>
-<div class="math-block">$$\ell_t
++v_t-\beta v_{t-1}.</div><p>因此平方收益具有 ARMA(1,1) 型结构，其自相关持续性由 α+β 控制。</p><h3>QMLE 与厚尾</h3><p>Gaussian QMLE 最大化：</p><div class="math-block" data-tex="display">\ell_t
 =
 -\frac12
 \left(
 \log h_t+\frac{u_t^2}{h_t}
 \right)
-+\mathrm{constant}.$$</div>
-<p>即使 εₜ 不服从正态，只要条件均值和条件方差设定正确，QMLE 在适当矩条件下仍可相合；推断应使用稳健标准误。厚尾既可能来自时变条件方差的混合，也可能来自 εₜ 本身的厚尾分布。</p>
-<h3 id="egarch-tgarch-与-leverage-effect">EGARCH、TGARCH 与 leverage effect</h3>
-<p><strong>Leverage effect</strong> 指负收益通常比同幅度正收益引起更大的未来波动。</p>
-<p>EGARCH 对数方差模型：</p>
-<div class="math-block">$$\log h_t
++\mathrm{constant}.</div><p>即使 εₜ 不服从正态，只要条件均值和条件方差设定正确，QMLE 在适当矩条件下仍可相合；推断应使用稳健标准误。厚尾既可能来自时变条件方差的混合，也可能来自 εₜ 本身的厚尾分布。</p><h3>EGARCH、TGARCH 与 leverage effect</h3><p><strong>Leverage effect</strong> 指负收益通常比同幅度正收益引起更大的未来波动。</p><p>EGARCH 对数方差模型：</p><div class="math-block" data-tex="display">\log h_t
 =
 \omega+\beta\log h_{t-1}
 +\alpha(|\varepsilon_{t-1}|-\mathbb E|\varepsilon|)
-+\gamma\varepsilon_{t-1}.$$</div>
-<p>对数形式自动保证 hₜ\&gt;0；γ 捕捉冲击符号带来的不对称影响。</p>
-<p>TGARCH：</p>
-<div class="math-block">$$h_t
++\gamma\varepsilon_{t-1}.</div><p>对数形式自动保证 hₜ&gt;0；γ 捕捉冲击符号带来的不对称影响。</p><p>TGARCH：</p><div class="math-block" data-tex="display">h_t
 =
 \omega+\alpha u_{t-1}^2
 +\gamma u_{t-1}^2 I(u_{t-1}&lt;0)
-+\beta h_{t-1}.$$</div>
-<p>正冲击影响为 α，负冲击影响为 α+γ；γ\&gt;0 表示负面冲击放大波动。</p>
-<h3 id="dcc">DCC</h3>
-<p>动态条件相关模型将协方差分解为：</p>
-<div class="math-block">$$H_t=D_tR_tD_t,$$</div>
-<p>先用单变量 GARCH 估计 Dₜ，再用标准化残差 zₜ 更新相关性：</p>
-<div class="math-block">$$Q_t
++\beta h_{t-1}.</div><p>正冲击影响为 α，负冲击影响为 α+γ；γ&gt;0 表示负面冲击放大波动。</p><h3>DCC</h3><p>动态条件相关模型将协方差分解为：</p><div class="math-block" data-tex="display">H_t=D_tR_tD_t,</div><p>先用单变量 GARCH 估计 Dₜ，再用标准化残差 zₜ 更新相关性：</p><div class="math-block" data-tex="display">Q_t
 =
 (1-a-b)\bar Q
 +
 a z_{t-1}z_{t-1}^\top
 +
-bQ_{t-1},$$</div>
-<p>最后把 Qₜ 标准化为相关矩阵 Rₜ。DCC 用较少参数描述随时间变化的多资产相关性。</p>
-<blockquote><p>来源：Lecture 10 GARCH.pdf（Xu Zheng）。</p></blockquote></div>
+bQ_{t-1},</div><p>最后把 Qₜ 标准化为相关矩阵 Rₜ。DCC 用较少参数描述随时间变化的多资产相关性。</p><blockquote>来源：Lecture 10 GARCH.pdf（Xu Zheng）。</blockquote></div>
     <nav class="chapter-pagination" aria-label="相邻章节"><a href="时间序列分析.chapter-9.html">← Lecture 9 动态因子模型</a> </nav></article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">

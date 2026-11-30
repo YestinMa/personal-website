@@ -43,57 +43,11 @@
       <div class="article-meta">
         <span>笔记</span><span>2025-08-31</span><span>study</span>
       </div>
-      <div class="article-content"><h1 id="一-引入">一、引入</h1>
-<p>对概率的诠释有两大学派，一种是频率派，另一种是贝叶斯派。后面我们对观测集采用下面记号：</p>
-<div class="math-block">$$X_{N\times p}=(x_{1},x_{2},\cdots,x_{N})^{T},\quad x_i=(x_{i1},x_{i2},\cdots,x_{ip})^T$$</div>
-<p>这个记号表示有 N 个样本，每个样本都是 p 维向量。其中每个观测都是由下面的分布生成的：</p>
-<div class="math-block">$$p(x|\theta)$$</div>
-<h2 id="频率派的观点">频率派的观点</h2>
-<p>频率派认为下面分布中的参数 theta 是一个常量：</p>
-<div class="math-block">$$p(x|\theta)$$</div>
-<p>对于 N 个观测来说，观测集的概率为：</p>
-<div class="math-block">$$p(X|\theta)\mathop{=}\limits_{iid}\prod\limits_{i=1}^{N}p(x_i|\theta)$$</div>
-<p>为了求 theta 的大小，我们采用最大对数似然 MLE 的方法：</p>
-<div class="math-block">$$\theta_{MLE}=\mathop{argmax}\limits_{\theta}\log p(X|\theta)\mathop{=}\limits_{iid}\mathop{argmax}\limits_{\theta}\sum\limits_{i=1}^{N}\log p(x_i|\theta)$$</div>
-<h2 id="贝叶斯派的观点">贝叶斯派的观点</h2>
-<p>贝叶斯派认为 \(p(x|\theta)\) 中的 theta 不是一个常量。这个 theta 满足一个预设的先验分布：</p>
-<div class="math-block">$$\theta\sim p(\theta)$$</div>
-<p>于是根据贝叶斯定理，依赖观测集参数的后验可以写成：</p>
-<div class="math-block">$$p(\theta|X)=\frac{p(X|\theta)\cdot p(\theta)}{p(X)}=\frac{p(X|\theta)\cdot p(\theta)}{\int\limits_{\theta}p(X|\theta)\cdot p(\theta)d\theta}$$</div>
-<p>为了求 theta 的值，我们要最大化这个参数后验 MAP：</p>
-<div class="math-block">$$\theta_{MAP}=\mathop{argmax}\limits_{\theta}p(\theta|X)=\mathop{argmax}\limits_{\theta}p(X|\theta)\cdot p(\theta)$$</div>
-<p>其中第二个等号是由于分母和 theta 没有关系。求解这个 theta 值后计算</p>
-<div class="math-block">$$\frac{p(X|\theta)\cdot p(\theta)}{\int\limits_{\theta}p(X|\theta)\cdot p(\theta)d\theta}$$</div>
-<p>就得到了参数的后验概率。其中 p(X|theta) 叫似然，是我们的模型分布。得到了参数的后验分布后，我们可以将这个分布用于贝叶斯预测：</p>
-<div class="math-block">$$p(x_{new}|X)=\int\limits_{\theta}p(x_{new}|\theta)\cdot p(\theta|X)d\theta$$</div>
-<p>其中积分中的被乘数是模型，乘数是后验分布。</p>
-<h2 id="小结">小结</h2>
-<p>频率派和贝叶斯派分别给出了一系列的机器学习算法。频率派的观点导出了一系列的统计机器学习算法，而贝叶斯派导出了概率图理论。在应用频率派的 MLE 方法时，最优化理论占有重要地位。而贝叶斯派的算法无论是后验概率的建模还是应用这个后验进行推断时，积分都占有重要地位。因此采样积分方法如 MCMC 有很多应用。</p>
-<h2 id="mathbasics">MathBasics</h2>
-<h3 id="高斯分布">高斯分布</h3>
-<p>1. 一维情况 MLE</p>
-<p>高斯分布在机器学习中占有举足轻重的作用。在 MLE 方法中：</p>
-<div class="math-block">$$\theta=(\mu,\Sigma)=(\mu,\sigma^2),\quad \theta_{MLE}=\mathop{argmax}\limits_{\theta}\log p(X|\theta)\mathop{=}\limits_{iid}\mathop{argmax}\limits_{\theta}\sum\limits_{i=1}^{N}\log p(x_i|\theta)$$</div>
-<p>一般地，高斯分布的概率密度函数 PDF 写为：</p>
-<div class="math-block">$$p(x|\mu,\Sigma)=\frac{1}{(2\pi)^{p/2}|\Sigma|^{1/2}}e^{-\frac{1}{2}(x-\mu)^T\Sigma^{-1}(x-\mu)}$$</div>
-<p>代入 MLE 中，我们考虑一维的情况：</p>
-<div class="math-block">$$\log p(X|\theta)=\sum\limits_{i=1}^{N}\log p(x_i|\theta)=\sum\limits_{i=1}^{N}\log\frac{1}{\sqrt{2\pi}\sigma}\exp\left(-\frac{(x_i-\mu)^2}{2\sigma^2}\right)$$</div>
-<p>首先对 \(\mu\) 的极值可以得到：</p>
-<div class="math-block">$$\mu_{MLE}=\mathop{argmax}\limits_{\mu}\log p(X|\theta)=\mathop{argmin}\limits_{\mu}\sum\limits_{i=1}^{N}(x_i-\mu)^2$$</div>
-<p>于是：</p>
-<div class="math-block">$$\frac{\partial}{\partial\mu}\sum\limits_{i=1}^{N}(x_i-\mu)^2=0\longrightarrow\mu_{MLE}=\frac{1}{N}\sum\limits_{i=1}^{N}x_i$$</div>
-<p>其次对 \(\theta\) 中的另一个参数 \(\sigma\)，有：</p>
-<div class="math-block">$$\begin{aligned}
+      <div class="article-content"><h1>一、引入</h1><p>对概率的诠释有两大学派，一种是频率派，另一种是贝叶斯派。后面我们对观测集采用下面记号：</p><div class="math-block" data-tex="display">X_{N\times p}=(x_{1},x_{2},\cdots,x_{N})^{T},\quad x_i=(x_{i1},x_{i2},\cdots,x_{ip})^T</div><p>这个记号表示有 N 个样本，每个样本都是 p 维向量。其中每个观测都是由下面的分布生成的：</p><div class="math-block" data-tex="display">p(x|\theta)</div><h2>频率派的观点</h2><p>频率派认为下面分布中的参数 theta 是一个常量：</p><div class="math-block" data-tex="display">p(x|\theta)</div><p>对于 N 个观测来说，观测集的概率为：</p><div class="math-block" data-tex="display">p(X|\theta)\mathop{=}\limits_{iid}\prod\limits_{i=1}^{N}p(x_i|\theta)</div><p>为了求 theta 的大小，我们采用最大对数似然 MLE 的方法：</p><div class="math-block" data-tex="display">\theta_{MLE}=\mathop{argmax}\limits_{\theta}\log p(X|\theta)\mathop{=}\limits_{iid}\mathop{argmax}\limits_{\theta}\sum\limits_{i=1}^{N}\log p(x_i|\theta)</div><h2>贝叶斯派的观点</h2><p>贝叶斯派认为 <span data-tex="inline">p(x|\theta)</span> 中的 theta 不是一个常量。这个 theta 满足一个预设的先验分布：</p><div class="math-block" data-tex="display">\theta\sim p(\theta)</div><p>于是根据贝叶斯定理，依赖观测集参数的后验可以写成：</p><div class="math-block" data-tex="display">p(\theta|X)=\frac{p(X|\theta)\cdot p(\theta)}{p(X)}=\frac{p(X|\theta)\cdot p(\theta)}{\int\limits_{\theta}p(X|\theta)\cdot p(\theta)d\theta}</div><p>为了求 theta 的值，我们要最大化这个参数后验 MAP：</p><div class="math-block" data-tex="display">\theta_{MAP}=\mathop{argmax}\limits_{\theta}p(\theta|X)=\mathop{argmax}\limits_{\theta}p(X|\theta)\cdot p(\theta)</div><p>其中第二个等号是由于分母和 theta 没有关系。求解这个 theta 值后计算</p><div class="math-block" data-tex="display">\frac{p(X|\theta)\cdot p(\theta)}{\int\limits_{\theta}p(X|\theta)\cdot p(\theta)d\theta}</div><p>就得到了参数的后验概率。其中 p(X|theta) 叫似然，是我们的模型分布。得到了参数的后验分布后，我们可以将这个分布用于贝叶斯预测：</p><div class="math-block" data-tex="display">p(x_{new}|X)=\int\limits_{\theta}p(x_{new}|\theta)\cdot p(\theta|X)d\theta</div><p>其中积分中的被乘数是模型，乘数是后验分布。</p><h2>小结</h2><p>频率派和贝叶斯派分别给出了一系列的机器学习算法。频率派的观点导出了一系列的统计机器学习算法，而贝叶斯派导出了概率图理论。在应用频率派的 MLE 方法时，最优化理论占有重要地位。而贝叶斯派的算法无论是后验概率的建模还是应用这个后验进行推断时，积分都占有重要地位。因此采样积分方法如 MCMC 有很多应用。</p><h2>MathBasics</h2><h3>高斯分布</h3><p>1. 一维情况 MLE</p><p>高斯分布在机器学习中占有举足轻重的作用。在 MLE 方法中：</p><div class="math-block" data-tex="display">\theta=(\mu,\Sigma)=(\mu,\sigma^2),\quad \theta_{MLE}=\mathop{argmax}\limits_{\theta}\log p(X|\theta)\mathop{=}\limits_{iid}\mathop{argmax}\limits_{\theta}\sum\limits_{i=1}^{N}\log p(x_i|\theta)</div><p>一般地，高斯分布的概率密度函数 PDF 写为：</p><div class="math-block" data-tex="display">p(x|\mu,\Sigma)=\frac{1}{(2\pi)^{p/2}|\Sigma|^{1/2}}e^{-\frac{1}{2}(x-\mu)^T\Sigma^{-1}(x-\mu)}</div><p>代入 MLE 中，我们考虑一维的情况：</p><div class="math-block" data-tex="display">\log p(X|\theta)=\sum\limits_{i=1}^{N}\log p(x_i|\theta)=\sum\limits_{i=1}^{N}\log\frac{1}{\sqrt{2\pi}\sigma}\exp\left(-\frac{(x_i-\mu)^2}{2\sigma^2}\right)</div><p>首先对 <span data-tex="inline">\mu</span> 的极值可以得到：</p><div class="math-block" data-tex="display">\mu_{MLE}=\mathop{argmax}\limits_{\mu}\log p(X|\theta)=\mathop{argmin}\limits_{\mu}\sum\limits_{i=1}^{N}(x_i-\mu)^2</div><p>于是：</p><div class="math-block" data-tex="display">\frac{\partial}{\partial\mu}\sum\limits_{i=1}^{N}(x_i-\mu)^2=0\longrightarrow\mu_{MLE}=\frac{1}{N}\sum\limits_{i=1}^{N}x_i</div><p>其次对 <span data-tex="inline">\theta</span> 中的另一个参数 <span data-tex="inline">\sigma</span>，有：</p><div class="math-block" data-tex="display">\begin{aligned}
 \sigma_{MLE}&amp;=\mathop{argmax}\limits_{\sigma}\log p(X|\theta)\\
 &amp;=\mathop{argmax}\limits_{\sigma}\sum\limits_{i=1}^{N}\left[-\log\sigma-\frac{1}{2\sigma^2}(x_i-\mu)^2\right]\\
 &amp;=\mathop{argmin}\limits_{\sigma}\sum\limits_{i=1}^{N}\left[\log\sigma+\frac{1}{2\sigma^2}(x_i-\mu)^2\right]
-\end{aligned}$$</div>
-<p>于是：</p>
-<div class="math-block">$$\frac{\partial}{\partial\sigma}\sum\limits_{i=1}^{N}\left[\log\sigma+\frac{1}{2\sigma^2}(x_i-\mu)^2\right]=0\longrightarrow\sigma_{MLE}^2=\frac{1}{N}\sum\limits_{i=1}^{N}(x_i-\mu)^2$$</div>
-<p>值得注意的是，上面的推导中，首先对 mu 求 MLE，然后利用这个结果求 \(\sigma_{MLE}\)，因此可以预期的是，对数据集求期望时 \(\sigma_{MLE}\) 是无偏的：</p>
-<div class="math-block">$$\mathbb{E}_{\mathcal{D}}[\mu_{MLE}]=\mathbb{E}_{\mathcal{D}}\left[\frac{1}{N}\sum\limits_{i=1}^{N}x_i\right]=\frac{1}{N}\sum\limits_{i=1}^{N}\mathbb{E}_{\mathcal{D}}[x_i]=\mu$$</div>
-<p>但是当对 \(\sigma_{MLE}\) 求期望的时候，由于使用了单个数据集的 \(\sigma_{MLE}\)，因此对所有数据集求期望的时候我们会发现 \(\sigma_{MLE}\) 是有偏的：</p>
-<div class="math-block">$$\begin{aligned}
+\end{aligned}</div><p>于是：</p><div class="math-block" data-tex="display">\frac{\partial}{\partial\sigma}\sum\limits_{i=1}^{N}\left[\log\sigma+\frac{1}{2\sigma^2}(x_i-\mu)^2\right]=0\longrightarrow\sigma_{MLE}^2=\frac{1}{N}\sum\limits_{i=1}^{N}(x_i-\mu)^2</div><p>值得注意的是，上面的推导中，首先对 mu 求 MLE，然后利用这个结果求 <span data-tex="inline">\sigma_{MLE}</span>，因此可以预期的是，对数据集求期望时 <span data-tex="inline">\sigma_{MLE}</span> 是无偏的：</p><div class="math-block" data-tex="display">\mathbb{E}_{\mathcal{D}}[\mu_{MLE}]=\mathbb{E}_{\mathcal{D}}\left[\frac{1}{N}\sum\limits_{i=1}^{N}x_i\right]=\frac{1}{N}\sum\limits_{i=1}^{N}\mathbb{E}_{\mathcal{D}}[x_i]=\mu</div><p>但是当对 <span data-tex="inline">\sigma_{MLE}</span> 求期望的时候，由于使用了单个数据集的 <span data-tex="inline">\sigma_{MLE}</span>，因此对所有数据集求期望的时候我们会发现 <span data-tex="inline">\sigma_{MLE}</span> 是有偏的：</p><div class="math-block" data-tex="display">\begin{aligned}
 \mathbb{E}_{\mathcal{D}}[\sigma_{MLE}^2]
 &amp;=\mathbb{E}_{\mathcal{D}}\left[\frac{1}{N}\sum\limits_{i=1}^{N}(x_i-\mu_{MLE})^2\right]\\
 &amp;=\mathbb{E}_{\mathcal{D}}\left[\frac{1}{N}\sum\limits_{i=1}^{N}x_i^2-\mu_{MLE}^2\right]\\
@@ -102,113 +56,10 @@
 &amp;=\sigma^2-Var[\mu_{MLE}]\\
 &amp;=\sigma^2-Var\left[\frac{1}{N}\sum\limits_{i=1}^{N}x_i\right]\\
 &amp;=\sigma^2-\frac{1}{N^2}\sum\limits_{i=1}^{N}Var[x_i]=\frac{N-1}{N}\sigma^2
-\end{aligned}$$</div>
-<p>所以：</p>
-<div class="math-block">$$\hat{\sigma}^2=\frac{1}{N-1}\sum\limits_{i=1}^{N}(x_i-\mu)^2$$</div>
-<h3 id="多维情况">多维情况</h3>
-<p>多维高斯分布表达式为：</p>
-<div class="math-block">$$p(x|\mu,\Sigma)=\frac{1}{(2\pi)^{p/2}|\Sigma|^{1/2}}e^{-\frac{1}{2}(x-\mu)^T\Sigma^{-1}(x-\mu)}$$</div>
-<p>其中：</p>
-<div class="math-block">$$x,\mu\in\mathbb{R}^p,\quad \Sigma\in\mathbb{R}^{p\times p}$$</div>
-<p>\(\Sigma\)为协方差矩阵，一般而言也是半正定矩阵。这里我们只考虑正定矩阵。首先我们处理指数上的数字，指数上的数字可以记为 \(x\) 和 \(\mu\) 之间的马氏距离。对于对称的协方差矩阵可进行特征值分解：</p>
-<div class="math-block">$$\Sigma=U\Lambda U^T=(u_1,u_2,\cdots,u_p)diag(\lambda_i)(u_1,u_2,\cdots,u_p)^T=\sum\limits_{i=1}^{p}u_i\lambda_i u_i^T$$</div>
-<p>于是：</p>
-<div class="math-block">$$\Sigma^{-1}=\sum\limits_{i=1}^{p}u_i\frac{1}{\lambda_i}u_i^T$$</div>
-<div class="math-block">$$\Delta=(x-\mu)^T\Sigma^{-1}(x-\mu)=\sum\limits_{i=1}^{p}(x-\mu)^Tu_i\frac{1}{\lambda_i}u_i^T(x-\mu)=\sum\limits_{i=1}^{p}\frac{y_i^2}{\lambda_i}$$</div>
-<p>我们注意到 y_i 是 x-mu 在特征向量 u_i 上的投影长度，因此上式子就是 Delta 取不同值时的同心椭圆。</p>
-<p>下面我们看多维高斯模型在实际应用时的两个问题：</p>
-<ol>
-<li>参数 Sigma 和 mu 的自由度为：
-</li></ol>
-<div class="math-block">$$O(p^2)$$</div>
-<p>高自由度的来源是 Sigma 有如下自由参数个数：</p>
-<div class="math-block">$$\frac{p(p+1)}{2}$$</div>
-<p>可以假设其是对角矩阵，甚至在各向同性假设中假设其对角线上的元素都相同。前一种的算法有 Factor Analysis，后一种有概率 PCA（p-PCA）。</p>
-<ol>
-<li>第二个问题是单个高斯分布是单峰的，对有多个峰的数据分布不能得到好的结果。解决方案：高斯混合 GMM 模型。
-</li></ol>
-<p>下面对多维高斯分布的常用定理进行介绍。</p>
-<p>我们记：</p>
-<div class="math-block">$$x=(x_1,x_2,\cdots,x_p)^T=(x_{a,m\times1},x_{b,n\times1})^T$$</div>
-<div class="math-block">$$\mu=(\mu_{a,m\times1},\mu_{b,n\times1})$$</div>
-<div class="math-block">$$\Sigma=\begin{pmatrix}\Sigma_{aa}&amp;\Sigma_{ab}\\\Sigma_{ba}&amp;\Sigma_{bb}\end{pmatrix}$$</div>
-<p>已知：</p>
-<div class="math-block">$$x\sim\mathcal{N}(\mu,\Sigma)$$</div>
-<p>首先是一个高斯分布的定理。</p>
-<p>定理：已知</p>
-<div class="math-block">$$x\sim\mathcal{N}(\mu,\Sigma),\quad y=Ax+b$$</div>
-<p>那么：</p>
-<div class="math-block">$$y\sim\mathcal{N}(A\mu+b,A\Sigma A^T)$$</div>
-<p>证明：</p>
-<div class="math-block">$$\mathbb{E}[y]=\mathbb{E}[Ax+b]=A\mathbb{E}[x]+b=A\mu+b$$</div>
-<div class="math-block">$$Var[y]=Var[Ax+b]=Var[Ax]=A\cdot Var[x]\cdot A^T$$</div>
-<p>下面利用这个定理得到下面四个量：</p>
-<div class="math-block">$$p(x_a),\quad p(x_b),\quad p(x_a|x_b),\quad p(x_b|x_a)$$</div>
-<ol>
-<li>对 x_a，有：
-</li></ol>
-<div class="math-block">$$x_a=\begin{pmatrix}\mathbb{I}_{m\times m}&amp;\mathbb{O}_{m\times n}\end{pmatrix}\begin{pmatrix}x_a\\x_b\end{pmatrix}$$</div>
-<p>代入定理中得到：</p>
-<div class="math-block">$$\mathbb{E}[x_a]=\begin{pmatrix}\mathbb{I}&amp;\mathbb{O}\end{pmatrix}\begin{pmatrix}\mu_a\\\mu_b\end{pmatrix}=\mu_a$$</div>
-<div class="math-block">$$Var[x_a]=\begin{pmatrix}\mathbb{I}&amp;\mathbb{O}\end{pmatrix}\begin{pmatrix}\Sigma_{aa}&amp;\Sigma_{ab}\\\Sigma_{ba}&amp;\Sigma_{bb}\end{pmatrix}\begin{pmatrix}\mathbb{I}\\\mathbb{O}\end{pmatrix}=\Sigma_{aa}$$</div>
-<p>所以：</p>
-<div class="math-block">$$x_a\sim\mathcal{N}(\mu_a,\Sigma_{aa})$$</div>
-<ol>
-<li>同样地：
-</li></ol>
-<div class="math-block">$$x_b\sim\mathcal{N}(\mu_b,\Sigma_{bb})$$</div>
-<ol>
-<li>对于两个条件概率，我们引入三个量：
-</li></ol>
-<div class="math-block">$$x_{b\cdot a}=x_b-\Sigma_{ba}\Sigma_{aa}^{-1}x_a$$</div>
-<div class="math-block">$$\mu_{b\cdot a}=\mu_b-\Sigma_{ba}\Sigma_{aa}^{-1}\mu_a$$</div>
-<div class="math-block">$$\Sigma_{bb\cdot a}=\Sigma_{bb}-\Sigma_{ba}\Sigma_{aa}^{-1}\Sigma_{ab}$$</div>
-<p>特别地，最后一个式子叫做 \(\Sigma_{bb}\) 的 Schur Complementary。可以看到：</p>
-<div class="math-block">$$x_{b\cdot a}=\begin{pmatrix}-\Sigma_{ba}\Sigma_{aa}^{-1}&amp;\mathbb{I}_{n\times n}\end{pmatrix}\begin{pmatrix}x_a\\x_b\end{pmatrix}$$</div>
-<p>所以：</p>
-<div class="math-block">$$\mathbb{E}[x_{b\cdot a}]=\begin{pmatrix}-\Sigma_{ba}\Sigma_{aa}^{-1}&amp;\mathbb{I}_{n\times n}\end{pmatrix}\begin{pmatrix}\mu_a\\\mu_b\end{pmatrix}=\mu_{b\cdot a}$$</div>
-<div class="math-block">$$Var[x_{b\cdot a}]=\begin{pmatrix}-\Sigma_{ba}\Sigma_{aa}^{-1}&amp;\mathbb{I}_{n\times n}\end{pmatrix}\begin{pmatrix}\Sigma_{aa}&amp;\Sigma_{ab}\\\Sigma_{ba}&amp;\Sigma_{bb}\end{pmatrix}\begin{pmatrix}-\Sigma_{aa}^{-1}\Sigma_{ba}^T\\\mathbb{I}_{n\times n}\end{pmatrix}=\Sigma_{bb\cdot a}$$</div>
-<p>利用这三个量可以得到：</p>
-<div class="math-block">$$x_b=x_{b\cdot a}+\Sigma_{ba}\Sigma_{aa}^{-1}x_a$$</div>
-<p>因此：</p>
-<div class="math-block">$$\mathbb{E}[x_b|x_a]=\mu_{b\cdot a}+\Sigma_{ba}\Sigma_{aa}^{-1}x_a$$</div>
-<div class="math-block">$$Var[x_b|x_a]=\Sigma_{bb\cdot a}$$</div>
-<ol>
-<li>同样地：
-</li></ol>
-<div class="math-block">$$x_{a\cdot b}=x_a-\Sigma_{ab}\Sigma_{bb}^{-1}x_b$$</div>
-<div class="math-block">$$\mu_{a\cdot b}=\mu_a-\Sigma_{ab}\Sigma_{bb}^{-1}\mu_b$$</div>
-<div class="math-block">$$\Sigma_{aa\cdot b}=\Sigma_{aa}-\Sigma_{ab}\Sigma_{bb}^{-1}\Sigma_{ba}$$</div>
-<p>所以：</p>
-<div class="math-block">$$\mathbb{E}[x_a|x_b]=\mu_{a\cdot b}+\Sigma_{ab}\Sigma_{bb}^{-1}x_b$$</div>
-<div class="math-block">$$Var[x_a|x_b]=\Sigma_{aa\cdot b}$$</div>
-<p>下面利用上边四个量，求解线性模型。</p>
-<p>已知：</p>
-<div class="math-block">$$p(x)=\mathcal{N}(\mu,\Lambda^{-1}),\quad p(y|x)=\mathcal{N}(Ax+b,L^{-1})$$</div>
-<p>求解：</p>
-<div class="math-block">$$p(y),\quad p(x|y)$$</div>
-<p>解：令</p>
-<div class="math-block">$$y=Ax+b+\epsilon,\quad \epsilon\sim\mathcal{N}(0,L^{-1})$$</div>
-<p>所以：</p>
-<div class="math-block">$$\mathbb{E}[y]=\mathbb{E}[Ax+b+\epsilon]=A\mu+b$$</div>
-<div class="math-block">$$Var[y]=A\Lambda^{-1}A^T+L^{-1}$$</div>
-<p>因此：</p>
-<div class="math-block">$$p(y)=\mathcal{N}(A\mu+b,L^{-1}+A\Lambda^{-1}A^T)$$</div>
-<p>引入：</p>
-<div class="math-block">$$z=\begin{pmatrix}x\\y\end{pmatrix}$$</div>
-<p>我们可以得到：</p>
-<div class="math-block">$$Cov[x,y]=\mathbb{E}[(x-\mathbb{E}[x])(y-\mathbb{E}[y])^T]$$</div>
-<p>对于这个协方差可以直接计算：</p>
-<div class="math-block">$$\begin{aligned}
+\end{aligned}</div><p>所以：</p><div class="math-block" data-tex="display">\hat{\sigma}^2=\frac{1}{N-1}\sum\limits_{i=1}^{N}(x_i-\mu)^2</div><h3>多维情况</h3><p>多维高斯分布表达式为：</p><div class="math-block" data-tex="display">p(x|\mu,\Sigma)=\frac{1}{(2\pi)^{p/2}|\Sigma|^{1/2}}e^{-\frac{1}{2}(x-\mu)^T\Sigma^{-1}(x-\mu)}</div><p>其中：</p><div class="math-block" data-tex="display">x,\mu\in\mathbb{R}^p,\quad \Sigma\in\mathbb{R}^{p\times p}</div><p><span data-tex="inline">\Sigma</span>为协方差矩阵，一般而言也是半正定矩阵。这里我们只考虑正定矩阵。首先我们处理指数上的数字，指数上的数字可以记为 <span data-tex="inline">x</span> 和 <span data-tex="inline">\mu</span> 之间的马氏距离。对于对称的协方差矩阵可进行特征值分解：</p><div class="math-block" data-tex="display">\Sigma=U\Lambda U^T=(u_1,u_2,\cdots,u_p)diag(\lambda_i)(u_1,u_2,\cdots,u_p)^T=\sum\limits_{i=1}^{p}u_i\lambda_i u_i^T</div><p>于是：</p><div class="math-block" data-tex="display">\Sigma^{-1}=\sum\limits_{i=1}^{p}u_i\frac{1}{\lambda_i}u_i^T</div><div class="math-block" data-tex="display">\Delta=(x-\mu)^T\Sigma^{-1}(x-\mu)=\sum\limits_{i=1}^{p}(x-\mu)^Tu_i\frac{1}{\lambda_i}u_i^T(x-\mu)=\sum\limits_{i=1}^{p}\frac{y_i^2}{\lambda_i}</div><p>我们注意到 y_i 是 x-mu 在特征向量 u_i 上的投影长度，因此上式子就是 Delta 取不同值时的同心椭圆。</p><p>下面我们看多维高斯模型在实际应用时的两个问题：</p><ol><li>参数 Sigma 和 mu 的自由度为：</li></ol><div class="math-block" data-tex="display">O(p^2)</div><p>高自由度的来源是 Sigma 有如下自由参数个数：</p><div class="math-block" data-tex="display">\frac{p(p+1)}{2}</div><p>可以假设其是对角矩阵，甚至在各向同性假设中假设其对角线上的元素都相同。前一种的算法有 Factor Analysis，后一种有概率 PCA（p-PCA）。</p><ol><li>第二个问题是单个高斯分布是单峰的，对有多个峰的数据分布不能得到好的结果。解决方案：高斯混合 GMM 模型。</li></ol><p>下面对多维高斯分布的常用定理进行介绍。</p><p>我们记：</p><div class="math-block" data-tex="display">x=(x_1,x_2,\cdots,x_p)^T=(x_{a,m\times1},x_{b,n\times1})^T</div><div class="math-block" data-tex="display">\mu=(\mu_{a,m\times1},\mu_{b,n\times1})</div><div class="math-block" data-tex="display">\Sigma=\begin{pmatrix}\Sigma_{aa}&amp;\Sigma_{ab}\\\Sigma_{ba}&amp;\Sigma_{bb}\end{pmatrix}</div><p>已知：</p><div class="math-block" data-tex="display">x\sim\mathcal{N}(\mu,\Sigma)</div><p>首先是一个高斯分布的定理。</p><p>定理：已知</p><div class="math-block" data-tex="display">x\sim\mathcal{N}(\mu,\Sigma),\quad y=Ax+b</div><p>那么：</p><div class="math-block" data-tex="display">y\sim\mathcal{N}(A\mu+b,A\Sigma A^T)</div><p>证明：</p><div class="math-block" data-tex="display">\mathbb{E}[y]=\mathbb{E}[Ax+b]=A\mathbb{E}[x]+b=A\mu+b</div><div class="math-block" data-tex="display">Var[y]=Var[Ax+b]=Var[Ax]=A\cdot Var[x]\cdot A^T</div><p>下面利用这个定理得到下面四个量：</p><div class="math-block" data-tex="display">p(x_a),\quad p(x_b),\quad p(x_a|x_b),\quad p(x_b|x_a)</div><ol><li>对 x_a，有：</li></ol><div class="math-block" data-tex="display">x_a=\begin{pmatrix}\mathbb{I}_{m\times m}&amp;\mathbb{O}_{m\times n}\end{pmatrix}\begin{pmatrix}x_a\\x_b\end{pmatrix}</div><p>代入定理中得到：</p><div class="math-block" data-tex="display">\mathbb{E}[x_a]=\begin{pmatrix}\mathbb{I}&amp;\mathbb{O}\end{pmatrix}\begin{pmatrix}\mu_a\\\mu_b\end{pmatrix}=\mu_a</div><div class="math-block" data-tex="display">Var[x_a]=\begin{pmatrix}\mathbb{I}&amp;\mathbb{O}\end{pmatrix}\begin{pmatrix}\Sigma_{aa}&amp;\Sigma_{ab}\\\Sigma_{ba}&amp;\Sigma_{bb}\end{pmatrix}\begin{pmatrix}\mathbb{I}\\\mathbb{O}\end{pmatrix}=\Sigma_{aa}</div><p>所以：</p><div class="math-block" data-tex="display">x_a\sim\mathcal{N}(\mu_a,\Sigma_{aa})</div><ol><li>同样地：</li></ol><div class="math-block" data-tex="display">x_b\sim\mathcal{N}(\mu_b,\Sigma_{bb})</div><ol><li>对于两个条件概率，我们引入三个量：</li></ol><div class="math-block" data-tex="display">x_{b\cdot a}=x_b-\Sigma_{ba}\Sigma_{aa}^{-1}x_a</div><div class="math-block" data-tex="display">\mu_{b\cdot a}=\mu_b-\Sigma_{ba}\Sigma_{aa}^{-1}\mu_a</div><div class="math-block" data-tex="display">\Sigma_{bb\cdot a}=\Sigma_{bb}-\Sigma_{ba}\Sigma_{aa}^{-1}\Sigma_{ab}</div><p>特别地，最后一个式子叫做 <span data-tex="inline">\Sigma_{bb}</span> 的 Schur Complementary。可以看到：</p><div class="math-block" data-tex="display">x_{b\cdot a}=\begin{pmatrix}-\Sigma_{ba}\Sigma_{aa}^{-1}&amp;\mathbb{I}_{n\times n}\end{pmatrix}\begin{pmatrix}x_a\\x_b\end{pmatrix}</div><p>所以：</p><div class="math-block" data-tex="display">\mathbb{E}[x_{b\cdot a}]=\begin{pmatrix}-\Sigma_{ba}\Sigma_{aa}^{-1}&amp;\mathbb{I}_{n\times n}\end{pmatrix}\begin{pmatrix}\mu_a\\\mu_b\end{pmatrix}=\mu_{b\cdot a}</div><div class="math-block" data-tex="display">Var[x_{b\cdot a}]=\begin{pmatrix}-\Sigma_{ba}\Sigma_{aa}^{-1}&amp;\mathbb{I}_{n\times n}\end{pmatrix}\begin{pmatrix}\Sigma_{aa}&amp;\Sigma_{ab}\\\Sigma_{ba}&amp;\Sigma_{bb}\end{pmatrix}\begin{pmatrix}-\Sigma_{aa}^{-1}\Sigma_{ba}^T\\\mathbb{I}_{n\times n}\end{pmatrix}=\Sigma_{bb\cdot a}</div><p>利用这三个量可以得到：</p><div class="math-block" data-tex="display">x_b=x_{b\cdot a}+\Sigma_{ba}\Sigma_{aa}^{-1}x_a</div><p>因此：</p><div class="math-block" data-tex="display">\mathbb{E}[x_b|x_a]=\mu_{b\cdot a}+\Sigma_{ba}\Sigma_{aa}^{-1}x_a</div><div class="math-block" data-tex="display">Var[x_b|x_a]=\Sigma_{bb\cdot a}</div><ol><li>同样地：</li></ol><div class="math-block" data-tex="display">x_{a\cdot b}=x_a-\Sigma_{ab}\Sigma_{bb}^{-1}x_b</div><div class="math-block" data-tex="display">\mu_{a\cdot b}=\mu_a-\Sigma_{ab}\Sigma_{bb}^{-1}\mu_b</div><div class="math-block" data-tex="display">\Sigma_{aa\cdot b}=\Sigma_{aa}-\Sigma_{ab}\Sigma_{bb}^{-1}\Sigma_{ba}</div><p>所以：</p><div class="math-block" data-tex="display">\mathbb{E}[x_a|x_b]=\mu_{a\cdot b}+\Sigma_{ab}\Sigma_{bb}^{-1}x_b</div><div class="math-block" data-tex="display">Var[x_a|x_b]=\Sigma_{aa\cdot b}</div><p>下面利用上边四个量，求解线性模型。</p><p>已知：</p><div class="math-block" data-tex="display">p(x)=\mathcal{N}(\mu,\Lambda^{-1}),\quad p(y|x)=\mathcal{N}(Ax+b,L^{-1})</div><p>求解：</p><div class="math-block" data-tex="display">p(y),\quad p(x|y)</div><p>解：令</p><div class="math-block" data-tex="display">y=Ax+b+\epsilon,\quad \epsilon\sim\mathcal{N}(0,L^{-1})</div><p>所以：</p><div class="math-block" data-tex="display">\mathbb{E}[y]=\mathbb{E}[Ax+b+\epsilon]=A\mu+b</div><div class="math-block" data-tex="display">Var[y]=A\Lambda^{-1}A^T+L^{-1}</div><p>因此：</p><div class="math-block" data-tex="display">p(y)=\mathcal{N}(A\mu+b,L^{-1}+A\Lambda^{-1}A^T)</div><p>引入：</p><div class="math-block" data-tex="display">z=\begin{pmatrix}x\\y\end{pmatrix}</div><p>我们可以得到：</p><div class="math-block" data-tex="display">Cov[x,y]=\mathbb{E}[(x-\mathbb{E}[x])(y-\mathbb{E}[y])^T]</div><p>对于这个协方差可以直接计算：</p><div class="math-block" data-tex="display">\begin{aligned}
 Cov(x,y)&amp;=\mathbb{E}[(x-\mu)(Ax-A\mu+\epsilon)^T]\\
 &amp;=\mathbb{E}[(x-\mu)(x-\mu)^TA^T]=Var[x]A^T=\Lambda^{-1}A^T
-\end{aligned}$$</div>
-<p>注意到协方差矩阵的对称性，所以：</p>
-<div class="math-block">$$p(z)=\mathcal{N}\left(\begin{pmatrix}\mu\\A\mu+b\end{pmatrix},\begin{pmatrix}\Lambda^{-1}&amp;\Lambda^{-1}A^T\\A\Lambda^{-1}&amp;L^{-1}+A\Lambda^{-1}A^T\end{pmatrix}\right)$$</div>
-<p>根据之前的公式，我们可以得到：</p>
-<div class="math-block">$$\mathbb{E}[x|y]=\mu+\Lambda^{-1}A^T(L^{-1}+A\Lambda^{-1}A^T)^{-1}(y-A\mu-b)$$</div>
-<div class="math-block">$$Var[x|y]=\Lambda^{-1}-\Lambda^{-1}A^T(L^{-1}+A\Lambda^{-1}A^T)^{-1}A\Lambda^{-1}$$</div>
-</div>
+\end{aligned}</div><p>注意到协方差矩阵的对称性，所以：</p><div class="math-block" data-tex="display">p(z)=\mathcal{N}\left(\begin{pmatrix}\mu\\A\mu+b\end{pmatrix},\begin{pmatrix}\Lambda^{-1}&amp;\Lambda^{-1}A^T\\A\Lambda^{-1}&amp;L^{-1}+A\Lambda^{-1}A^T\end{pmatrix}\right)</div><p>根据之前的公式，我们可以得到：</p><div class="math-block" data-tex="display">\mathbb{E}[x|y]=\mu+\Lambda^{-1}A^T(L^{-1}+A\Lambda^{-1}A^T)^{-1}(y-A\mu-b)</div><div class="math-block" data-tex="display">Var[x|y]=\Lambda^{-1}-\Lambda^{-1}A^T(L^{-1}+A\Lambda^{-1}A^T)^{-1}A\Lambda^{-1}</div></div>
     <nav class="chapter-pagination" aria-label="相邻章节"> <a href="机器学习的数学原理.chapter-2.html">二、线性回归 →</a></nav></article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">

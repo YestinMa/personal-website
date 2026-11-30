@@ -2,7 +2,7 @@
 title: "Python程序设计与数据科学"
 slug: "python程序设计与数据科学"
 date: "2024-11-10"
-lastEditedTime: "2026-11-28T04:36:00.000Z"
+lastEditedTime: "2026-11-30T06:21:00.000Z"
 renderVersion: "12"
 layoutRevision: ""
 category: "study"
@@ -416,7 +416,7 @@ end = "" 取消换行
 #### （16）日期与时间
 
 - Python中用于处理时间和日期的模块：`time` \\ `datetime` \\ ……。`datetime` 是日常日期与时间处理的核心模块，主要包含以下类型：
-![](../content/assets/notes/python程序设计与数据科学/image-03.png)
+  ![](../content/assets/notes/python程序设计与数据科学/image-03.png)
 #### （17）迭代器
 
 **① 迭代器与迭代器协议**
@@ -574,7 +574,7 @@ type(FuncTypeTest())
 - **形参（Parameter）**：函数定义时声明的名称 `a`、`b`。 **实参（Argument）**：函数调用时提供的值或表达式 `10`、`20`。
 - **实参有两种传递方式：**位置实参（`f(20)`）和关键字实参（`f(a=20)`）
 - Python 根据参数所允许的传递方式，将**形参**划分为五种类型：
-![](../content/assets/notes/python程序设计与数据科学/image-04.png)
+  ![](../content/assets/notes/python程序设计与数据科学/image-04.png)
 - 完整的参数定义顺序为：
 
 ![](../content/assets/notes/python程序设计与数据科学/image-05.png)
@@ -649,7 +649,7 @@ list_square = list(map(lambda x: x ** 2, list_origin))
 list_even = list(filter(lambda x: x % 2 == 0, list_origin))
 result = reduce(lambda x, y: x + y, list_origin)
 ```
-### （5）补充：**类型注解与Docstring**
+#### （5）补充：**类型注解与Docstring**
 
 - 类型注解用于标注变量、函数参数及返回值的预期类型；对于代码可读性、IDE 自动补全和静态类型检查都非常重要！
   - 现代 Python 开发中，推荐优先使用内置类型和 `collections\.abc` 提供的抽象类型，在需要更复杂的类型表达时再使用 `typing`。
@@ -1392,9 +1392,7 @@ class Queue:
 
 队列的应用（一）：Josephus问题
 
-> **背景故事**　相传，罗马军队攻陷乔塔帕特后，约瑟夫和一位朋友与另外 39 人躲进洞中。众人不愿被俘，决定围成一圈，从 1 开始报数，每数到 3，那个人便要自尽，再从下一人重新数起。约瑟夫想保住自己和朋友的性命：如果可以先挑位置，两人该站在哪里？在这个流传的数学故事里，他们选了第 16 位和第 31 位，恰好成为最后留下的两人。
-
-> **约瑟夫问题：**若干人围成一圈，从第一人开始报数，每数到第 k 人就将其移出，从下一人重新报数。怎样确定最后留下的人？
+> 相传，罗马军队攻陷乔塔帕特后，约瑟夫和一位朋友与另外 39 人躲进洞中。众人不愿被俘，决定围成一圈，从 1 开始报数，每数到 3，那个人便要自尽，再从下一人重新数起。约瑟夫想保住自己和朋友的性命：如果可以先挑位置，两人该站在哪里？在这个流传的数学故事里，他们选了第 16 位和第 31 位，恰好成为最后留下的两人。这就是**约瑟夫问题：**若干人围成一圈，从第一人开始报数，每数到第 k 人就将其移出，从下一人重新报数。怎样确定最后留下的人？
 
 用队列表示圆圈：将队首移到队尾，重复 `k \- 1` 次，然后移除当前队首。每轮减少一人，直到队列只剩一个元素。
 
@@ -4235,7 +4233,7 @@ data.str.contains('gmail') #返回（True， False， NaN）
 matches = data.str.match(r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}')
 ```
 
-## 数据分析篇（下）
+## 五、数据分析篇（下）
 
 ### Matplotlib与可视化
 
@@ -4945,9 +4943,17 @@ pivot\_table方法允许有重复索引，可以通过指定`aggfunc=` 参数指
 
 主要是groupby方法
 
-## 机器学习篇
+### 科学计算与统计学习
 
-## 神经网络篇
+学习SciPy、statsmodels库，待补充
+
+## 六、机器学习篇
+
+【待补充】
+
+## 七、神经网络篇
+
+【待补充】
 
 ### 深度前馈网络 (多层感知机)
 
@@ -5735,8 +5741,376 @@ $$s_i=\frac{q^{(1)}\cdot k^{(i)}}{\sqrt{d_k}},\qquad \alpha_i=\frac{\exp(s_i)}{\
 
 $$b^{(1)}=\sum_i\alpha_i v^{(i)}.$$
 
-## 数据库篇
+## 八、数据库篇
 
-## 爬虫篇
+### 8\.1 数据库基础
 
-## 项目架构篇
+Python 程序中的变量、列表、字典和 DataFrame 通常存在于内存中，程序结束后，这些数据便会丢失。因此，我们需要将数据保存到持久化存储介质中。当然，我们首先想到可以使用CSV、Excel、JSON储存（在简单场景下，这确实是比较好的选择），但随着数据规模扩大、业务逻辑复杂化，直接使用文件管理数据会面临许多问题。
+
+（1）数据库的基本概念
+
+- **数据库（Database，DB）：** 长期存储、有组织、可共享的数据集合。
+- **数据库管理系统（Database Management System，DBMS）：** 用于定义、组织、存储、查询、修改和管理数据库的软件，例如 SQLite、MySQL、PostgreSQL。
+- **数据库管理员（Database Administrator，DBA）：** 负责数据库的设计、维护、权限管理、性能优化与安全保障的人员或角色。
+- **数据库系统（Database System，DBS）：** 由数据库、数据库管理系统、应用程序、相关硬件及人员共同组成的完整系统。
+一些概念如下：
+
+| 概念 | 英文 | 含义 |
+| --- | --- | --- |
+| 关系 | Relation | **由一组元组构成的集合，通常表现为一张表** |
+| 元组 | Tuple | 表中的一行记录 |
+| 属性 | Attribute | 表中的一列 |
+| 域 | Domain | 某个属性允许取值的集合 |
+| 关系模式 | Relation Schema | 对关系名称、属性、域及相关约束的描述 |
+| 关系实例 | Relation Instance | 某一时刻关系中实际存在的数据 |
+| 度 | Degree | 关系包含的属性数量，即列数 |
+| 基数 | Cardinality | 关系包含的元组数量，即行数 |
+|  |  |  |
+
+- “关系”一词来源于集合论，是「笛卡尔积的任意子集」。1970 年，IBM 的计算机科学家 Edgar F\. Codd 提出了**关系模型（Relational Model）**，将集合论和数理逻辑引入数据库领域，用数学意义上的「关系」组织和管理数据，奠定了现代关系型数据库的理论基础。这也是“关系型数据库”名称的由来：**以关系模型为理论基础，使用二维表组织数据，通过关系运算实现数据查询。**
+  - 非关系型数据库（**NoSQL，Not\-Only SQL**）使用其他方式组织数据：例如字典
+- **键**用于标识元组，以及建立不同关系之间的联系。
+  - **主键（Primary Key）：**表中用于唯一标识每一条记录的一个或多个字段。主键的值必须唯一且不能为空（`NULL`），一张表只能定义一个主键，但该主键可以由多个字段共同组成。
+  - **外键（Foreign Key）：**表中用于引用本表或其他表中主键（或其他满足唯一性要求的字段）的一个或多个字段，用于建立表之间的联系，并保证数据的参照完整性。
+![](../content/assets/notes/python程序设计与数据科学/image-117.png)
+
+（2）关系代数
+
+- **传统的集合运算符**
+  - **并 ∪**：取两个关系的并集，要求两个关系“同构”（即属性名和属性类型一致）。
+  - **差 −**：取在一个关系中有而另一个关系没有的元组。
+  - **交 ∩**：取两个关系的交集（本质上是集合的交集）。
+  - **笛卡尔积 ×**：两个关系所有元组的组合，得到一个新的大关系。
+- **专门的关系运算符**（数据库特有）
+  - **选择 σ**：从关系里选出满足某个条件的元组（类似 SQL 里的 `WHERE`）。
+  - **投影 π**：从关系里选出某些属性列（类似 SQL 的 `SELECT column1, column2`）。
+  - **连接 ⨝**：把两个关系按照某个条件结合起来（SQL 的 `JOIN`）。
+  - **除 ÷**：用得不多，一般用于查询“包含了另一个关系所有元素的元组”。
+（3）常见数据库及应用场景
+
+- **按数据模型分类：**
+| 类型 | 数据组织方式 | 代表性数据库 |
+| --- | --- | --- |
+| 关系型数据库 | 二维关系表 | MySQL、PostgreSQL、SQLite、DuckDB |
+| 键值数据库 | Key\-Value | Redis |
+| 文档数据库 | 类 JSON 文档 | MongoDB |
+| 图数据库 | 节点与边 | Neo4j |
+| 宽列数据库 | 行键与列族等 | Cassandra、HBase |
+- **按部署方式分类**
+  **嵌入式数据库：** 数据库引擎直接嵌入应用程序进程，无须启动独立的数据库服务器。
+
+  **客户端—服务端数据库：** 数据库管理系统作为独立服务运行，应用程序通过数据库连接与服务器通信。
+- **按储存方式分类：**
+  **行式存储**（SQLite、MySQL、PostgreSQL）
+
+  **列式存储**（DuckDB、ClickHouse）
+
+  ![](../content/assets/notes/python程序设计与数据科学/image-118.png)
+
+  （列式存储可以减少不必要的字段读取，通常更容易进行数据压缩。）
+（4）OLTP 与 OLAP
+
+OLTP 与 OLAP 描述的是数据处理的**工作负载类型**，并不意味着一种数据库只能承担其中一种任务。
+
+- **在线事务处理（**OLTP**）**，主要用于处理日常业务中的数据读写操作，具有操作频繁、单次涉及数据量较小、响应速度要求高、强调数据一致性和事务完整性等特点。
+- **在线分析处理（**OLAP**），**主要用于对大量数据进行查询、统计、聚合和分析，为研究与决策提供支持。具有单次处理数据量大、查询逻辑复杂、以读取和计算为主等特点。
+### 8\.2 SQL语句
+
+### 8\.3 数据库设计与SQLite实践
+
+——即使以后绝大部分 SQL 语句都由 AI 编写，我们依然需要具备判断数据库结构是否合理、数据如何组织的能力。
+
+#### **（1）E\-R模型与E\-R图**
+
+ER 模型（Entity\-Relationship Model，实体—联系模型）是一种用于描述现实世界中实体、属性以及实体之间联系的概念数据模型。它包含三个基本要素：
+
+| 要素 | 定义 | 示例 |
+| --- | --- | --- |
+| 实体（Entity） | 客观存在且可以相互区分的事物 | 股票、指数、策略 |
+| 属性（Attribute） | 用于描述实体的特征 | 股票名称、上市日期 |
+| 联系（Relationship） | 不同实体之间的关联 | 股票属于某个指数 |
+
+我们可以用Mermaid的`erDiagram`声明ER图：
+
+<!-- Unsupported Notion block: column_list -->
+
+<!-- Unsupported Notion block: column -->
+
+![](../content/assets/notes/python程序设计与数据科学/image-119.png)
+
+<!-- Unsupported Notion block: column -->
+
+| **联系含义** | **左侧** | **右侧** |
+| --- | --- | --- |
+| 恰好一个 | `\\|\\|` | `\\|\\|` |
+| 零个或一个 | `\\|o` | `o\\|` |
+| 一个或多个 | `\}\\|` | `\\|\{` |
+| 零个或多个 | `\}o` | `o\{` |
+
+![](../content/assets/notes/python程序设计与数据科学/image-120.png)
+
+完整代码：
+
+```mermaid
+erDiagram
+    STOCK ||--o{ DAILY_PRICE : has
+    STOCK ||--o{ FACTOR_VALUE : has
+    STOCK ||--o{ INDEX_MEMBER : belongs_to
+    INDEX_INFO ||--o{ INDEX_MEMBER : contains
+
+    STOCK {
+        TEXT stock_code PK
+        TEXT stock_name
+        TEXT list_date
+    }
+    DAILY_PRICE {
+        TEXT stock_code PK, FK
+        TEXT trade_date PK
+        REAL open
+        REAL high
+        REAL low
+        REAL close
+        INTEGER volume
+    }
+
+    FACTOR_VALUE {
+        TEXT stock_code PK, FK
+        TEXT trade_date PK
+        TEXT factor_name PK
+        REAL factor_value
+    }
+    INDEX_INFO {
+        TEXT index_code PK
+        TEXT index_name
+    }
+    INDEX_MEMBER {
+        TEXT index_code PK, FK
+        TEXT stock_code PK, FK
+        TEXT entry_date PK
+        TEXT exit_date
+    }
+```
+
+常见的设计逻辑是：一对一关系使用具有唯一性约束的外键；一对多关系在多的一方设置外键；多对多则新建一张中间关联表。
+
+#### **（2）Schema设计**
+
+数据库 Schema（数据库模式）是对数据库逻辑结构的描述，定义了数据如何组织、数据之间具有怎样的联系，以及数据需要满足哪些约束。ER图、数据字典、CREATE TABLE语句都是Schema的呈现形式
+
+**① 数据粒度（Data Granuity）**
+
+**数据粒度指一条数据记录所代表的业务单位及其详细程度。**确定数据粒度后，通常就能进一步确定用于唯一标识记录的业务字段。
+
+可以理解为：我们总能从（Stock, Date,  FqType）这个三维坐标**唯一**确定Close的值。
+
+**② 表的划分**
+
+- 具有不同数据粒度的原始数据应该分别存储；
+- 即使具有相同粒度，但是含义不同的数据也可以考虑分开存储；（eg: 行情表与估值表）
+- 对于因子数量（字段数量）不断增加的研究系统，可以考虑使用长表作为基础因子库，在实际研究时再转换为宽表。但对于 `Open`、`High`、`Low`、`Close` 这类含义明确、结构稳定的行情字段，通常直接采用宽表即可。
+- 避免因同类业务对象数量的增加而不断创建新表，尽可能通过增加**记录**实现业务扩展。
+**③ 字段设计**
+
+字段应具有明确、统一且无歧义的业务含义，同时明确其数据类型、计量单位、精度、缺失值规则和时间口径。
+
+**④ 主键与外键设计**
+
+- 业务字段稳定且唯一时，可以直接采用自然主键。
+- 不存在合适的业务标识时，可以采用**代理主键**。
+- 对于多维度面板数据，可以直接使用联合主键。
+- 外键约束与 `JOIN` 查询是两个独立的概念。
+- 谨慎设置**级联删除**。
+**⑤** **数据完整性约束**
+
+**⑥ 三大范式与反范式设计**
+
+- **第一范式（1NF）：字段原子性**
+  要求每个字段都是不可再分的原子值，不能在一个字段里塞数组、集合或多值。
+- **第二范式（2NF）：消除非主属性对候选键的部分依赖**
+  前提是复合主键。要求非主属性**完全依赖整个候选键**，不能只依赖其中一部分。
+
+  例子：选课表 `(学生ID, 课程ID, 学生姓名, 成绩)`
+
+  - 主键：`(学生ID, 课程ID)`
+  - `成绩` 依赖整个主键，OK；
+  - `学生姓名` 只依赖 `学生ID`，是部分依赖，不合 2NF。
+  - 拆成：`学生表(学生ID, 学生姓名)`、`选课表(学生ID, 课程ID, 成绩)`。
+- **第三范式（3NF）：消除非主属性对候选键的传递依赖**
+  要求非主属性不依赖其他非主属性。即不能出现 `A \-\> B \-\> C` 这种传递依赖。
+
+  例子：`学生表(学生ID, 系ID, 系主任)`
+
+  - `学生ID \-\> 系ID`，`系ID \-\> 系主任`，于是 `学生ID \-\> 系主任` 是传递依赖。
+  - 拆成：`学生表(学生ID, 系ID)`、`系表(系ID, 系主任)`。
+- **反范式设计（Denormalization）：**指在规范化设计的基础上，为了提高查询效率、降低查询复杂度或满足特定业务需求，**主动引入一定的数据冗余**。
+  - 常见的反范式：冗余字段、宽表、保存派生指标（预聚合、复杂查询预保存）
+#### （3）SQLite实践
+
+**① SQLite基础**
+
+SQLite 是一个轻量级、嵌入式、无须独立服务器的关系型数据库管理系统。它有三种使用方式：SQLite CLI、图形界面（以Letos为例）和Python 接口，Python 自带 `sqlite3` 模块，无须额外通过 pip 安装。
+
+```python
+import sqlite3
+conn = sqlite3.connect("stock.db")
+conn.close()
+```
+
+**② 数据定义语言（DDL）**
+
+**A：CREATE TABLE 创建数据表**
+
+```sql
+CREATE TABLE [IF NOT EXISTS] table_name (
+    column_name data_type constraints,
+    ...
+    
+    PRIMARY KEY (..., ...)
+    FOREIGN KEY (stock_code) REFERENCES stock_info(stock_code),
+    CHECK ......
+);
+```
+
+- 约束可以直接写在字段定义后，也可以在表定义的末尾单独声明。
+- 联合主键、联合唯一性约束及跨字段检查约束，需要使用表级约束，写在最后面
+- 可以使用 `CREATE TABLE AS SELECT`创建新表
+B：**ALTER TABLE：修改表结构**
+
+```sql
+// 新增字段
+ALTER TABLE table_name
+ADD COLUMN col_new;
+
+// 删除字段
+ALTER TABLE table_name
+DROP COLUMN col_new;
+
+// 重命名字段
+ALTER TABLE table_name
+RENAME COLUMN col_vol TO col_new
+
+//重命名数据表
+ALTER TABLE table_name
+RENAME TO table_name_new
+```
+
+**C\. DROP TABLE：删除数据表**
+
+```sql
+DROP TABLE table_name [IF EXISTS table_name]
+```
+
+**③ 数据操纵语言（DML）**
+
+主要用于增加、修改和删除数据。
+
+A：INSERT 插入数据
+
+```sql
+INSERT INTO stock_info (stock_code, stock_name)
+VALUES
+    ('000001.SZ', '平安银行'),
+    ('600036.SH', '招商银行'),
+    ('300750.SZ', '宁德时代');
+    
+// 或者，如果提供了所有字段的值，可以省略字段名称
+INSERT INTO stock_info VALUES ('600519.SH', '贵州茅台', '2001-08-27', NULL);
+```
+
+B：UPDATE 更新数据
+
+```sql
+UPDATE daily_price
+SET close = 1460.00
+WHERE stock_code = '600519.SH'
+  AND trade_date = '2026-11-27';
+
+// UPDATE支持根据原有数据进行计算
+UPDATE daily_price SET volume = volume * 100;
+```
+
+- 如果不指定WHERE，UPDATE将作用于全部数据
+
+C：**DELETE：删除数据**
+
+```sql
+DELETE FROM daily_price
+WHERE stock_code = '600519.SH'
+  AND trade_date = '2026-11-27';
+```
+
+**D：冲突处理**
+
+**INSERT OR IGNORE**：跳过违反适用约束的记录
+
+**INSERT OR REPLACE**：对主键或唯一性冲突，删除冲突记录后重新插入（谨慎使用）
+
+**UPSERT**：记录不存在时插入，存在指定的唯一性冲突时更新（重要）
+
+- eg1: 现有数据表，主键为(stock\_code,  trade\_date)：
+| stock\_code | trade\_date | close | volume |
+| --- | --- | --- | --- |
+| A | 2026\-11\-26 | 10\.5 | 10000 |
+
+  - 执行**INSERT OR REPLACE后：**
+```sql
+INSERT OR REPLACE INTO daily_price (
+    stock_code, trade_date, close
+)
+VALUES ('A', '2026-11-26', 10.8);
+```
+
+| stock\_code | trade\_date | close | volume |
+| --- | --- | --- | --- |
+| A | 2026\-11\-26 | 10\.8 | NULL |
+
+  - 执行**UPSERT后（注意写法, excluded是一个内置的特殊表名）**
+```sql
+INSERT INTO daily_price (
+	stock_code, trade_date, close
+)
+VALUES ('A', '2026-11-26', 10.8)
+ON CONFLICT (stock_code, trade_date)
+DO UPDATE SET close = excluded.close
+```
+
+| stock\_code | trade\_date | close | volume |
+| --- | --- | --- | --- |
+| A | 2026\-11\-26 | 10\.8 | 10000 |
+- eg2: 利用UPSERT特性实现新数据的更新时间晚于已有数据时，才执行更新
+```sql
+INSERT INTO daily_price (
+    stock_code, trade_date, close, updated_at
+)
+VALUES ('A', '2026-11-26', 10.8, '2026-11-27 09:00:00')
+ON CONFLICT (stock_code, trade_date)
+DO UPDATE SET
+    close = excluded.close,
+    updated_at = excluded.updated_at
+WHERE excluded.updated_at > daily_price.updated_at;
+```
+
+**④** **SQLite 特有机制：PRAGMA、ROWID 与 STRICT**
+
+`PRAGMA` 是 SQLite 提供的一种特殊 SQL 扩展，用于查询数据库内部信息、修改数据库配置以及控制数据库引擎的运行行为。
+
+```sql
+PRAGMA table_info(daily_price); // 查询表结构
+
+PRAGMA foreign_keys = ON; // SQLite 通常需要显式开启外键检查
+
+PRAGMA journal_mode = WAL; // WAL模式
+
+PRAGMA busy_timeout = 5000; // 设置锁等待时间，单位为毫秒
+
+PRAGMA synchronous = NORMAL; // 同步级别
+```
+
+- **WAL（Write\-Ahead Logging，预写日志）**是一种日志记录机制，可以改善 SQLite 的读写并发性能。但是没有改变同一时刻只允许一个写事务的基本限制。
+## 九、WEB与爬虫篇
+
+【待补充】
+
+## 十、项目架构篇
+
+【待补充】

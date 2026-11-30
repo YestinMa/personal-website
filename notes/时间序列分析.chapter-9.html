@@ -43,46 +43,19 @@
       <div class="article-meta">
         <span>笔记</span><span>2025-09-01</span><span>study</span>
       </div>
-      <div class="article-content"><h2 id="lecture-9-动态因子模型">Lecture 9 动态因子模型</h2>
-<h3 id="动态因子的静态堆叠">动态因子的静态堆叠</h3>
-<p>若观测方程包含动态因子 fₜ 的 0 至 s 阶滞后，可定义：</p>
-<div class="math-block">$$F_t
+      <div class="article-content"><h2>Lecture 9 动态因子模型</h2><h3>动态因子的静态堆叠</h3><p>若观测方程包含动态因子 fₜ 的 0 至 s 阶滞后，可定义：</p><div class="math-block" data-tex="display">F_t
 =
 (f_t^\top,f_{t-1}^\top,\ldots,f_{t-s}^\top)^\top,
 \qquad
-X_t=\Lambda F_t+e_t.$$</div>
-<p>动态模型因此可写成静态因子形式；若动态因子维数为 q，堆叠后的静态因子数最多为 q(s+1)。</p>
-<h3 id="状态空间模型">状态空间模型</h3>
-<p>线性高斯状态空间模型由状态方程和观测方程组成：</p>
-<div class="math-block">$$s_t=As_{t-1}+B\eta_t,
+X_t=\Lambda F_t+e_t.</div><p>动态模型因此可写成静态因子形式；若动态因子维数为 q，堆叠后的静态因子数最多为 q(s+1)。</p><h3>状态空间模型</h3><p>线性高斯状态空间模型由状态方程和观测方程组成：</p><div class="math-block" data-tex="display">s_t=As_{t-1}+B\eta_t,
 \qquad
-X_t=Cs_t+\nu_t,$$</div>
-<p>其中 sₜ 是不可观测状态，Xₜ 是含测量误差的观测。动态因子及其滞后可放入 sₜ。</p>
-<h3 id="kalman-filter-prediction-update">Kalman filter：prediction–update</h3>
-<p><strong>Prediction</strong></p>
-<div class="math-block">$$s_{t|t-1}=As_{t-1|t-1},
+X_t=Cs_t+\nu_t,</div><p>其中 sₜ 是不可观测状态，Xₜ 是含测量误差的观测。动态因子及其滞后可放入 sₜ。</p><h3>Kalman filter：prediction–update</h3><p><strong>Prediction</strong></p><div class="math-block" data-tex="display">s_{t|t-1}=As_{t-1|t-1},
 \qquad
-P_{t|t-1}=AP_{t-1|t-1}A^\top+BQB^\top.$$</div>
-<p>创新及其方差为：</p>
-<div class="math-block">$$v_t=X_t-Cs_{t|t-1},
+P_{t|t-1}=AP_{t-1|t-1}A^\top+BQB^\top.</div><p>创新及其方差为：</p><div class="math-block" data-tex="display">v_t=X_t-Cs_{t|t-1},
 \qquad
-S_t=CP_{t|t-1}C^\top+R.$$</div>
-<p><strong>Update</strong></p>
-<div class="math-block">$$K_t=P_{t|t-1}C^\top S_t^{-1},$$</div>
-<div class="math-block">$$s_{t|t}=s_{t|t-1}+K_tv_t,
+S_t=CP_{t|t-1}C^\top+R.</div><p><strong>Update</strong></p><div class="math-block" data-tex="display">K_t=P_{t|t-1}C^\top S_t^{-1},</div><div class="math-block" data-tex="display">s_{t|t}=s_{t|t-1}+K_tv_t,
 \qquad
-P_{t|t}=(I-K_tC)P_{t|t-1}.$$</div>
-<p>Kalman gain Kₜ 在模型预测与新观测之间分配权重：观测噪声越大，越依赖预测；状态不确定性越大，越依赖新数据。</p>
-<h3 id="filter-与-smoother">Filter 与 smoother</h3>
-<ul>
-<li><strong>Filter：sₜ|ₜ</strong> 只使用截至 t 的信息，适合实时估计和预测。
-</li>
-<li><strong>Smoother：sₜ|T</strong> 使用完整样本及未来信息，适合历史状态估计和参数分析。
-</li>
-<li>实时应用不能使用 smoother，否则会产生前视偏差。
-</li></ul>
-<blockquote><p>来源：Lecture 9 Dynamic Factor Models.pdf（Xu Zheng）。</p></blockquote>
-</div>
+P_{t|t}=(I-K_tC)P_{t|t-1}.</div><p>Kalman gain Kₜ 在模型预测与新观测之间分配权重：观测噪声越大，越依赖预测；状态不确定性越大，越依赖新数据。</p><h3>Filter 与 smoother</h3><ul><li><strong>Filter：sₜ|ₜ</strong> 只使用截至 t 的信息，适合实时估计和预测。</li><li><strong>Smoother：sₜ|T</strong> 使用完整样本及未来信息，适合历史状态估计和参数分析。</li><li>实时应用不能使用 smoother，否则会产生前视偏差。</li></ul><blockquote>来源：Lecture 9 Dynamic Factor Models.pdf（Xu Zheng）。</blockquote></div>
     <nav class="chapter-pagination" aria-label="相邻章节"><a href="时间序列分析.chapter-8.html">← Lecture 8 因子模型</a> <a href="时间序列分析.chapter-10.html">Lecture 10 ARCH 与 GARCH →</a></nav></article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">
