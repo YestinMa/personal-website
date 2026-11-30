@@ -21,6 +21,15 @@ function buildHeadingId(text, usedIds) {
   return id;
 }
 
+function getHeadingLabel(heading) {
+  if (!heading.querySelector(".katex > .katex-mathml")) return heading.textContent.trim();
+
+  // KaTeX 同时输出供读屏使用的 MathML 和可见公式，目录只取可见文字。
+  const copy = heading.cloneNode(true);
+  copy.querySelectorAll(".katex > .katex-mathml").forEach((node) => node.remove());
+  return copy.textContent.trim();
+}
+
 function collectHeadingEntries() {
   const headings = [...document.querySelectorAll(".article-content h1, .article-content h2, .article-content h3, .article-content h4")];
   const usedIds = new Set(headings.map((heading) => heading.id).filter(Boolean));
@@ -36,7 +45,7 @@ function collectHeadingEntries() {
       heading.id = heading.id || buildHeadingId(heading.textContent, usedIds);
       const level = Number(heading.tagName.slice(1));
       if (level === rootLevel) chapterId = heading.id;
-      return { heading, id: heading.id, label: heading.textContent.trim(), level, chapterId };
+      return { heading, id: heading.id, label: getHeadingLabel(heading), level, chapterId };
     }),
   };
 }

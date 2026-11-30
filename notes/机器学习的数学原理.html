@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="机器学习的数学原理">
   <title>机器学习的数学原理 — Yuyao Ma</title>
-  <link rel="stylesheet" href="../css/style.css?v=2.1.2">
+  <link rel="stylesheet" href="../css/style.css?v=2.1.3">
   <link rel="stylesheet" href="../css/vendor/katex-0.16.11/katex.min.css">
-</head>
-<body class="article-page article-notes-page">
+<script>if(location.hash){try{const f=new Map([["二-线性回归","机器学习的数学原理.chapter-2.html"],["最小二乘法","机器学习的数学原理.chapter-2.html"],["噪声为高斯分布的-mle","机器学习的数学原理.chapter-2.html"],["权重先验也为高斯分布的-map","机器学习的数学原理.chapter-2.html"],["正则化","机器学习的数学原理.chapter-2.html"],["l1-lasso","机器学习的数学原理.chapter-2.html"],["l2-ridge","机器学习的数学原理.chapter-2.html"],["小结-2","机器学习的数学原理.chapter-2.html"],["三-线性分类","机器学习的数学原理.chapter-3.html"],["两分类-硬分类-感知机算法","机器学习的数学原理.chapter-3.html"],["两分类-硬分类-线性判别分析-lda","机器学习的数学原理.chapter-3.html"],["两分类-软分类-概率判别模型-logistic-回归","机器学习的数学原理.chapter-3.html"],["两分类-软分类-概率生成模型-高斯判别分析-gda","机器学习的数学原理.chapter-3.html"],["两分类-软分类-概率生成模型-朴素贝叶斯","机器学习的数学原理.chapter-3.html"],["小结-3","机器学习的数学原理.chapter-3.html"],["四-降维","机器学习的数学原理.chapter-4.html"],["线性降维-主成分分析-pca","机器学习的数学原理.chapter-4.html"],["损失函数","机器学习的数学原理.chapter-4.html"],["svd-与-pcoa","机器学习的数学原理.chapter-4.html"],["p-pca","机器学习的数学原理.chapter-4.html"],["小结-4","机器学习的数学原理.chapter-4.html"],["五-支持向量机","机器学习的数学原理.chapter-5.html"],["约束优化问题","机器学习的数学原理.chapter-5.html"],["hard-margin-svm","机器学习的数学原理.chapter-5.html"],["soft-margin-svm","机器学习的数学原理.chapter-5.html"],["kernel-method","机器学习的数学原理.chapter-5.html"],["小结-5","机器学习的数学原理.chapter-5.html"]]).get(decodeURIComponent(location.hash.slice(1)));if(f)location.replace(f+location.hash)}catch{}}</script></head>
+<body data-note-file="机器学习的数学原理.html" class="article-page article-notes-page">
   <header class="site-header">
     <a class="site-mark" href="../index.html" aria-label="Yuyao Ma home">YM</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
@@ -32,12 +32,12 @@
     <article class="article-main">
       <div class="article-mobile-nav">
         <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
-        <details><summary>Chapters</summary><ol class="article-nav" data-toc-list></ol></details>
+        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="机器学习的数学原理.html" aria-current="page">一、引入</a></li><li><a href="机器学习的数学原理.chapter-2.html">二、线性回归</a></li><li><a href="机器学习的数学原理.chapter-3.html">三、线性分类</a></li><li><a href="机器学习的数学原理.chapter-4.html">四、降维</a></li><li><a href="机器学习的数学原理.chapter-5.html">五、支持向量机</a></li></ol></details>
       </div>
       <a class="article-back" href="../notes-blogs.html">← Notes &amp; Blogs</a>
       <h1 class="article-title">机器学习的数学原理</h1>
       <div class="article-meta">
-        <span>笔记 · v1.2</span><span>2025-08-31</span><span>study</span>
+        <span>笔记</span><span>2025-08-31</span><span>study</span>
         <span class="article-tags"><span>notes</span></span>
       </div>
       <div class="article-content"><h1 id="一-引入">一、引入</h1>
@@ -205,405 +205,12 @@ Cov(x,y)&amp;=\mathbb{E}[(x-\mu)(Ax-A\mu+\epsilon)^T]\\
 <p>根据之前的公式，我们可以得到：</p>
 <div class="math-block">$$\mathbb{E}[x|y]=\mu+\Lambda^{-1}A^T(L^{-1}+A\Lambda^{-1}A^T)^{-1}(y-A\mu-b)$$</div>
 <div class="math-block">$$Var[x|y]=\Lambda^{-1}-\Lambda^{-1}A^T(L^{-1}+A\Lambda^{-1}A^T)^{-1}A\Lambda^{-1}$$</div>
-<h1 id="二-线性回归">二、线性回归</h1>
-<p>假设数据集为：</p>
-<div class="math-block">$$\mathcal{D}=\{(x_1,y_1),(x_2,y_2),\cdots,(x_N,y_N)\}$$</div>
-<p>后面我们记：</p>
-<div class="math-block">$$X=(x_1,x_2,\cdots,x_N)^T,\quad Y=(y_1,y_2,\cdots,y_N)^T$$</div>
-<p>线性回归假设：</p>
-<div class="math-block">$$f(w)=w^Tx$$</div>
-<h2 id="最小二乘法">最小二乘法</h2>
-<p>对这个问题，采用二范数定义的平方误差来定义损失函数：</p>
-<div class="math-block">$$L(w)=\sum\limits_{i=1}^N\|w^Tx_i-y_i\|_2^2$$</div>
-<p>展开得到：</p>
-<div class="math-block">$$\begin{aligned}
-L(w)&amp;=(w^Tx_1-y_1,\cdots,w^Tx_N-y_N)\cdot(w^Tx_1-y_1,\cdots,w^Tx_N-y_N)^T\\
-&amp;=(w^TX^T-Y^T)\cdot(Xw-Y)\\
-&amp;=w^TX^TXw-Y^TXw-w^TX^TY+Y^TY\\
-&amp;=w^TX^TXw-2w^TX^TY+Y^TY
-\end{aligned}$$</div>
-<p>最小化这个值的 \(\hat {w}\)：</p>
-<div class="math-block">$$\begin{aligned}
-\hat{w}=\arg\min\limits_wL(w)
-&amp;\Longrightarrow \frac{\partial}{\partial w}L(w)=0\\
-&amp;\Longrightarrow 2X^TX\hat{w}-2X^TY=0\\
-&amp;\Longrightarrow \hat{w}=(X^TX)^{-1}X^TY=X^+Y
-\end{aligned}$$</div>
-<p>这个式子中， \((X^TX)^{-1}X^T\) 又被称为伪逆。对于行满秩或者列满秩的 \(X\)，可以直接求解；但是对于非满秩的样本集合，需要使用奇异值分解（SVD）的方法。对 \(X\) 求奇异值分解，得到：</p>
-<div class="math-block">$$X=U\Sigma V^T$$</div>
-<p>于是：</p>
-<div class="math-block">$$X^+=V\Sigma^{-1}U^T$$</div>
-<p>在几何上，最小二乘法相当于模型（这里就是直线）和试验值的距离的平方求和。假设我们的试验样本张成一个 \(p\) 维空间（满秩的情况）： \(X=mathrm{Span}(x_1,cdots,x_N)\)，而模型可以写成  \(f(w)=X\beta\)，也就是 \(x_1,\cdots,x_N\) 的某种组合，而最小二乘法就是说希望 \(Y\) 和这个模型距离越小越好，于是它们的差应该与这个张成的空间垂直：</p>
-<div class="math-block">$$X^T(Y-X\beta)=0\Longrightarrow \beta=(X^TX)^{-1}X^TY$$</div>
-<h2 id="噪声为高斯分布的-mle">噪声为高斯分布的 MLE</h2>
-<p>对于一维的情况，记  \(y=w^Tx+\epsilon, \epsilon\sim\mathcal{N}(0,\sigma^2)\)，那么 \(y\sim\mathcal{N}(w^Tx,\sigma^2)\)。代入极大似然估计中：</p>
-<div class="math-block">$$\begin{aligned}
-L(w)=\log p(Y|X,w)
-&amp;=\log\prod\limits_{i=1}^Np(y_i|x_i,w)\\
-&amp;=\sum\limits_{i=1}^N\log\left(\frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{(y_i-w^Tx_i)^2}{2\sigma^2}}\right)\\
-\arg\max\limits_wL(w)&amp;=\arg\min\limits_w\sum\limits_{i=1}^N(y_i-w^Tx_i)^2
-\end{aligned}$$</div>
-<p>这个表达式和最小二乘估计得到的结果一样。</p>
-<h2 id="权重先验也为高斯分布的-map">权重先验也为高斯分布的 MAP</h2>
-<p>取先验分布 \(w\sim\mathcal{N}(0,\sigma_0^2)\)。于是：</p>
-<div class="math-block">$$\begin{aligned}
-\hat{w}=\arg\max\limits_wp(w|Y)
-&amp;=\arg\max\limits_wp(Y|w)p(w)\\
-&amp;=\arg\max\limits_w\big(\log p(Y|w)+\log p(w)\big)\\
-&amp;=\arg\min\limits_w\left[(y-w^Tx)^2+\frac{\sigma^2}{\sigma_0^2}w^Tw\right]
-\end{aligned}$$</div>
-<p>这里省略了 \(X\)， \(p(Y)\) 和 \(w\) 没有关系，同时也利用了上面高斯分布的 MLE 的结果。</p>
-<p>我们将会看到，超参数 \(\sigma_0\) 的存在和下面会介绍的 Ridge 正则项可以对应。同样地，如果将先验分布取为 Laplace 分布，那么就会得到和 L1 正则类似的结果。</p>
-<h2 id="正则化">正则化</h2>
-<p>在实际应用时，如果样本容量不远远大于样本的特征维度，很可能造成过拟合。对这种情况，我们有下面三个解决方式：</p>
-<ol>
-<li>加数据
-</li>
-<li>特征选择（降低特征维度）如 PCA 算法
-</li>
-<li>正则化
-</li></ol>
-<p>正则化一般是在损失函数（如上面介绍的最小二乘损失）上加入正则化项（表示模型的复杂度对模型的惩罚），下面我们介绍一般情况下的两种正则化框架：</p>
-<div class="math-block">$$\begin{aligned}
-L1:&amp;\ \arg\min\limits_wL(w)+\lambda\|w\|_1,\quad \lambda&gt;0\\
-L2:&amp;\ \arg\min\limits_wL(w)+\lambda\|w\|_2^2,\quad \lambda&gt;0
-\end{aligned}$$</div>
-<p>下面对最小二乘误差分别分析这两者的区别。</p>
-<h3 id="l1-lasso">L1 Lasso</h3>
-<p>L1 正则化可以引起稀疏解。</p>
-<p>从最小化损失的角度看，由于 L1 项求导在 0 附近的左右导数都不是 0，因此更容易取到 0 解。</p>
-<p>从另一个方面看，L1 正则化相当于：</p>
-<div class="math-block">$$\arg\min\limits_wL(w)$$</div>
-<p>满足约束：</p>
-<div class="math-block">$$\|w\|_1&lt;C$$</div>
-<p>我们已经看到平方误差损失函数在 \(w\) 空间是一个椭球，因此上式求解就是椭球和 \(\|w\|_1=C\) 的切点，因此更容易相切在坐标轴上。</p>
-<h3 id="l2-ridge">L2 Ridge</h3>
-<div class="math-block">$$\begin{aligned}
-\hat{w}=\arg\min\limits_wL(w)+\lambda w^Tw
-&amp;\Longrightarrow \frac{\partial}{\partial w}L(w)+2\lambda w=0\\
-&amp;\Longrightarrow 2X^TX\hat{w}-2X^TY+2\lambda\hat{w}=0\\
-&amp;\Longrightarrow \hat{w}=(X^TX+\lambda I)^{-1}X^TY
-\end{aligned}$$</div>
-<p>可以看到，这个正则化参数和前面的 MAP 结果不谋而合。利用 2 范数进行正则化不仅可以使模型选择较小的参数，同时也避免 \(X^TX\) 不可逆的问题。</p>
-<h2 id="小结-2">小结</h2>
-<p>线性回归模型是最简单的模型，但是麻雀虽小，五脏俱全。在这里，我们利用最小二乘误差得到了闭式解。同时也发现，在噪声为高斯分布的时候，MLE 的解等价于最小二乘误差，而增加了正则项后，最小二乘误差加上 L2 正则项等价于高斯噪声先验下的 MAP 解，加上 L1 正则项后，等价于 Laplace 噪声先验。</p>
-<p>传统的机器学习方法或多或少都有线性回归模型的影子：</p>
-<ol>
-<li>线性模型往往不能很好地拟合数据，因此有三种方案克服这一劣势：
-</li>
-<li>对特征的维数进行变换，例如多项式回归模型就是在线性特征的基础上加入高次项。
-<ol>
-<li>在线性方程后面加入一个非线性变换，即引入一个非线性的激活函数，典型的有线性分类模型如感知机。
-</li>
-<li>对于一致的线性系数，我们进行多次变换，这样同一个特征不仅仅被单个系数影响，例如多层感知机（深度前馈网络）。
-</li></ol>
-</li>
-<li>线性回归在整个样本空间都是线性的，我们修改这个限制，在不同区域引入不同的线性或非线性，例如线性样条回归和决策树模型。
-</li>
-<li>线性回归中使用了所有的样本，但是对数据预先进行加工学习的效果可能更好（所谓的维数灾难，高维度数据更难学习），例如 PCA 算法和流形学习。
-</li></ol>
-<h1 id="三-线性分类">三、线性分类</h1>
-<p>对于分类任务，线性回归模型就无能为力了，但是我们可以在线性模型的函数后再加入一层激活函数，这个函数是非线性的，激活函数的反函数叫做链接函数。我们有两种线性分类的方式：</p>
-<ol>
-<li>硬分类，我们直接需要输出观测对应的分类。这类模型的代表为：
-</li>
-<li>线性判别分析（Fisher 判别）
-<ol>
-<li>感知机
-</li></ol>
-</li>
-<li>软分类，产生不同类别的概率，这类算法根据概率方法的不同分为两种：
-</li>
-<li>生成式（根据贝叶斯定理先计算参数后验，再进行推断）：高斯判别分析（GDA）和朴素贝叶斯等为代表
-</li>
-<li>GDA
-<ol>
-<li>Naive Bayes
-</li></ol>
-<ol>
-<li>判别式（直接对条件概率进行建模）：Logistic 回归
-</li></ol>
-</li></ol>
-<h2 id="两分类-硬分类-感知机算法">两分类-硬分类-感知机算法</h2>
-<p>我们选取激活函数为：</p>
-<div class="math-block">$$sign(a)=\left\{\begin{matrix}+1,&amp;a\ge 0\\-1,&amp;a&lt;0\end{matrix}\right.$$</div>
-<p>这样就可以将线性回归的结果映射到两分类的结果上了。</p>
-<p>定义损失函数为错误分类的数目，比较直观的方式是使用指示函数，但是指示函数不可导，因此可以定义：</p>
-<div class="math-block">$$L(w)=\sum\limits_{x_i\in\mathcal{D}_{wrong}}-y_iw^Tx_i$$</div>
-<p>其中， \(\mathcal{D}_{wrong}\)是错误分类集合，实际在每一次训练的时候，我们采用梯度下降的算法。损失函数对 \(w\) 的偏导为：</p>
-<div class="math-block">$$\frac{\partial}{\partial w}L(w)=\sum\limits_{x_i\in\mathcal{D}_{wrong}}-y_ix_i$$</div>
-<p>但是如果样本非常多的情况下，计算复杂度较高。但是，实际上我们并不需要绝对的损失函数下降方向，我们只需要损失函数的期望值下降；但是计算期望需要知道真实的概率分布，我们实际只能根据训练数据抽样来估算这个概率分布（经验风险）：</p>
-<div class="math-block">$$\mathbb{E}_{\mathcal D}\left[\mathbb{E}_{\hat p}[\nabla_wL(w)]\right]=\mathbb{E}_{\mathcal D}\left[\frac{1}{N}\sum\limits_{i=1}^N\nabla_wL(w)\right]$$</div>
-<p>我们知道， \(N\) 越大，样本近似真实分布越准确；但是对于一个标准差为 \(\sigma\) 的数据，可以确定的标准差仅和 \(\sqrt{N}\) 成反比，而计算速度却和 \(N\) 成正比。因此可以每次使用较少样本，则在数学期望的意义上损失降低的同时，又可以提高计算速度。如果每次只使用一个错误样本，我们有下面的更新策略（根据泰勒公式，在负方向）：</p>
-<div class="math-block">$$w^{t+1}\leftarrow w^t+\lambda y_ix_i$$</div>
-<p>是可以收敛的。同时使用单个观测更新也可以在一定程度上增加不确定度，从而减轻陷入局部最小的可能。在更大规模的数据上，常用的是小批量随机梯度下降法。</p>
-<h2 id="两分类-硬分类-线性判别分析-lda">两分类-硬分类-线性判别分析 LDA</h2>
-<p>在 LDA 中，我们的基本想法是选定一个方向，将试验样本顺着这个方向投影，投影后的数据需要满足两个条件，从而可以更好地分类：</p>
-<ol>
-<li>相同类内部的试验样本距离接近。
-</li>
-<li>不同类别之间的距离较大。
-</li></ol>
-<p>首先是投影，我们假定原来的数据是向量 \(x\)，那么顺着 \(w\) 方向的投影就是标量：</p>
-<div class="math-block">$$z=w^T\cdot x(=\|w\|\cdot\|x\|\cos\theta)$$</div>
-<p>对第一点，相同类内部的样本更为接近，我们假设属于两类的试验样本数量分别是 \(N_1\) 和 \(N_2\)。那么我们采用方差矩阵来表征每一个类内的总体分布，这里我们使用了协方差的定义，用 \(S\) 表示原数据的协方差：</p>
-<div class="math-block">$$\begin{aligned}
-C_1:Var_z[C_1]&amp;=\frac{1}{N_1}\sum\limits_{i=1}^{N_1}(z_i-\overline{z_{c1}})(z_i-\overline{z_{c1}})^T\\
-&amp;=\frac{1}{N_1}\sum\limits_{i=1}^{N_1}\left(w^Tx_i-\frac{1}{N_1}\sum\limits_{j=1}^{N_1}w^Tx_j\right)\left(w^Tx_i-\frac{1}{N_1}\sum\limits_{j=1}^{N_1}w^Tx_j\right)^T\\
-&amp;=w^T\frac{1}{N_1}\sum\limits_{i=1}^{N_1}(x_i-\overline{x_{c1}})(x_i-\overline{x_{c1}})^Tw\\
-&amp;=w^TS_1w\\
-C_2:Var_z[C_2]&amp;=\frac{1}{N_2}\sum\limits_{i=1}^{N_2}(z_i-\overline{z_{c2}})(z_i-\overline{z_{c2}})^T\\
-&amp;=w^TS_2w
-\end{aligned}$$</div>
-<p>所以类内距离可以记为：</p>
-<div class="math-block">$$Var_z[C_1]+Var_z[C_2]=w^T(S_1+S_2)w$$</div>
-<p>对于第二点，我们可以用两类的均值表示这个距离：</p>
-<div class="math-block">$$\begin{aligned}
-(\overline{z_{c1}}-\overline{z_{c2}})^2
-&amp;=\left(\frac{1}{N_1}\sum\limits_{i=1}^{N_1}w^Tx_i-\frac{1}{N_2}\sum\limits_{i=1}^{N_2}w^Tx_i\right)^2\\
-&amp;=\left(w^T(\overline{x_{c1}}-\overline{x_{c2}})\right)^2\\
-&amp;=w^T(\overline{x_{c1}}-\overline{x_{c2}})(\overline{x_{c1}}-\overline{x_{c2}})^Tw
-\end{aligned}$$</div>
-<p>综合这两点，由于协方差是一个矩阵，于是我们用将这两个值相除来得到我们的损失函数，并最大化这个值：</p>
-<div class="math-block">$$\begin{aligned}
-\hat{w}=\arg\max\limits_wJ(w)
-&amp;=\arg\max\limits_w\frac{(\overline{z_{c1}}-\overline{z_{c2}})^2}{Var_z[C_1]+Var_z[C_2]}\\
-&amp;=\arg\max\limits_w\frac{w^T(\overline{x_{c1}}-\overline{x_{c2}})(\overline{x_{c1}}-\overline{x_{c2}})^Tw}{w^T(S_1+S_2)w}\\
-&amp;=\arg\max\limits_w\frac{w^TS_bw}{w^TS_ww}
-\end{aligned}$$</div>
-<p>这样，我们就把损失函数和原数据集以及参数结合起来了。下面对这个损失函数求偏导，注意我们其实对 \(w\) 的绝对值没有任何要求，只对方向有要求，因此只要一个方程就可以求解了：</p>
-<div class="math-block">$$\begin{aligned}
-&amp;\frac{\partial}{\partial w}J(w)=2S_bw(w^TS_ww)^{-1}-2w^TS_bw(w^TS_ww)^{-2}S_ww=0\\
-&amp;\Longrightarrow S_bw(w^TS_ww)=(w^TS_bw)S_ww\\
-&amp;\Longrightarrow w\propto S_w^{-1}S_bw\propto S_w^{-1}(\overline{x_{c1}}-\overline{x_{c2}})
-\end{aligned}$$</div>
-<p>于是 \(S_w^{-1}(\overline{x_{c1}}-\overline{x_{c2}})\) 就是我们需要寻找的方向。最后可以归一化求得单位的 \(w\) 值。</p>
-<h2 id="两分类-软分类-概率判别模型-logistic-回归">两分类-软分类-概率判别模型-Logistic 回归</h2>
-<p>有时候我们只要得到一个类别的概率，那么我们需要一种能输出 \([0,1]\) 区间的值的函数。考虑两分类模型，我们利用判别模型，希望对 \(p(C|x)\) 建模，利用贝叶斯定理：</p>
-<div class="math-block">$$p(C_1|x)=\frac{p(x|C_1)p(C_1)}{p(x|C_1)p(C_1)+p(x|C_2)p(C_2)}$$</div>
-<p>取 \(a=lnfrac{p(x|C_1)p(C_1)}{p(x|C_2)p(C_2)}\)，于是：</p>
-<div class="math-block">$$p(C_1|x)=\frac{1}{1+\exp(-a)}$$</div>
-<p>上面的式子叫 Logistic Sigmoid 函数，其参数表示了两类联合概率比值的对数。在判别式中，不关心这个参数的具体值，模型假设直接对 \(a\) 进行建模。</p>
-<p>Logistic 回归的模型假设是：</p>
-<div class="math-block">$$a=w^Tx$$</div>
-<p>于是，通过寻找 \(w\) 的最佳值可以得到在这个模型假设下的最佳模型。概率判别模型常用最大似然估计的方式来确定参数。</p>
-<p>对于一次观测，获得分类 \(y\) 的概率为（假定 \(C_1=1,C_2=0\)）：</p>
-<div class="math-block">$$p(y|x)=p_1^yp_0^{1-y}$$</div>
-<p>那么对于 \(N\) 次独立全同的观测，MLE 为：</p>
-<div class="math-block">$$\hat{w}=\arg\max_wJ(w)=\arg\max_w\sum\limits_{i=1}^N(y_i\log p_1+(1-y_i)\log p_0)$$</div>
-<p>注意到，这个表达式是交叉熵表达式的相反数乘 \(N\)，MLE 中的对数也保证了可以和指数函数相匹配，从而在大的区间中获取稳定的梯度。</p>
-<p>对这个函数求导数，注意到：</p>
-<div class="math-block">$$p_1&#39;=\left(\frac{1}{1+\exp(-a)}\right)&#39;=p_1(1-p_1)$$</div>
-<p>则：</p>
-<div class="math-block">$$J&#39;(w)=\sum\limits_{i=1}^Ny_i(1-p_1)x_i-p_1x_i+y_ip_1x_i=\sum\limits_{i=1}^N(y_i-p_1)x_i$$</div>
-<p>由于概率值的非线性，放在求和符号中时，这个式子无法直接求解。于是在实际训练的时候，和感知机类似，也可以使用不同大小的批量随机梯度上升（对于最小化就是梯度下降）来获得这个函数的极大值。</p>
-<h2 id="两分类-软分类-概率生成模型-高斯判别分析-gda">两分类-软分类-概率生成模型-高斯判别分析 GDA</h2>
-<p>生成模型中，我们对联合概率分布进行建模，然后采用 MAP 来获得参数的最佳值。两分类的情况，我们采用的假设：</p>
-<ol>
-<li>\(y\sim Bernoulli(\phi)\)
-</li>
-<li>\(x|y=1\sim\mathcal{N}(\mu_1,\Sigma)\)
-</li>
-<li>\(x|y=0\sim\mathcal{N}(\mu_0,\Sigma)\)
-</li></ol>
-<p>那么独立全同的数据集最大后验概率可以表示为：</p>
-<div class="math-block">$$\begin{aligned}
-\arg\max_{\phi,\mu_0,\mu_1,\Sigma}\log p(X|Y)p(Y)
-&amp;=\arg\max_{\phi,\mu_0,\mu_1,\Sigma}\sum\limits_{i=1}^N(\log p(x_i|y_i)+\log p(y_i))\\
-&amp;=\arg\max_{\phi,\mu_0,\mu_1,\Sigma}\sum\limits_{i=1}^N\Big((1-y_i)\log\mathcal{N}(\mu_0,\Sigma)+y_i\log\mathcal{N}(\mu_1,\Sigma)\\
-&amp;\qquad\qquad\qquad\qquad +y_i\log\phi+(1-y_i)\log(1-\phi)\Big)
-\end{aligned}$$</div>
-<p>首先对 \(\phi\) 进行求解，将式子对 \(\phi\) 求偏导：</p>
-<div class="math-block">$$\sum\limits_{i=1}^N\frac{y_i}{\phi}+\frac{y_i-1}{1-\phi}=0\Longrightarrow \phi=\frac{\sum\limits_{i=1}^Ny_i}{N}=\frac{N_1}{N}$$</div>
-<p>然后求解 \(\mu_1\)：</p>
-<div class="math-block">$$\begin{aligned}
-\hat{\mu}_1
-&amp;=\arg\max_{\mu_1}\sum\limits_{i=1}^Ny_i\log\mathcal{N}(\mu_1,\Sigma)\\
-&amp;=\arg\min_{\mu_1}\sum\limits_{i=1}^Ny_i(x_i-\mu_1)^T\Sigma^{-1}(x_i-\mu_1)
-\end{aligned}$$</div>
-<p>由于：</p>
-<div class="math-block">$$\sum\limits_{i=1}^Ny_i(x_i-\mu_1)^T\Sigma^{-1}(x_i-\mu_1)=\sum\limits_{i=1}^Ny_ix_i^T\Sigma^{-1}x_i-2y_i\mu_1^T\Sigma^{-1}x_i+y_i\mu_1^T\Sigma^{-1}\mu_1$$</div>
-<p>求微分左边乘以 \(\Sigma\) 可以得到：</p>
-<div class="math-block">$$\sum\limits_{i=1}^N-2y_i\Sigma^{-1}x_i+2y_i\Sigma^{-1}\mu_1=0\Longrightarrow \mu_1=\frac{\sum\limits_{i=1}^Ny_ix_i}{N_1}$$</div>
-<p>同理：</p>
-<div class="math-block">$$\mu_0=\frac{\sum\limits_{i=1}^N(1-y_i)x_i}{N_0}$$</div>
-<p>最为困难的是求解 $Sigma$。我们的模型假设对正反例采用相同的协方差矩阵。首先我们有：</p>
-<div class="math-block">$$\begin{aligned}
-\sum\limits_{i=1}^N\log\mathcal{N}(\mu,\Sigma)
-&amp;=Const-\frac{1}{2}N\log|\Sigma|-\frac{1}{2}\operatorname{Trace}((x_i-\mu)^T\Sigma^{-1}(x_i-\mu))\\
-&amp;=Const-\frac{1}{2}N\log|\Sigma|-\frac{1}{2}\operatorname{Trace}((x_i-\mu)(x_i-\mu)^T\Sigma^{-1})\\
-&amp;=Const-\frac{1}{2}N\log|\Sigma|-\frac{1}{2}N\operatorname{Trace}(S\Sigma^{-1})
-\end{aligned}$$</div>
-<p>在这个表达式中，我们在标量上加入迹从而可以交换矩阵的顺序。对于包含绝对值和迹的表达式的导数，我们有：</p>
-<div class="math-block">$$\frac{\partial}{\partial A}|A|=|A|A^{-1},\qquad \frac{\partial}{\partial A}\operatorname{Trace}(AB)=B^T$$</div>
-<p>于是：</p>
-<div class="math-block">$$N\Sigma^{-1}-N_1S_1^T\Sigma^{-2}-N_2S_2^T\Sigma^{-2}=0\Longrightarrow \Sigma=\frac{N_1S_1+N_2S_2}{N}$$</div>
-<p>这里应用了类协方差矩阵的对称性。</p>
-<p>于是我们就利用最大后验的方法求得了我们模型假设里面的所有参数。根据模型，可以得到联合分布，也就可以得到用于推断的条件分布了。</p>
-<h2 id="两分类-软分类-概率生成模型-朴素贝叶斯">两分类-软分类-概率生成模型-朴素贝叶斯</h2>
-<p>上面的高斯判别分析是对数据集的分布作出了高斯分布的假设，同时引入伯努利分布作为类先验，从而利用最大后验求得这些假设中的参数。</p>
-<p>朴素贝叶斯对数据的属性之间的关系作出了假设。一般地，我们需要得到 \(p(x|y)\) 这个概率值。由于 \(x\) 有 \(p\) 个维度，因此需要对这么多维度的联合概率进行采样。但是我们知道这么高维度的空间中采样，需要的样本数量非常大才能获得较为准确的概率近似。</p>
-<p>在一般的有向概率图模型中，对各个属性维度之间的条件独立关系作出了不同的假设。其中最为简单的一个假设就是在朴素贝叶斯模型描述中的条件独立性假设：</p>
-<div class="math-block">$$p(x|y)=\prod\limits_{i=1}^pp(x_i|y)$$</div>
-<p>即：</p>
-<div class="math-block">$$x_i\perp x_j|y,\quad \forall i\ne j$$</div>
-<p>于是利用贝叶斯定理，对于单次观测：</p>
-<div class="math-block">$$p(y|x)=\frac{p(x|y)p(y)}{p(x)}=\frac{\prod\limits_{i=1}^pp(x_i|y)p(y)}{p(x)}$$</div>
-<p>对于单个维度的条件概率以及类先验作出进一步的假设：</p>
-<ol>
-<li>\(x_i\) 为连续变量： \(p(x_i|y)=mathcal{N}(\mu_i,\sigma_i^2)\)
-</li>
-<li>\(x_i\) 为离散变量：类别分布（Categorical）： \(p(x_i=i|y)=\theta_i, \sum\limits_{i=1}^K \theta_i=1\)
-</li>
-<li>\(p(y)=\phi^y(1-\phi)^{1-y}\)
-</li></ol>
-<p>对这些参数的估计，常用 MLE 的方法直接在数据集上估计。由于不需要知道各个维度之间的关系，因此所需数据量大大减少了。估算完这些参数，再代入贝叶斯定理中得到类别的后验分布。</p>
-<h2 id="小结-3">小结</h2>
-<p>分类任务分为两类。对于需要直接输出类别的任务，感知机算法中我们在线性模型的基础上加入符号函数作为激活函数，那么就能得到这个类别。但是符号函数不光滑，于是我们采用错误驱动的方式，引入</p>
-<div class="math-block">$$\sum\limits_{x_i\in\mathcal{D}_{wrong}}-y_iw^Tx_i$$</div>
-<p>作为损失函数，然后最小化这个误差，采用批量随机梯度下降的方法来获取最佳的参数值。</p>
-<p>而在线性判别分析中，我们将线性模型看作是数据点在某一个方向的投影，采用类内小、类间大的思路来定义损失函数。其中类内小定义为两类数据的方差之和，类间大定义为两类数据中心点的间距。对损失函数求导得到参数的方向，这个方向就是 \(S_w^{-1}(\overline{x}{c_1}-\overline{x}{c_2})\)，其中 \(S_w\) 为原数据集两类的方差之和。</p>
-<p>另一种任务是输出分类的概率。对于概率模型，我们有两种方案。第一种是判别模型，也就是直接对类别的条件概率建模。将线性模型套入 Logistic 函数中，我们就得到了 Logistic 回归模型，这里的概率解释是两类的联合概率比值的对数是线性的。我们定义的损失函数是交叉熵（等价于 MLE），对这个函数求导得到</p>
-<div class="math-block">$$\frac{1}{N}\sum\limits_{i=1}^N(y_i-p_1)x_i$$</div>
-<p>同样利用批量随机梯度（上升）的方法进行优化。</p>
-<p>第二种是生成模型。生成模型引入了类别的先验，在高斯判别分析中，我们对数据集的数据分布作出了假设，其中类先验是二项分布，而每一类的似然是高斯分布。对这个联合分布的对数似然进行最大化就得到了参数：</p>
-<div class="math-block">$$\frac{\sum\limits_{i=1}^Ny_ix_i}{N_1},\quad \frac{\sum\limits_{i=1}^N(1-y_i)x_i}{N_0},\quad \frac{N_1S_1+N_2S_2}{N},\quad \frac{N_1}{N}$$</div>
-<p>在朴素贝叶斯中，我们进一步对属性的各个维度之间的依赖关系作出假设，条件独立性假设大大减少了数据量的需求。</p>
-<h1 id="四-降维">四、降维</h1>
-<p>我们知道，解决过拟合的问题除了正则化和添加数据之外，降维就是最好的方法。降维的思路来源于维度灾难的问题，我们知道 n 维球的体积为：</p>
-<p>那么在球体积与边长为 2R 的超立方体比值为：</p>
-<p>这就是所谓的维度灾难，在高维数据中，主要样本都分布在立方体的边缘，所以数据集更加稀疏。</p>
-<p>降维的算法分为：</p>
-<ol>
-<li>直接降维，特征选择
-</li>
-<li>线性降维，PCA，MDS 等
-</li>
-<li>分线性，流形包括 Isomap，LLE 等
-</li></ol>
-<p>为了方便，我们首先将协方差矩阵（数据集）写成中心化的形式：</p>
-<p>这个式子利用了中心矩阵 H 的对称性，这也是一个投影矩阵。</p>
-<h2 id="线性降维-主成分分析-pca">线性降维-主成分分析 PCA</h2>
-<h3 id="损失函数">损失函数</h3>
-<p>主成分分析中，我们的基本想法是将所有数据投影到一个子空间中，从而达到降维的目标。为了寻找这个子空间，我们基本想法是：</p>
-<ol>
-<li>所有数据在子空间中更为分散
-</li>
-<li>损失的信息最小，即在补空间的分量少
-</li></ol>
-<p>原来的数据很有可能各个维度之间是相关的，于是我们希望找到一组 p 个新的线性无关的单位基 \(u_i\)，降维就是取其中的 q 个基。于是对于一个样本 \(x_i\)，经过这个坐标变换后：</p>
-<p>对于数据集来说，我们首先将其中心化然后再取上面的式子的第一项，并使用其系数的平方平均作为损失函数并最大化：</p>
-<p>由于每个基都是线性无关的，于是每一个 \(u_j\) 的求解可以分别进行，使用拉格朗日乘子法：</p>
-<p>于是：</p>
-<p>可见，我们需要的基就是协方差矩阵的本征矢。损失函数最大取在本征值前 q 个最大值。</p>
-<p>下面看其“损失的信息最少”这个条件，同样使用系数的平方平均作为损失函数，并最小化：</p>
-<p>同样地：</p>
-<p>损失函数最小取在本征值中剩下的较小几个值。数据集的协方差矩阵可以写成 \(S = UΛU^T\)，直接对这个表达式当然可以得到本征矢。</p>
-<h3 id="svd-与-pcoa">SVD 与 PCoA</h3>
-<p>下面使用实际训练时常常使用的 SVD 直接求得这 q 个本征矢。</p>
-<p>对中心化后的数据集进行奇异值分解：</p>
-<p>于是：</p>
-<p>因此，我们直接对中心化后的数据集进行 SVD，就可以得到特征值和特征向量 V，在新坐标系中的坐标就是：</p>
-<p>由上面的推导，我们也可以得到另一种方法 PCoA 主坐标分析，定义并进行特征值分解：</p>
-<p>由于：</p>
-<p>于是可以直接得到坐标。这两种方法都可以得到主成分，但是由于方差矩阵是 p×p 的，而 T 是 N×N 的，所以对样本量较少的时候可以采用 PCoA 的方法。</p>
-<h3 id="p-pca">p-PCA</h3>
-<p>下面从概率的角度对 PCA 进行分析，概率方法也叫 p-PCA。我们使用线性模型，类似之前 LDA，我们选定一个方向。对原数据 x 属于 p 维实空间，降维后的数据 z 属于 q 维实空间，且 q&lt;p。降维通过一个矩阵变换（投影）进行：</p>
-<p>对于这个模型，我们可以使用期望-最大（EM）的算法进行学习。在进行推断的时候需要求得 \(p(z|x)\)，推断的求解过程和线性高斯模型类似。</p>
-<h2 id="小结-4">小结</h2>
-<p>降维是解决维度灾难和过拟合的重要方法，除了直接的特征选择外，我们还可以采用算法的途径对特征进行筛选。线性的降维方法以 PCA 为代表，在 PCA 中，我们只要直接对数据矩阵进行中心化，然后求奇异值分解或者对数据的协方差矩阵进行分解，就可以得到其主要维度。非线性学习的方法如流形学习则将投影面从平面改为超曲面。</p>
-<h1 id="五-支持向量机">五、支持向量机</h1>
-<p>支持向量机（SVM）算法在分类问题中有着重要地位，其主要思想是最大化两类之间的间隔。按照数据集的特点：</p>
-<ol>
-<li>线性可分问题，如之前的感知机算法处理的问题
-</li>
-<li>线性可分，但只有一点点错误点，如感知机算法发展出来的 Pocket 算法处理的问题
-</li>
-<li>非线性问题，完全不可分，如多层感知机和深度学习处理的问题
-</li></ol>
-<p>这三种情况对于 SVM 分别有下面三种处理手段：</p>
-<ol>
-<li>hard-margin SVM
-</li>
-<li>soft-margin SVM
-</li>
-<li>kernel method
-</li></ol>
-<p>SVM 的求解中大量用到了 Lagrange 乘子法，首先对这种方法进行介绍。</p>
-<h2 id="约束优化问题">约束优化问题</h2>
-<p>一般地，约束优化问题（原问题）可以写成：</p>
-<p>定义 Lagrange 函数：</p>
-<p>那么原问题可以等价于无约束形式：</p>
-<p>这是由于，当满足原问题的不等式约束时，只有 lambda_i=0 才能取得最大值；如果不满足原问题的不等式约束，那么最大值就为 +infty，由于需要取最小值，于是不会取到这个情况。</p>
-<p>这个问题的对偶形式为：</p>
-<p>对偶问题是关于 lambda 和 eta 的最大化问题，并且总有：</p>
-<p>对偶问题的解小于等于原问题。对于一个凸优化问题，如果满足某些条件如 Slater 条件，那么它和其对偶问题满足强对偶关系。记问题的定义域为：</p>
-<p>于是 Slater 条件为：</p>
-<p>其中 Relint 表示相对内部（不包含边界的内部）。</p>
-<p>上面介绍了原问题和对偶问题的对偶关系，但是实际还需要对参数进行求解，求解方法使用 KKT 条件进行：</p>
-<ol>
-<li>可行域：
-</li></ol>
-<div class="math-block">$$	\begin{aligned}
-m_i(x^*)&amp;\le 0\\
-n_j(x^*)&amp;=0\\
-\lambda^*&amp;\ge 0
-\end{aligned}$$</div>
-<ol>
-<li>互补松弛：
-</li></ol>
-<div class="math-block">$$\lambda_i^*m_i(x^*)=0$$</div>
-<ol>
-<li>梯度为 0：
-</li></ol>
-<div class="math-block">$$\left.\frac{\partial L(x,\lambda^*,\eta^*)}{\partial x}\right|_{x=x^*}=0$$</div>
-<h2 id="hard-margin-svm">Hard-margin SVM</h2>
-<p>支撑向量机也是一种硬分类模型。在之前的感知机模型中，我们在线性模型的基础上叠加了符号函数。在几何直观上，如果两类分得很开，那么会存在无穷多条线可以将两类分开。在 SVM 中，我们引入最大化间隔这个概念，间隔指的是数据和直线的距离的最小值，因此最大化这个值反映了我们的模型倾向。</p>
-<p>分割的超平面可以写为：</p>
-<p>那么最大化间隔（约束为分类任务要求）可以写为：</p>
-<p>进一步化为：</p>
-<p>对于这个约束，不妨固定：</p>
-<p>这是由于分开两类的超平面的系数经过比例放缩不会改变这个平面，也相当于给超平面的系数作出了约束。化简后的式子可以表示为：</p>
-<p>这就是一个包含 N 个约束的凸优化问题。</p>
-<p>如果样本数量或维度非常高，直接求解困难甚至不可解，于是需要对这个问题进一步处理。引入 Lagrange 函数：</p>
-<p>原问题等价于：</p>
-<p>交换最小和最大值得到对偶问题：</p>
-<p>由于不等式约束是仿射函数，对偶问题和原问题等价。</p>
-<p>对 b 求偏导：</p>
-<p>对 w 求偏导：</p>
-<p>将上面两个参数代入，得到对偶问题：</p>
-<p>从 KKT 条件得到超平面的参数：</p>
-<p>于是对应的最佳参数为：</p>
-<p>于是这个超平面的参数 w 就是数据点的线性组合，最终的参数值就是部分满足 \(y_i(w^Tx_i+b)=1\) 的向量的线性组合，这些向量也叫支撑向量。</p>
-<h2 id="soft-margin-svm">Soft-margin SVM</h2>
-<p>Hard-margin SVM 只对可分数据可解。对于不可分的情况，我们的基本想法是在损失函数中加入错误分类的可能性。错误分类的个数可以写成：</p>
-<p>这个函数不连续，可以将其改写为：</p>
-<p>求和符号中的式子又叫做 Hinge Function。</p>
-<p>将这个错误加入 Hard-margin SVM 中，于是：</p>
-<p>这个式子中，常数 C 可以看作允许的错误水平。</p>
-<h2 id="kernel-method">Kernel Method</h2>
-<p>核方法可以应用在很多问题上。在分类问题中，对于严格不可分问题，我们引入一个特征转换函数，将原来的不可分数据集变为可分数据集，然后再应用已有模型。往往将低维空间的数据集变为高维空间的数据集后，数据会变得可分。</p>
-<p>应用在 SVM 中时，观察上面的 SVM 对偶问题，在求解的时候需要求得内积。于是不可分数据在通过特征变换后，需要求得变换后的内积。我们常常很难显式求得变换函数，于是直接引入内积的变换函数：</p>
-<p>称 \(k(x,x&#39;)\) 为一个正定核函数，其中 H 是 Hilbert 空间（完备的线性内积空间）。</p>
-<p>例如：</p>
-<p>是一个核函数。正定核函数有下面的等价定义：</p>
-<ol>
-<li>对称性
-</li>
-<li>正定性
-</li></ol>
-<p>也就是对于任意样本点 \(x_1,x_2,…,x_N\) 属于样本空间 X，对应的 Gram Matrix</p>
-<p>是半正定的。</p>
-<h2 id="小结-5">小结</h2>
-<p>分类问题在很长一段时间都依赖 SVM。对于严格可分的数据集，Hard-margin SVM 选定一个超平面，保证所有数据到这个超平面的距离最大。对这个平面施加约束，固定 \(y_i(w^Tx_i+b)=1\)，得到了一个凸优化问题。将这个问题变换成为对偶问题，可以得到等价的解，并求出约束参数：</p>
-<p>对需要的超平面参数的求解采用强对偶问题的 KKT 条件进行。</p>
-<p>当允许一点错误的时候，可以在 Hard-margin SVM 中加入错误项，用 Hinge Function 表示错误项的大小。</p>
-<p>对于完全不可分的问题，我们采用特征转换的方式。在 SVM 中，我们引入正定核函数来直接对内积进行变换，只要这个变换满足对称性和正定性，那么就可以用作核函数。</p></div>
-    </article>
+</div>
+    <nav class="chapter-pagination" aria-label="相邻章节"> <a href="机器学习的数学原理.chapter-2.html">二、线性回归 →</a></nav></article>
 
     <aside class="article-nav article-side-nav" aria-label="Chapters">
       <h2>Chapters</h2>
-      <ol data-toc-list></ol>
+      <ol data-chapter-links><li><a href="机器学习的数学原理.html" aria-current="page">一、引入</a></li><li><a href="机器学习的数学原理.chapter-2.html">二、线性回归</a></li><li><a href="机器学习的数学原理.chapter-3.html">三、线性分类</a></li><li><a href="机器学习的数学原理.chapter-4.html">四、降维</a></li><li><a href="机器学习的数学原理.chapter-5.html">五、支持向量机</a></li></ol>
     </aside>
   </main>
 
@@ -614,7 +221,7 @@ n_j(x^*)&amp;=0\\
   </footer>
 
   <script src="../js/main.js?v=2.3.0"></script>
-  <script src="../js/article.js?v=2.5.0"></script>
+  <script src="../js/article.js?v=2.5.2"></script>
 
 <script defer src="../js/vendor/katex-0.16.11/katex.min.js"></script>
   <script defer src="../js/vendor/katex-0.16.11/auto-render.min.js"></script>

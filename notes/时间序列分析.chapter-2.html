@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="时间序列分析">
+  <title>时间序列分析 — Yuyao Ma</title>
+  <link rel="stylesheet" href="../css/style.css?v=2.1.3">
+  <link rel="stylesheet" href="../css/vendor/katex-0.16.11/katex.min.css">
+</head>
+<body data-note-file="时间序列分析.html" class="article-page article-notes-page">
+  <header class="site-header">
+    <a class="site-mark" href="../index.html" aria-label="Yuyao Ma home">YM</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+      <span></span><span></span><span></span><span class="sr-only">Toggle navigation</span>
+    </button>
+    <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+      <a href="../work.html">Work</a>
+      <a class="active" href="../notes-blogs.html" aria-current="page">Notes</a>
+      <a href="../logs.html">Logs</a>
+      <a href="../index.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="article-layout">
+    <aside class="article-nav article-side-nav" aria-label="All notes">
+      <h2>All Notes</h2>
+      <ol data-note-list></ol>
+    </aside>
+
+    <article class="article-main">
+      <div class="article-mobile-nav">
+        <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
+        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="时间序列分析.html">Lecture 1 平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html" aria-current="page">Lecture 2 渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">Lecture 3 GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">Lecture 4 GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">Lecture 5 单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">Lecture 6 向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">Lecture 7 协整</a></li><li><a href="时间序列分析.chapter-8.html">Lecture 8 因子模型</a></li><li><a href="时间序列分析.chapter-9.html">Lecture 9 动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">Lecture 10 ARCH 与 GARCH</a></li></ol></details>
+      </div>
+      <a class="article-back" href="../notes-blogs.html">← Notes &amp; Blogs</a>
+      <h1 class="article-title">时间序列分析</h1>
+      <div class="article-meta">
+        <span>笔记</span><span>2025-09-01</span><span>study</span>
+        <span class="article-tags"><span>notes</span></span>
+      </div>
+      <div class="article-content"><h2 id="lecture-2-渐近理论">Lecture 2 渐近理论</h2>
+<p>设随机向量序列为 \(\{X_n\}\)，极限为 \(X\)。大样本理论研究样本量增加时，统计量是否收敛、以何种方式收敛，以及围绕极限值的波动速度。</p>
+<h3 id="2-1-依概率收敛与相合性">2.1 依概率收敛与相合性</h3>
+<ul>
+<li>若对任意 \(\varepsilon&gt;0\) 都有 \(P(\|X_n-X\|&gt;\varepsilon)\to0\)，则称 \(X_n\) 依概率收敛到 \(X\)，记为 \(X_n\xrightarrow{p}X\)。估计量 \(\widehat{\theta}_n\) 若满足 \(\widehat{\theta}_n\xrightarrow{p}\theta_0\)，就称它是参数 \(\theta_0\) 的相合估计量。
+</li>
+<li>若均方误差满足 \(\mathbb{E}\|X_n-X\|^2\to0\)，则称为均方收敛。均方收敛蕴含依概率收敛。对常数向量 \(a\)，若 \(X_n\xrightarrow{p}a\)，通常可由均值收敛到 \(a\) 且方差收敛到零来验证。
+</li>
+<li>若 \(P(\lim_{n\to\infty}X_n=X)=1\)，则称 \(X_n\) 几乎处处收敛到 \(X\)，记为 \(X_n\xrightarrow{a.s.}X\)。它比依概率收敛更强。
+</li>
+<li>若 \(X_n\) 的分布函数在极限分布的连续点上收敛，则称 \(X_n\) 依分布收敛到 \(X\)，记为 \(X_n\xrightarrow{d}X\)。依概率收敛蕴含依分布收敛；当极限是常数时，二者等价。
+</li>
+<li>若 \(X_n\xrightarrow{p}X\)，且 \(g\) 连续，则 \(g(X_n)\xrightarrow{p}g(X)\)。
+</li>
+<li>Slutsky 定理：若 \(X_n\xrightarrow{d}X\)、\(Y_n\xrightarrow{p}c\)，则\(X_n+Y_n\xrightarrow{d}X+c\)、\(X_nY_n\xrightarrow{d}cX\)；当 \(c\neq0\) 时，还有 \(X_n/Y_n\xrightarrow{d}X/c\)。
+</li>
+<li>若
+</li></ul>
+<div class="math-block">$$\sqrt{n}\left(\widehat{\theta}_n-\theta_0\right)
+\xrightarrow{d}\mathcal{N}(0,V),$$</div>
+<p>则称 \(\widehat{\theta}_n\) 渐近正态，\(V\) 是其渐近方差。估计量的实际方差约为 \(V/n\)。</p>
+<h3 id="2-2-大数定律与中心极限定理">2.2 大数定律与中心极限定理</h3>
+<p>对独立同分布随机变量，若 \(\mathbb{E}|X_i|&lt;\infty\)，强大数定律给出 \(\overline{X}_n\xrightarrow{a.s.}\mu\)。</p>
+<p>若进一步 \(\operatorname{Var}(X_i)=\sigma^2&lt;\infty\)，Lindeberg-Levy 中心极限定理给出\(\sqrt{n}(\overline{X}_n-\mu)\xrightarrow{d}\mathcal{N}(0,\sigma^2)\)</p>
+<p>对随机向量，若均值为 \(\mu\)、协方差矩阵为 \(\Sigma\)，则\(\sqrt{n}(\overline{X}_n-\mu)\xrightarrow{d}\mathcal{N}(0,\Sigma)\)。</p>
+<p>Lyapunov 中心极限定理允许观测相互独立但不同分布。记 \(s_n^2=\sum_{i=1}^n\sigma_i^2\)，若存在 \(\delta&gt;0\) 使</p>
+<div class="math-block">$$\frac{1}{s_n^{2+\delta}}
+\sum_{i=1}^{n}
+\mathbb{E}|X_i-\mu_i|^{2+\delta}
+\longrightarrow0,$$</div>
+<p>则标准化后的和收敛到标准正态分布。</p>
+<h3 id="2-3-delta-方法">2.3 Delta 方法</h3>
+<p>若 \(\sqrt{n}(\widehat{\theta}-\theta_0)\xrightarrow{d}\mathcal{N}(0,V)\)，且 \(g\) 在 \(\theta_0\) 处连续可微，导数矩阵为 \(G=\partial g(\theta_0)/\partial\theta^\top\)，则</p>
+<div class="math-block">$$\sqrt{n}\left[g(\widehat{\theta})-g(\theta_0)\right]
+\xrightarrow{d}\mathcal{N}(0,GVG^\top).$$</div>
+<p>Delta 方法本质上是对非线性函数作一阶泰勒展开，是构造非线性参数函数标准误和 Wald 检验的基础。</p>
+<h3 id="2-3-时间序列的大数定律">2.3 时间序列的大数定律</h3>
+<p>独立性在时间序列中通常不成立，因此需要用<strong>平稳性、弱相关或遍历性</strong>替代。</p>
+<ul>
+<li>设 \(X_t\) 协方差平稳，均值为 \(\mu\)，自协方差为 \(\gamma(k)\)。样本均值的方差为
+</li></ul>
+<div class="math-block">$$\operatorname{Var}(\overline{X}_T)
+=
+\frac{1}{T}
+\left[
+\gamma(0)
++2\sum_{k=1}^{T-1}
+\left(1-\frac{k}{T}\right)\gamma(k)
+\right].$$</div>
+<p>若 \(\gamma(k)\to0\)，样本均值在适当条件下依概率收敛到 \(\mu\)。若自协方差绝对可和，则</p>
+<div class="math-block">$$T\operatorname{Var}(\overline{X}_T)
+\longrightarrow
+J\equiv\sum_{k=-\infty}^{\infty}\gamma(k).$$</div>
+<p>\(J\) 称为长期方差（long-run variance），也等于零频率处谱密度的 \(2\pi\) 倍。序列相关使样本均值的渐近方差不再只是 \(\gamma(0)\)。</p>
+<p>严格平稳过程若相隔足够远的随机变量之间依赖逐渐消失，则可具有遍历性。遍历定理说明，在平稳遍历条件和有限一阶矩下，\(T^{-1}\sum_{t=1}^{T}X_t\xrightarrow{a.s.}\mathbb{E}(X_t)\)。平稳性保证分布不随时间移动，遍历性保证单条足够长的时间序列可以代表总体分布。</p>
+<h3 id="2-4-时间序列的中心极限定理">2.4 时间序列的中心极限定理</h3>
+<p>对线性过程\(X_t=\mu+\sum_{j=0}^{\infty}\psi_j\varepsilon_{t-j}\)，若创新独立同分布、方差有限且系数绝对可和，则</p>
+<div class="math-block">$$\sqrt{T}\left(\overline{X}_T-\mu\right)
+\xrightarrow{d}
+\mathcal{N}(0,J),
+\qquad
+J=\sigma_\varepsilon^2
+\left(\sum_{j=0}^{\infty}\psi_j\right)^2.$$</div>
+<p>有限阶 MA 是 M-dependent 过程的典型例子：当两个观测间隔超过 M 时，它们相互独立。严格平稳、有限方差的 M-dependent 过程满足中心极限定理，其渐近方差仍是长期方差。</p>
+<p>对一般平稳遍历过程，仅有大数定律还不够。Gordin 条件通过条件期望的衰减和可和性控制长期依赖，使部分和可以近似为鞅差序列，从而得到 \(T^{-1/2}\sum_{t=1}^{T}(X_t-\mu)\xrightarrow{d}\mathcal{N}(0,J)\)。</p>
+<h3 id="2-5-长期方差与-hac-估计">2.5 长期方差与 HAC 估计</h3>
+<p>直接对所有样本自协方差求和并不相合，因为高阶自协方差数量多、估计噪声大。核估计通过对高阶滞后降权解决这一问题：</p>
+<div class="math-block">$$\widehat{J}
+=
+\widehat{\gamma}(0)
++
+2\sum_{k=1}^{T-1}
+K\left(\frac{k}{h}\right)\widehat{\gamma}(k),$$</div>
+<p>其中 \(K(\cdot)\) 是核函数，\(h\) 是带宽或截断阶数。</p>
+<h4 id="常用核函数">常用核函数</h4>
+<ul>
+<li>截断核：带宽内权重为 1，带宽外为 0，边界不连续；
+</li>
+<li>Bartlett 核：\(K(x)=1-|x|\)（\(|x|\leq1\)），对应 Newey-West HAC 估计；
+</li>
+<li>Parzen 核：分段三次多项式，边界更平滑；
+</li>
+<li>Tukey-Hanning 核：\(K(x)=[1+\cos(\pi x)]/2\)（\(|x|\leq1\)）；
+</li>
+<li>Quadratic Spectral 核：不进行硬截断，在均方误差意义下具有良好性质。
+</li></ul>
+<p>相合性通常要求 \(h\to\infty\) 且 \(h/T\to0\)。带宽过小会遗漏长期相关，带宽过大则引入高阶样本自协方差的噪声。</p>
+</div>
+    <nav class="chapter-pagination" aria-label="相邻章节"><a href="时间序列分析.html">← Lecture 1 平稳性与 ARMA 模型</a> <a href="时间序列分析.chapter-3.html">Lecture 3 GMM 估计 →</a></nav></article>
+
+    <aside class="article-nav article-side-nav" aria-label="Chapters">
+      <h2>Chapters</h2>
+      <ol data-chapter-links><li><a href="时间序列分析.html">Lecture 1 平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html" aria-current="page">Lecture 2 渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">Lecture 3 GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">Lecture 4 GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">Lecture 5 单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">Lecture 6 向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">Lecture 7 协整</a></li><li><a href="时间序列分析.chapter-8.html">Lecture 8 因子模型</a></li><li><a href="时间序列分析.chapter-9.html">Lecture 9 动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">Lecture 10 ARCH 与 GARCH</a></li></ol>
+    </aside>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <p>© 2026 YUYAO MA</p>
+    <div class="footer-contact"><a class="text-link" href="mailto:yestyn_ma@163.com">yestyn_ma@163.com</a><span aria-hidden="true">·</span><span>Shanghai, China</span></div>
+    <a class="text-link footer-social" href="https://github.com/YestinMa" target="_blank" rel="noreferrer">GitHub</a>
+  </footer>
+
+  <script src="../js/main.js?v=2.3.0"></script>
+  <script src="../js/article.js?v=2.5.2"></script>
+
+<script defer src="../js/vendor/katex-0.16.11/katex.min.js"></script>
+  <script defer src="../js/vendor/katex-0.16.11/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof renderMathInElement !== "function") return;
+      document.querySelectorAll("[data-tex]").forEach(el => katex.render(el.textContent, el, {displayMode: el.dataset.tex === "display", throwOnError:false}));
+      renderMathInElement(document.querySelector(".article-content"), {
+        ignoredClasses: ["katex"],
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      });
+    });
+  </script>
+
+</body>
+</html>

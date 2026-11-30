@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="最优化方法">
+  <title>最优化方法 — Yuyao Ma</title>
+  <link rel="stylesheet" href="../css/style.css?v=2.1.3">
+  <link rel="stylesheet" href="../css/vendor/katex-0.16.11/katex.min.css">
+</head>
+<body data-note-file="最优化方法.html" class="article-page article-notes-page">
+  <header class="site-header">
+    <a class="site-mark" href="../index.html" aria-label="Yuyao Ma home">YM</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+      <span></span><span></span><span></span><span class="sr-only">Toggle navigation</span>
+    </button>
+    <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+      <a href="../work.html">Work</a>
+      <a class="active" href="../notes-blogs.html" aria-current="page">Notes</a>
+      <a href="../logs.html">Logs</a>
+      <a href="../index.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="article-layout">
+    <aside class="article-nav article-side-nav" aria-label="All notes">
+      <h2>All Notes</h2>
+      <ol data-note-list></ol>
+    </aside>
+
+    <article class="article-main">
+      <div class="article-mobile-nav">
+        <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
+        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="最优化方法.html">一、优化问题的基本概念</a></li><li><a href="最优化方法.chapter-2.html">二、向量范数与矩阵范数</a></li><li><a href="最优化方法.chapter-3.html">三、仿射集、凸集与凸锥</a></li><li><a href="最优化方法.chapter-4.html">四、凸函数与最优性基础</a></li><li><a href="最优化方法.chapter-5.html">五、梯度下降法与线搜索</a></li><li><a href="最优化方法.chapter-6.html">六、牛顿法（Newton Method）</a></li><li><a href="最优化方法.chapter-7.html">七、拟牛顿方法（Quasi-Newton Method）</a></li><li><a href="最优化方法.chapter-8.html" aria-current="page">八、最小二乘问题</a></li><li><a href="最优化方法.chapter-9.html">九、约束优化与罚函数方法</a></li><li><a href="最优化方法.chapter-10.html">十、KKT 条件</a></li><li><a href="最优化方法.chapter-11.html">十一、增广拉格朗日方法（Augmented Lagrangian Method）</a></li></ol></details>
+      </div>
+      <a class="article-back" href="../notes-blogs.html">← Notes &amp; Blogs</a>
+      <h1 class="article-title">最优化方法</h1>
+      <div class="article-meta">
+        <span>笔记</span><span>2026-06-25</span><span>study</span>
+        <span class="article-tags"><span>notes</span></span>
+      </div>
+      <div class="article-content"><h2 id="八-最小二乘问题">八、最小二乘问题</h2>
+<h3 id="8-1-线性最小二乘-ls">8.1 线性最小二乘（LS）</h3>
+<p>\(\min_x \frac12 ||Ax - b||_2^2\)，残差： \(r(x) = Ax - b\)</p>
+<p>几何解释：列空间： \(R(A) = \{Ax : x \in R^n\}\)，最小二乘解满足： \(Ax^* = \Pi_{R(A)}(b)\)。即 \(Ax^*\) 是 \(b\) 在列空间上的投影</p>
+<figure><a href="../content/assets/notes/最优化方法/image-10.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）Notion image"><img loading="lazy" decoding="async" src="../content/assets/notes/最优化方法/image-10.png" alt="Notion image"></a><figcaption>Notion image</figcaption></figure>
+<p>最优残差： \(r^* = Ax^* - b\)</p>
+<p>正交条件： \(A^T(Ax^* - b) = 0\)（最优残差不能再沿列空间方向继续减小）</p>
+<p>正规方程：由正交条件或一阶最优性条件 \(\nabla f(x) = A^T(Ax - b)\) 得到： \(A^T A x = A^T b\)</p>
+<p>（几何投影条件和优化一阶条件殊途同归）</p>
+<p>在数值计算的过程中， \(A^T A\) 会放大病态性： \(\kappa(A^T A) = \kappa(A)^2\)，实际中常用 QR 或 SVD 求解。</p>
+<h3 id="8-2-非线性最小二乘-nls">8.2 非线性最小二乘（NLS）</h3>
+<p> \(\min_x \frac12 \sum_{i=1}^m r_i(x)^2 = \frac12 ||r(x)||_2^2\)</p>
+<p>设残差 Jacobian 为： \(J(x) = \nabla r(x)\)，</p>
+<p>梯度： \(\nabla f(x) = J(x)^T r(x)\)，</p>
+<p>Hessian： \(\nabla^2 f(x) = J(x)^T J(x) + \sum_{i=1}^m r_i(x)\nabla^2 r_i(x)\) 第一项来自 Jacobian，第二项来自残差本身的非线性曲率，引入Gauss-Newton近似： \(\nabla^2 f(x) \approx J(x)^T J(x)\)</p>
+<h3 id="8-3-gauss-newton法">8.3 Gauss-Newton法</h3>
+<p>局部线性化： \(r(x_k + d) \approx r(x_k) + J(x_k)d\)</p>
+<figure><a href="../content/assets/notes/最优化方法/image-11.png" target="_blank" rel="noopener" aria-label="查看原图（新窗口）Notion image"><img loading="lazy" decoding="async" src="../content/assets/notes/最优化方法/image-11.png" alt="Notion image"></a><figcaption>Notion image</figcaption></figure>
+<p>子问题： \(\min_d \frac12 ||J(x_k)d + r(x_k)||_2^2\)（这里运用了范数保模长的性质）</p>
+<p>其正规方程正是<strong> Gauss-Newton 方程</strong>： \(J(x_k)^T J(x_k)d_k = -J(x_k)^T r(x_k)\)</p>
+<p>（所以 Gauss-Newton 也可看成每步解一个局部线性最小二乘问题）</p>
+</div>
+    <nav class="chapter-pagination" aria-label="相邻章节"><a href="最优化方法.chapter-7.html">← 七、拟牛顿方法（Quasi-Newton Method）</a> <a href="最优化方法.chapter-9.html">九、约束优化与罚函数方法 →</a></nav></article>
+
+    <aside class="article-nav article-side-nav" aria-label="Chapters">
+      <h2>Chapters</h2>
+      <ol data-chapter-links><li><a href="最优化方法.html">一、优化问题的基本概念</a></li><li><a href="最优化方法.chapter-2.html">二、向量范数与矩阵范数</a></li><li><a href="最优化方法.chapter-3.html">三、仿射集、凸集与凸锥</a></li><li><a href="最优化方法.chapter-4.html">四、凸函数与最优性基础</a></li><li><a href="最优化方法.chapter-5.html">五、梯度下降法与线搜索</a></li><li><a href="最优化方法.chapter-6.html">六、牛顿法（Newton Method）</a></li><li><a href="最优化方法.chapter-7.html">七、拟牛顿方法（Quasi-Newton Method）</a></li><li><a href="最优化方法.chapter-8.html" aria-current="page">八、最小二乘问题</a></li><li><a href="最优化方法.chapter-9.html">九、约束优化与罚函数方法</a></li><li><a href="最优化方法.chapter-10.html">十、KKT 条件</a></li><li><a href="最优化方法.chapter-11.html">十一、增广拉格朗日方法（Augmented Lagrangian Method）</a></li></ol>
+    </aside>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <p>© 2026 YUYAO MA</p>
+    <div class="footer-contact"><a class="text-link" href="mailto:yestyn_ma@163.com">yestyn_ma@163.com</a><span aria-hidden="true">·</span><span>Shanghai, China</span></div>
+    <a class="text-link footer-social" href="https://github.com/YestinMa" target="_blank" rel="noreferrer">GitHub</a>
+  </footer>
+
+  <script src="../js/main.js?v=2.3.0"></script>
+  <script src="../js/article.js?v=2.5.2"></script>
+
+<script defer src="../js/vendor/katex-0.16.11/katex.min.js"></script>
+  <script defer src="../js/vendor/katex-0.16.11/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof renderMathInElement !== "function") return;
+      document.querySelectorAll("[data-tex]").forEach(el => katex.render(el.textContent, el, {displayMode: el.dataset.tex === "display", throwOnError:false}));
+      renderMathInElement(document.querySelector(".article-content"), {
+        ignoredClasses: ["katex"],
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -79,6 +79,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\publish-website.ps1 -Validate
 
 ## 本地预览
 
+含多个章标题的笔记按章生成独立页面，原笔记链接仍从第一章进入。每次修改笔记正文、样式或生成规则后，从仓库根目录运行 `npm --prefix frontend run render`，用本地正文重建全部笔记和章节页。GitHub Pages 部署使用仓库中已生成的页面。
+
 站点需要通过 HTTP 打开，以便文章列表读取 `content/index.json`：
 
 ```powershell
@@ -93,7 +95,7 @@ python -m http.server 8000
 
 每条日志下方显示 7 位提交哈希（悬停可查看完整值）和精确到分钟的北京时间。推送时间取该提交首次被主分支 push 工作流收录时的 `created_at`，同一次推送的多个提交共用时间，工作流重跑不改变它。历史工作流缺失或本地生成时，明确标注为 Git 提交时间，不将提交时间冒充推送时间。部署工作流仅增加 Actions 只读权限以读取历史运行记录。
 
-网站版本保存在根目录 `VERSION`，当前为 `1.1`，独立于 `frontend/package.json`。笔记同步不修改版本；发布功能更新时手动修改 `VERSION`，并与功能一起提交。旧日志使用对应提交时的版本。
+站点统一使用根目录 `VERSION`，独立于 `frontend/package.json`。About 页底部显示当前站点版本，Logs 显示每条提交当时的站点版本。笔记同步不修改版本；发布功能更新时手动修改 `VERSION`，并与功能一起提交。
 
 GitHub Actions 的 `Deploy website and logs` 获取完整 Git 历史、生成日志并部署 Pages。生成结果只进入部署产物，不回写仓库；`content/logs.json` 保留首条记录供本地预览。首次接入时将仓库 **Settings → Pages → Build and deployment → Source** 设为 **GitHub Actions**，停止原有分支部署。
 

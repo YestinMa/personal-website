@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="时间序列分析">
+  <title>时间序列分析 — Yuyao Ma</title>
+  <link rel="stylesheet" href="../css/style.css?v=2.1.3">
+  <link rel="stylesheet" href="../css/vendor/katex-0.16.11/katex.min.css">
+</head>
+<body data-note-file="时间序列分析.html" class="article-page article-notes-page">
+  <header class="site-header">
+    <a class="site-mark" href="../index.html" aria-label="Yuyao Ma home">YM</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+      <span></span><span></span><span></span><span class="sr-only">Toggle navigation</span>
+    </button>
+    <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+      <a href="../work.html">Work</a>
+      <a class="active" href="../notes-blogs.html" aria-current="page">Notes</a>
+      <a href="../logs.html">Logs</a>
+      <a href="../index.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="article-layout">
+    <aside class="article-nav article-side-nav" aria-label="All notes">
+      <h2>All Notes</h2>
+      <ol data-note-list></ol>
+    </aside>
+
+    <article class="article-main">
+      <div class="article-mobile-nav">
+        <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
+        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="时间序列分析.html">Lecture 1 平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">Lecture 2 渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">Lecture 3 GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">Lecture 4 GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">Lecture 5 单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html" aria-current="page">Lecture 6 向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">Lecture 7 协整</a></li><li><a href="时间序列分析.chapter-8.html">Lecture 8 因子模型</a></li><li><a href="时间序列分析.chapter-9.html">Lecture 9 动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">Lecture 10 ARCH 与 GARCH</a></li></ol></details>
+      </div>
+      <a class="article-back" href="../notes-blogs.html">← Notes &amp; Blogs</a>
+      <h1 class="article-title">时间序列分析</h1>
+      <div class="article-meta">
+        <span>笔记</span><span>2025-09-01</span><span>study</span>
+        <span class="article-tags"><span>notes</span></span>
+      </div>
+      <div class="article-content"><h2 id="lecture-6-向量自回归-var">Lecture 6 向量自回归（VAR）</h2>
+<h3 id="6-1-var-模型">6.1 VAR 模型</h3>
+<p>向量自回归（Vector Autoregression, VAR）把多个时间序列共同建模。令</p>
+<p>\(Y_t=(Y_{1t},\ldots,Y_{Kt})^\top\)，VAR(p) 为</p>
+<div class="math-block">$$Y_t
+=
+c+A_1Y_{t-1}+\cdots+A_pY_{t-p}+u_t,
+\qquad
+\mathbb{E}(u_tu_t^\top)=\Sigma_u.$$</div>
+<p>每个方程都使用所有变量的滞后项，因此 VAR 不需要预先区分哪些变量是“内生”或“外生”。它适合描述多变量的预测关系和动态相互作用。</p>
+<ul>
+<li>VAR(p) 的特征多项式为 \(A(z)=I_K-A_1z-\cdots-A_pz^p\)。过程平稳的充分必要条件是 \(\det A(z)=0\) 的所有根都位于单位圆外。
+</li></ul>
+<h3 id="6-2-var的伴随矩阵表示与ma-表示">6.2 VAR的伴随矩阵表示与MA(∞) 表示</h3>
+<p>定义状态向量 \(Z_t=(Y_t^\top,Y_{t-1}^\top,\ldots,Y_{t-p+1}^\top)^\top\)，则 VAR(p) 可写成 VAR(1)：</p>
+<div class="math-block">$$Z_t
+=
+C+
+\mathcal{A}Z_{t-1}
++\eta_t,
+\qquad
+\mathcal{A}=
+\begin{pmatrix}
+A_1&amp;A_2&amp;\cdots&amp;A_p\\
+I&amp;0&amp;\cdots&amp;0\\
+0&amp;I&amp;\cdots&amp;0\\
+\vdots&amp;&amp;\ddots&amp;\vdots
+\end{pmatrix}.$$</div>
+<p>平稳性等价于伴随矩阵 \(\mathcal{A}\) 的全部特征值位于单位圆内。该表示便于推导预测、脉冲响应和长期矩。</p>
+<p>平稳 VAR 可以反演为</p>
+<div class="math-block">$$Y_t
+=
+\mu+\sum_{j=0}^{\infty}\Psi_ju_{t-j},
+\qquad
+\Psi_0=I_K,$$</div>
+<p>其中</p>
+<div class="math-block">$$\Psi_j
+=
+A_1\Psi_{j-1}+\cdots+A_p\Psi_{j-p},$$</div>
+<p>并约定 \(\Psi_j=0\)（\(j&lt;0\)）。矩阵 \(\Psi_j\) 的第 \((a,b)\) 个元素表示第 b 个约化式冲击对 j 期后第 a 个变量的影响。</p>
+<h3 id="脉冲响应函数-irf">脉冲响应函数（IRF）</h3>
+<p>约化式创新 \(u_t\) 的不同分量通常同期相关，因此“只改变一个创新、其他创新保持不变”不一定具有结构解释。需要先把创新正交化： \(u_t=P\varepsilon_t\)，其中 \(\mathbb{E}(\varepsilon_t\varepsilon_t^\top)=I\) 且 \(PP^\top=\Sigma_u\)。</p>
+<p>于是</p>
+<div class="math-block">$$Y_t
+=
+\mu+
+\sum_{j=0}^{\infty}
+\Psi_jP\varepsilon_{t-j}.$$</div>
+<p>正交化脉冲响应矩阵为 \(\Theta_j=\Psi_jP\)。\(\Theta_j(a,b)\) 表示第 b 个结构冲击上升一个标准差后，第 a 个变量在 j 期后的响应。</p>
+<p>常见选择是令 P 为 \(\Sigma_u\) 的 Cholesky 下三角因子。这对应递归同期结构，但结果依赖变量排序：</p>
+<ul>
+<li>排在前面的变量可以同期影响后面的变量；
+</li>
+<li>排在后面的变量不能同期影响前面的变量。
+</li></ul>
+<p>因此排序必须由经济理论而不是统计便利决定。不同的 P 都可满足 \(PP^\top=\Sigma_u\)，正交化并不唯一。</p>
+<h3 id="预测误差方差分解">预测误差方差分解</h3>
+<p>h 期预测误差为</p>
+<div class="math-block">$$Y_{t+h}-\widehat{Y}_{t+h|t}
+=
+\sum_{j=0}^{h-1}
+\Theta_j\varepsilon_{t+h-j}.$$</div>
+<p>第 a 个变量的 h 期预测误差方差为</p>
+<div class="math-block">$$\operatorname{Var}_a(h)
+=
+\sum_{j=0}^{h-1}
+\sum_{b=1}^{K}
+\Theta_j(a,b)^2.$$</div>
+<p>冲击 b 对该方差的贡献比例为</p>
+<div class="math-block">$$FEVD_{a\leftarrow b}(h)
+=
+\frac{
+\sum_{j=0}^{h-1}\Theta_j(a,b)^2
+}{
+\sum_{j=0}^{h-1}\sum_{\ell=1}^{K}\Theta_j(a,\ell)^2
+}.$$</div>
+<p>脉冲响应描述冲击的动态路径，方差分解描述不同冲击对预测不确定性的相对贡献。二者都依赖结构识别。</p>
+<h3 id="granger-因果关系">Granger 因果关系</h3>
+<p>如果在控制 \(Y_t\) 自身过去以及系统中其他信息后，\(X_t\) 的过去仍能改善对 \(Y_t\) 的预测，则称 X Granger 导致 Y。在 VAR 中，检验“X 不 Granger 导致 Y”等价于检验 Y 方程中所有 X 的滞后系数联合为零。可使用 F、Wald、LR 或 LM 检验。Granger 因果是预测先后关系，不等同于结构因果。遗漏变量、共同冲击、数据频率和信息集都会影响结论。两变量之间可能单向因果、双向因果，也可能相互都不 Granger 导致。</p>
+</div>
+    <nav class="chapter-pagination" aria-label="相邻章节"><a href="时间序列分析.chapter-5.html">← Lecture 5 单位根与非平稳性</a> <a href="时间序列分析.chapter-7.html">Lecture 7 协整 →</a></nav></article>
+
+    <aside class="article-nav article-side-nav" aria-label="Chapters">
+      <h2>Chapters</h2>
+      <ol data-chapter-links><li><a href="时间序列分析.html">Lecture 1 平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">Lecture 2 渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">Lecture 3 GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">Lecture 4 GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">Lecture 5 单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html" aria-current="page">Lecture 6 向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">Lecture 7 协整</a></li><li><a href="时间序列分析.chapter-8.html">Lecture 8 因子模型</a></li><li><a href="时间序列分析.chapter-9.html">Lecture 9 动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">Lecture 10 ARCH 与 GARCH</a></li></ol>
+    </aside>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <p>© 2026 YUYAO MA</p>
+    <div class="footer-contact"><a class="text-link" href="mailto:yestyn_ma@163.com">yestyn_ma@163.com</a><span aria-hidden="true">·</span><span>Shanghai, China</span></div>
+    <a class="text-link footer-social" href="https://github.com/YestinMa" target="_blank" rel="noreferrer">GitHub</a>
+  </footer>
+
+  <script src="../js/main.js?v=2.3.0"></script>
+  <script src="../js/article.js?v=2.5.2"></script>
+
+<script defer src="../js/vendor/katex-0.16.11/katex.min.js"></script>
+  <script defer src="../js/vendor/katex-0.16.11/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof renderMathInElement !== "function") return;
+      document.querySelectorAll("[data-tex]").forEach(el => katex.render(el.textContent, el, {displayMode: el.dataset.tex === "display", throwOnError:false}));
+      renderMathInElement(document.querySelector(".article-content"), {
+        ignoredClasses: ["katex"],
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      });
+    });
+  </script>
+
+</body>
+</html>
