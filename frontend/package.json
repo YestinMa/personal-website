@@ -9,6 +9,8 @@
     "typecheck": "tsc --project tsconfig.pet.json --noEmit",
     "sync": "node scripts/sync-notion.js",
     "render": "node scripts/sync-notion.js --render-existing",
+    "rates:build": "tsc -p rates-showcase/tsconfig.json --noEmit && vite build --config rates-showcase/vite.config.ts --mode ts-tl && vite build --config rates-showcase/vite.config.ts --mode treasury-options",
+    "portfolio:build": "tsc -p portfolio-management/tsconfig.json --noEmit && vite build --config portfolio-management/vite.config.ts",
     "fcn:dev": "vite --config fcn-research/vite.config.ts",
     "fcn:typecheck": "tsc -p fcn-research/tsconfig.json --noEmit",
     "fcn:test": "vitest run --config fcn-research/vite.config.ts",

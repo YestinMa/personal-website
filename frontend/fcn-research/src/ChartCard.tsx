@@ -4,7 +4,7 @@ import { buildChartOption, defaultFilters, type ActiveFilters } from "./chartOpt
 import { fetchChart } from "./dataClient";
 import type { ChartPayload, FilterOption, ManifestChart } from "./types";
 
-interface Props { chart: ManifestChart; index: number; }
+interface Props { chart: ManifestChart; index: number; grouped: boolean; }
 
 function EChart({ payload, filters }: { payload: ChartPayload; filters: ActiveFilters }) {
   const nodeRef = useRef<HTMLDivElement>(null);
@@ -35,9 +35,9 @@ function EChart({ payload, filters }: { payload: ChartPayload; filters: ActiveFi
   return <div className={`chart-canvas ${payload.chart_type === "surface3d" ? "is-surface" : ""}`} ref={nodeRef} role="img" aria-label={payload.description} />;
 }
 
-export function ChartCard({ chart, index }: Props) {
+export function ChartCard({ chart, index, grouped }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
-  const [enabled, setEnabled] = useState(index < 2);
+  const [enabled, setEnabled] = useState(index === 0);
   const [retry, setRetry] = useState(0);
   const [payload, setPayload] = useState<ChartPayload | null>(null);
   const [filters, setFilters] = useState<ActiveFilters>({});
@@ -63,11 +63,8 @@ export function ChartCard({ chart, index }: Props) {
   }, [chart.chart_id, enabled, retry]);
 
   return (
-    <section className="chart-section" ref={sectionRef} aria-labelledby={`${chart.chart_id}-title`}>
-      <div className="chart-heading">
-        <span className="chart-number">{String(index + 1).padStart(2, "0")}</span>
-        <div><h2 id={`${chart.chart_id}-title`}>{chart.title}</h2><p>{chart.description}</p></div>
-      </div>
+    <figure ref={sectionRef}>
+      {grouped && <h3>{chart.title.replace(" 时间—收益率曲面", "")}</h3>}
       <div className="chart-frame">
         {payload && Object.keys(payload.filters).length > 0 && (
           <div className="chart-filters" aria-label={`${payload.title}筛选器`}>
@@ -88,6 +85,7 @@ export function ChartCard({ chart, index }: Props) {
         {error ? <div className="chart-error"><p>{error}</p><button type="button" onClick={() => setRetry((value) => value + 1)}>重新加载</button></div> : null}
         {payload ? <EChart payload={payload} filters={filters} /> : null}
       </div>
-    </section>
+    <figcaption>{chart.description}</figcaption>
+    </figure>
   );
 }

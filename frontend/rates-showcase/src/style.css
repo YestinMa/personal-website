@@ -1,0 +1,7 @@
+.chart-section figure { margin:0; }
+.curve-frame { border:1px solid var(--rule); background:rgba(255,255,255,.42); }
+.curve-heading { display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:1rem 1.25rem 0;color:var(--muted);font:.83rem/1.5 Arial,sans-serif;font-variant-numeric:tabular-nums; }
+.curve-heading span:first-child { color:var(--navy); }
+.curve {width:100%;height:clamp(20rem,33vw,29rem);}
+.chart-section figcaption {margin-top:.7rem;color:var(--muted);font:.9rem/1.7 Arial,sans-serif;}
+@media(max-width:720px){.curve-heading{padding:.85rem .7rem 0;flex-wrap:wrap;}.curve{height:20rem;}}

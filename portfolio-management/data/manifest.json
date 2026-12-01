@@ -1,0 +1,20 @@
+{
+  "charts": [
+    {
+      "id": "nav",
+      "file": "nav.json"
+    },
+    {
+      "id": "risk-return",
+      "file": "risk-return.json"
+    },
+    {
+      "id": "loss",
+      "file": "loss.json"
+    },
+    {
+      "id": "market-direction",
+      "file": "market-direction.json"
+    }
+  ]
+}
