@@ -37,7 +37,7 @@ jobs:
         # 只打包公开站点目录，避免上传环境文件、工具及工作区临时文件。
         run: |
           mkdir -p dist
-          mapfile -t public_paths < <(git ls-tree --name-only HEAD | grep -E '^(.*\.html|css|js|images|notes|blog|content|factor-dashboard|fcn-research)$')
+          mapfile -t public_paths < <(git ls-tree --name-only HEAD | grep -E '^(.*\.html|css|js|images|notes|blog|content|factor-dashboard|fcn-research|portfolio-management|ts-tl|treasury-options)$')
           git archive HEAD -- VERSION "${public_paths[@]}" | tar -x -C dist
           node scripts/generate-logs.mjs dist/content/logs.json
           touch dist/.nojekyll
@@ -50,6 +50,9 @@ jobs:
           test -s dist/js/vendor/prism-1.30.0/prism-core.min.js
           test -s dist/js/vendor/prism-1.30.0/prism-python.min.js
           test -s dist/js/article-code.js
+          for project in fcn-research factor-dashboard portfolio-management ts-tl treasury-options; do
+            test -s "dist/$project/index.html"
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

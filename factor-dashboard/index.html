@@ -5,14 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Factor research and portfolio backtesting by Yuyao Ma." />
     <title>Factor Dashboard — Yuyao Ma</title>
-    <link rel="stylesheet" href="static/styles.css?v=2.1.1" />
+    <link rel="stylesheet" href="static/styles.css?v=2.2.3" />
   </head>
   <body>
-    <header class="factor-site-header">
-      <a class="factor-site-mark" href="../index.html" aria-label="Yuyao Ma home">YM</a>
-      <nav class="factor-site-nav" aria-label="Primary navigation">
+    <header class="site-header">
+      <a class="site-mark" href="../index.html" aria-label="Yuyao Ma home">YM</a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
         <a class="active" href="../work.html" aria-current="page">Work</a>
         <a href="../notes-blogs.html">Notes</a>
+        <a href="../logs.html">Logs</a>
         <a href="../index.html">About</a>
         <a href="../index.html#contact">Contact</a>
       </nav>
@@ -423,6 +425,7 @@
       </section>
     </main>
 
+    <script src="../js/site-navigation.js?v=1"></script>
     <script>window.FACTOR_DASHBOARD_STATIC = true;</script>
     <script src="static/app.js?v=2.1.1"></script>
   </body>

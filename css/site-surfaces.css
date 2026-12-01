@@ -1,0 +1,100 @@
+:root {
+    --site-canvas: #fff;
+    --site-masthead: #f5f3ee;
+    --site-header-height: 4.25rem;
+    --site-gutter: clamp(1.4rem, 4vw, 5rem);
+}
+
+/* 首页可能没有滚动条，仍预留相同栏宽，切换栏目时导航文字不横移。 */
+html { scrollbar-gutter: stable; }
+body { background-color: var(--site-canvas); }
+
+.site-header {
+    box-sizing: border-box;
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    height: var(--site-header-height);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .25rem var(--site-gutter) 0;
+    background-color: var(--site-masthead);
+    color: #171715;
+    font-family: Inter, "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+}
+.site-mark {
+    font: 400 1.875rem/1 "Bodoni 72", "Bodoni MT", Didot, Baskerville, "Times New Roman", serif;
+    letter-spacing: .02em;
+    color: inherit;
+    text-decoration: none;
+}
+.site-nav { display: flex; align-items: center; gap: clamp(2rem, 5vw, 5.5rem); }
+.site-nav a {
+    position: relative;
+    display: block;
+    padding: .9375rem 0;
+    color: inherit;
+    font-size: .75rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: .14em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+.site-nav a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 .625rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+}
+.site-nav a:is(:hover, :focus-visible, .active) { color: #243f63; }
+.site-nav a:is(:hover, :focus-visible, .active)::after { transform: scaleX(1); }
+.site-header :is(a, button):focus-visible { outline: 1px solid #243f63; outline-offset: 3px; }
+.nav-toggle { display: none; }
+
+.site-header::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 6px;
+    background: linear-gradient(to bottom, rgba(55, 47, 33, .12), rgba(55, 47, 33, .035) 45%, transparent);
+    pointer-events: none;
+    z-index: -1;
+}
+
+@media (max-width: 720px) {
+    :root { --site-header-height: 3.5rem; }
+    .site-header { padding-block: 0; }
+    .site-mark { font-size: 1.7rem; }
+    .nav-toggle {
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 4px;
+        width: 44px;
+        height: 44px;
+        margin-inline-end: -10px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+    }
+    .nav-toggle > span:not(.sr-only) { width: 24px; height: 1px; background: #171715; }
+    .site-nav {
+        display: none;
+        position: absolute;
+        inset: 100% 0 auto;
+        padding: .25rem var(--site-gutter) .65rem;
+        background: var(--site-masthead);
+        box-shadow: 0 5px 8px -6px rgba(55, 47, 33, .28);
+    }
+    .site-nav.is-open { display: flex; align-items: flex-start; flex-direction: column; gap: 0; }
+    .site-nav a { padding: .7rem 0; }
+    .site-nav a::after { bottom: .375rem; }
+}

@@ -857,7 +857,7 @@ function buildArticleHtml(meta, markdownBody, nativeBody) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="${escapeHtml(meta.title)}">
   <title>${title} — Yuyao Ma</title>
-  <link rel="stylesheet" href="../css/style.css?v=2.1.4">
+  <link rel="stylesheet" href="../css/style.css?v=2.2.3">
 ${mathStylesheet}
 </head>
 <body class="article-page${isNote ? " article-notes-page" : ""}">
@@ -907,7 +907,8 @@ ${mathStylesheet}
     <a class="text-link footer-social" href="https://github.com/YestinMa" target="_blank" rel="noreferrer">GitHub</a>
   </footer>
 
-  <script src="../js/main.js?v=2.3.0"></script>
+  <script src="../js/site-navigation.js?v=1"></script>
+  <script src="../js/main.js?v=2.3.2"></script>
   <script src="../js/article.js?v=2.5.3"></script>
 ${
     hasCode

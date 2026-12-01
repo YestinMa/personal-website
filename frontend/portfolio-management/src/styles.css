@@ -1,0 +1,55 @@
+.chart-section figure { margin: 0; }
+.chart-section figcaption { margin-top: .7rem; font: .9rem/1.7 Arial, sans-serif; color: var(--muted); }
+.chart-section .chart-frame { min-height: 0; }
+.risk-map { height: clamp(20rem,33vw,29rem); }
+.chart-section figcaption a { color: var(--navy); white-space: nowrap; text-underline-offset: .18em; }
+#net-value { scroll-margin-top: 4rem; }
+.risk-bars { height: 16.5rem; }
+.regime-switch { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.9rem 1rem; border-bottom:1px solid var(--rule); }
+.regime-switch span { margin-right:.6rem; color:var(--muted); font-size:.85rem; }
+.regime-switch button { padding:.35rem .8rem; border:1px solid var(--rule); color:var(--navy); background:transparent; cursor:pointer; }
+.regime-switch button[aria-pressed=true] { background:var(--navy); color:var(--paper); }
+.regime-switch button:focus-visible, .sample-note summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.sample-note { margin-top:1.75rem; color:var(--muted); font:.92rem/1.8 Arial,sans-serif; }
+.sample-note summary { cursor:pointer; color:var(--navy); width:fit-content; }
+@media (max-width:720px) { .risk-bars {height:14rem;} .regime-switch {padding:.75rem;} }
+
+.model-plate > p { font: 1rem/1.8 Arial,sans-serif; color: var(--muted); }
+.model-plate figure { margin: 1.75rem 0; }
+.model-plate h3 { margin: 0 0 .8rem; font: 400 1.2rem/1.4 Georgia,"Songti SC",SimSun,serif; color: var(--navy); }
+.objective { display:flex; gap:clamp(.75rem,3vw,3rem); align-items:center; justify-content:center; padding:1.5rem; border-block:1px solid var(--rule); }
+.objective > div { display:grid; justify-items:center; grid-template-rows:4.8rem auto; align-items:center; gap:.7rem; }
+.objective img { width:auto; max-height:4.8rem; }
+.objective span { color:var(--muted); font:.86rem/1.5 Arial,sans-serif; }
+.model-plate .model-source { font:.85rem/1.7 Arial,sans-serif; }
+.model-source a { text-underline-offset:.2em; }
+@media(max-width:720px) {
+
+  .objective { flex-direction:column; align-items:stretch; gap:.8rem; padding:1rem 0; }
+  .objective > div { display:flex; justify-content:space-between; gap:.75rem; }
+  .objective img { max-width:70%; max-height:3.4rem; }
+}
+
+.fit-legend { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.25rem; margin:.4rem 0 1rem; color:var(--muted); font:.86rem/1.5 Arial,sans-serif; }
+.fit-legend span { display:inline-flex; gap:.45rem; align-items:center; }
+.fit-legend i { display:inline-block; width:1.4rem; }
+.fit-legend .band { height:.65rem; background:#d4dedf; }
+.fit-legend .median { border-top:2px solid var(--navy); }
+.fit-legend .target { border-top:2px dashed var(--accent); }
+.fit-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.4rem 2rem; }
+.fit-panel { border-top:1px solid var(--rule); padding-top:.65rem; }
+.fit-panel h4 { font:400 1rem/1.5 Georgia,"Songti SC",SimSun,serif; color:var(--navy); margin:0; }
+.fit-panel svg { display:block; width:100%; height:auto; }
+@media(max-width:720px) { .fit-grid { grid-template-columns:1fr; } }
+
+.performance { width:100%; border-collapse:collapse; font:1rem/1.55 Arial,sans-serif; color:var(--navy); font-variant-numeric:tabular-nums; }
+.performance th,.performance td { padding:.85rem 1.1rem; text-align:right; border-bottom:1px solid var(--rule); }
+.performance th:first-child { text-align:left; }
+.performance thead th { font-size:.9rem; font-weight:normal; color:var(--muted); background:rgba(18,37,63,.035); border-top:1px solid var(--rule); }
+.performance tbody th { font-weight:normal; }
+@media(max-width:540px) {
+  .performance { font-size:.88rem; }
+  .performance th,.performance td { padding:.7rem .35rem; }
+  .performance thead th { font-size:.83rem; }
+  .performance th span { display:block; }
+}
