@@ -7,21 +7,24 @@ function renderList(listId, items) {
   const list = document.getElementById(listId);
   if (!list) return;
 
-  if (!items.length) {
-    list.innerHTML = '<li class="empty-state">No published content yet.</li>';
-    return;
-  }
-
-  list.innerHTML = items.map((item, index) => `
-    <li class="reveal" style="animation-delay: ${120 + index * 80}ms">
-      <a href="${item.href}">
-        <span class="item-number">${String(index + 1).padStart(2, "0")}</span>
-        <span class="content-title">${item.title}</span>
-        <span class="content-meta">${item.category || item.kind}<br>${formatDate(item.date)}</span>
-        <span class="row-arrow" aria-hidden="true">↗</span>
-      </a>
-    </li>
-  `).join("");
+  list.replaceChildren(...items.map((item, index) => {
+    const link = document.createElement("a");
+    link.className = "work-row reveal";
+    link.style.animationDelay = `${120 + index * 80}ms`;
+    link.href = item.href;
+    const title = document.createElement("span");
+    title.textContent = item.title;
+    const tag = document.createElement("small");
+    tag.className = "work-tag";
+    tag.textContent = item.category || item.kind;
+    if (item.date) tag.title = formatDate(item.date);
+    const arrow = document.createElement("span");
+    arrow.className = "work-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "↗";
+    link.append(title, tag, arrow);
+    return link;
+  }));
 }
 
 async function loadContentIndex() {
@@ -36,14 +39,12 @@ async function loadContentIndex() {
     const blogs = Array.isArray(data.blog) ? data.blog : [];
     renderList("notes-list", notes);
     renderList("blog-list", blogs);
-    document.getElementById("notes-count").textContent = String(notes.length).padStart(2, "0");
-    document.getElementById("blogs-count").textContent = String(blogs.length).padStart(2, "0");
-
-    if (status) status.textContent = `Archive updated ${formatDate(data.generatedAt)}.`;
+    document.getElementById("blogs-section").hidden = !blogs.length;
+    if (status) status.textContent = notes.length || blogs.length ? "" : "暂无已发布的笔记。";
   } catch (error) {
     renderList("notes-list", []);
     renderList("blog-list", []);
-    if (status) status.textContent = "The content archive is temporarily unavailable.";
+    if (status) status.textContent = "笔记目录暂时无法加载。";
     console.error(error);
   }
 }
