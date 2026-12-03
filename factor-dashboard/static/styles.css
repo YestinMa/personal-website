@@ -311,7 +311,11 @@ h1 span {
   position: fixed;
   top: 100px;
   left: 50%;
-  z-index: 10;
+  z-index: 51;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  box-sizing: border-box;
+  pointer-events: none;
   transform: translateX(-50%);
   padding: 11px 18px;
   border: 1px solid #bfdbfe;

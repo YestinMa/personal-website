@@ -217,7 +217,7 @@ function setMetricFilterCollapsed(collapsed) {
   button.title = collapsed ? "展开指标筛选" : "收起指标筛选";
 }
 
-function showToast(message) {
+function showToast(message, duration = 1800) {
   const toast = document.getElementById("toast");
   if (!toast) return;
   toast.textContent = message;
@@ -225,7 +225,7 @@ function showToast(message) {
   if (toastTimer) window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => {
     toast.hidden = true;
-  }, 1800);
+  }, duration);
 }
 
 function updatePageHeader() {
@@ -1776,6 +1776,9 @@ function bindEvents() {
   bindStatusTableFilter();
 }
 
+window.addEventListener("pageshow", () => {
+  showToast("因本项目数据源RiceQuant不再提供数据权限，因子看板暂停维护，敬请谅解！", 3000);
+});
 bindEvents();
 switchView("overview");
 loadDashboard().catch((err) => {
