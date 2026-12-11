@@ -7,6 +7,7 @@
   <title>最优化方法 — Yuyao Ma</title>
   <link rel="stylesheet" href="../css/style.css?v=2.2.3">
   <link rel="stylesheet" href="../css/vendor/katex-0.16.11/katex.min.css">
+  <link rel="stylesheet" href="../css/note-typography.css?v=1">
 </head>
 <body data-note-file="最优化方法.html" class="article-page article-notes-page">
   <header class="site-header">
@@ -43,7 +44,7 @@
       <div class="article-meta">
         <span>笔记</span><span>2026-06-25</span><span>study</span>
       </div>
-      <div class="article-content"><h2>十一、增广拉格朗日方法（Augmented Lagrangian Method）</h2><h3>11.1 增广拉格朗日函数</h3><p>对等式约束 <span data-tex="inline">c(x)=0</span> ，增广拉格朗日函数（augmented Lagrangian）： <span data-tex="inline">L_\sigma(x,\lambda)=f(x)+\lambda^Tc(x)+\frac{\sigma}{2}||c(x)||^2</span>（原目标函数、乘子修正、可行性控制）</p><p>基本算法：</p><figure><a href="../content/assets/notes/最优化方法/image-14.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/最优化方法/image-14.png" alt=""></a></figure><ul><li>二次罚函数法主要依赖大 <span data-tex="inline">\sigma</span>，而ALM 同时使用乘子更新与罚项，因而往往能在较温和的 <span data-tex="inline">\sigma</span> 下取得更好的可行性与最优性。</li><li>若可行性改进足够，可保持 <span data-tex="inline">\sigma_{k+1}=\sigma_k</span>，若可行性停滞，再增大 <span data-tex="inline">\sigma_{k+1}=\rho\sigma_k</span> ，其中 <span data-tex="inline">\rho&gt;1</span></li><li>罚参数是辅助角色，乘子更新才是核心</li><li>ALM 的目标是逼近 KKT 系统，常见停止准则： <span data-tex="inline">||c(x^k)||\le \varepsilon_{feas}</span> ，且 <span data-tex="inline">||\nabla_x L(x^k,\lambda^k)||\le \varepsilon_{opt}</span></li></ul><h3>11.2 不等式约束的 projected update</h3><ul><li>对 <span data-tex="inline">c_i(x)\le 0</span> ，乘子必须非负</li><li>常用 projected update： <span data-tex="inline">\mu_i^{k+1}=max\{0,\mu_i^k+\sigma_k c_i(x^{k+1})\}</span></li></ul><p><br></p></div>
+      <div class="article-content"><h2>十一、增广拉格朗日方法（Augmented Lagrangian Method）</h2><h3>11.1 增广拉格朗日函数</h3><p>对等式约束 <span data-tex="inline">c(x)=0</span> ，增广拉格朗日函数（augmented Lagrangian）： <span data-tex="inline">L_\sigma(x,\lambda)=f(x)+\lambda^Tc(x)+\frac{\sigma}{2}||c(x)||^2</span>（原目标函数、乘子修正、可行性控制）</p><p>基本算法：</p><figure><a href="../content/assets/notes/最优化方法/image-14.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/最优化方法/image-14.png" alt=""></a></figure><ul><li>二次罚函数法主要依赖大 <span data-tex="inline">\sigma</span>，而ALM 同时使用乘子更新与罚项，因而往往能在较温和的 <span data-tex="inline">\sigma</span> 下取得更好的可行性与最优性。</li><li>若可行性改进足够，可保持 <span data-tex="inline">\sigma_{k+1}=\sigma_k</span>，若可行性停滞，再增大 <span data-tex="inline">\sigma_{k+1}=\rho\sigma_k</span> ，其中 <span data-tex="inline">\rho&gt;1</span></li><li>罚参数是辅助角色，乘子更新才是核心</li><li>ALM 的目标是逼近 KKT 系统，常见停止准则： <span data-tex="inline">||c(x^k)||\le \varepsilon_{feas}</span> ，且 <span data-tex="inline">||\nabla_x L(x^k,\lambda^k)||\le \varepsilon_{opt}</span></li></ul><h3>11.2 不等式约束的 projected update</h3><ul><li>对 <span data-tex="inline">c_i(x)\le 0</span> ，乘子必须非负</li><li>常用 projected update： <span data-tex="inline">\mu_i^{k+1}=max\{0,\mu_i^k+\sigma_k c_i(x^{k+1})\}</span></li></ul><p class="note-spacer"><br></p></div>
     <nav class="chapter-pagination" aria-label="相邻章节"><a href="最优化方法.chapter-10.html">← 十、KKT 条件</a> </nav></article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">
@@ -60,7 +61,7 @@
 
   <script src="../js/site-navigation.js?v=1"></script>
   <script src="../js/main.js?v=2.3.2"></script>
-  <script src="../js/article.js?v=2.5.3"></script>
+  <script src="../js/article.js?v=2.5.4"></script>
 
 <script defer src="../js/vendor/katex-0.16.11/katex.min.js"></script>
   <script defer src="../js/vendor/katex-0.16.11/auto-render.min.js"></script>

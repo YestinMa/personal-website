@@ -74,7 +74,7 @@ export function generateLogs(cwd = repoRoot, pushes = []) {
         catch { return false; }
       });
       const version = git(cwd, 'show', `${hasVersion ? sha : mainline || start}:VERSION`);
-      if (!/^\d+\.\d+(?:\.\d+)?$/.test(version)) throw new Error(`无效版本号：${version}`);
+      if (!/^\d+\.\d+(?:\.\d+)?(?:-formal)?$/.test(version)) throw new Error(`无效版本号：${version}`);
       return {
         sha,
         message: git(cwd, 'show', '-s', '--format=%s', sha),

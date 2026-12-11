@@ -7,6 +7,7 @@
   <title>Python程序设计与数据科学 — Yuyao Ma</title>
   <link rel="stylesheet" href="../css/style.css?v=2.2.3">
   <link rel="stylesheet" href="../css/vendor/katex-0.16.11/katex.min.css">
+  <link rel="stylesheet" href="../css/note-typography.css?v=1">
 </head>
 <body data-note-file="python程序设计与数据科学.html" class="article-page article-notes-page">
   <header class="site-header">
@@ -32,7 +33,7 @@
     <article class="article-main">
       <div class="article-mobile-nav">
         <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
-        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="python程序设计与数据科学.html">一、程序设计基础篇</a></li><li><a href="python程序设计与数据科学.chapter-2.html">二、数据结构篇</a></li><li><a href="python程序设计与数据科学.chapter-3.html">三、算法篇</a></li><li><a href="python程序设计与数据科学.chapter-4.html" aria-current="page">四、数据分析篇（上）</a></li><li><a href="python程序设计与数据科学.chapter-5.html">五、数据分析篇（下）</a></li><li><a href="python程序设计与数据科学.chapter-6.html">六、机器学习篇</a></li><li><a href="python程序设计与数据科学.chapter-7.html">七、神经网络篇</a></li><li><a href="python程序设计与数据科学.chapter-8.html">八、数据库篇</a></li><li><a href="python程序设计与数据科学.chapter-9.html">九、WEB与爬虫篇</a></li><li><a href="python程序设计与数据科学.chapter-10.html">十、项目架构篇</a></li></ol></details>
+        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="python程序设计与数据科学.html">一、程序设计基础篇</a></li><li><a href="python程序设计与数据科学.chapter-2.html">二、数据结构篇</a></li><li><a href="python程序设计与数据科学.chapter-3.html">三、算法篇</a></li><li><a href="python程序设计与数据科学.chapter-4.html" aria-current="page">四、数据分析篇（上）</a></li><li><a href="python程序设计与数据科学.chapter-5.html">五、数据分析篇（下）</a></li><li><a href="python程序设计与数据科学.chapter-6.html">六、数值计算与统计推断</a></li><li><a href="python程序设计与数据科学.chapter-7.html">七、机器学习篇</a></li><li><a href="python程序设计与数据科学.chapter-8.html">八、深度学习篇</a></li><li><a href="python程序设计与数据科学.chapter-9.html">九、数据库篇</a></li><li><a href="python程序设计与数据科学.chapter-10.html">十、WEB与爬虫篇</a></li><li><a href="python程序设计与数据科学.chapter-11.html">十一、项目架构篇</a></li></ol></details>
       </div>
       <nav class="article-breadcrumb" aria-label="面包屑导航">
         <a href="../notes-blogs.html">Notes &amp; Blogs</a>
@@ -44,7 +45,7 @@
         <span>笔记</span><span>2024-11-10</span><span>study</span>
         <span class="article-tags"><span>coding</span></span>
       </div>
-      <div class="article-content"><h2>四、数据分析篇（上）</h2><h3>NumPy库、数组与向量化计算</h3><h4>多维数组对象ndarray</h4><h4>ndarray的生成</h4><ul><li>可以使用<code>np.array()</code> 生成。</li></ul><pre><code class="language-python">data1 = [1,2,3,4]
+      <div class="article-content"><h2>四、数据分析篇（上）</h2><h3>4.1 NumPy库、数组与向量化计算</h3><h4>（1）多维数组对象ndarray</h4><p><strong>① ndarray的生成</strong></p><p>可以使用<code>np.array()</code> 生成。</p><pre><code class="language-python">data1 = [1,2,3,4]
 arr1 = np.array(data1)
 #&gt;&gt;array([5, 6, 7, 8])
 
@@ -53,9 +54,9 @@ arr2 = np.array(data2)
 #&gt;&gt;array([[1, 2, 3, 4],
 #        [5, 6, 7, 8]])</code></pre><ul><li><code>arr.ndim</code> 用于检查数组的维度</li><li><code>arr.shape</code> 用于表征每一维度的数量</li><li><code>arr.dtype</code> 用于检查<strong>数组中元素的类型</strong>（<strong>数据中的元素都是同类型的</strong>）</li><li>给定长度和形状后，zeros可以一次性创造全0数组，ones可以一次性创造全1数组。</li></ul><pre><code class="language-python">arr_zeros = np.zeros(10)
 arr_ones = np.ones((2,3)) #如果需要指定形状，则要传入一个shape元组
-arr_ones2 = np.zeros_like(arr2) #创建一个形状和arr2相同的全0数组</code></pre><ul><li><code>np.arange</code> 是Python内建函数range的数组版</li></ul><h4>ndarray的数据类型</h4><ul><li>dtype 是 NumPy 中用来<strong>描述数组中元素类型的对象</strong>，表示数据的类型（data type）。当你创建NumPy数组时，<strong>dtype决定了数组中每个元素的存储类型，以及它们在内存中的表示方式</strong>。</li><li>dtype类型为数据类型 跟一个<strong>表示元素位数的数字</strong>，例如int32。</li><li>当需要在内存或硬盘上做深入的存取操作时，才需要了解dtype。</li></ul><h4>dtype的类型转化</h4><ul><li><code>arr.astype()</code> 方法（astype方法<strong>总会生成一个新的数组</strong>）</li></ul><pre><code class="language-python">arr_string = np.array([3.7,-1.2,5.6,4.7],dtype = str)
+arr_ones2 = np.zeros_like(arr2) #创建一个形状和arr2相同的全0数组</code></pre><ul><li><code>np.arange</code> 是Python内建函数range的数组版</li></ul><p class="note-spacer"><br></p><p><strong>② ndarray的数据类型</strong></p><ul><li>dtype 是 NumPy 中用来<strong>描述数组中元素类型的对象</strong>，表示数据的类型（data type）。当你创建NumPy数组时，<strong>dtype决定了数组中每个元素的存储类型，以及它们在内存中的表示方式</strong>。</li><li>dtype类型为数据类型 跟一个<strong>表示元素位数的数字</strong>，例如int32。</li><li>当需要在内存或硬盘上做深入的存取操作时，才需要了解dtype。</li></ul><p class="note-spacer"><br></p><p><strong>③ dtype的类型转化</strong></p><p><code>arr.astype()</code> 方法（astype方法<strong>总会生成一个新的数组</strong>）</p><pre><code class="language-python">arr_string = np.array([3.7,-1.2,5.6,4.7],dtype = str)
 #在生成数组的时候，用dtype=进行指定（这里书上给的是dtype = np.string，区别在哪里？）
-arr_float = arr_string.astype(float)</code></pre><h4>numpy数组算数（向量化）</h4><ul><li>向量化指可以<strong>批量对数组进行操作</strong>，而不用使用for循环</li><li>支持<strong>加减乘除幂</strong>等标量计算</li><li>同尺寸的数组进行比较，会产生一个布尔值数组</li><li>不同shape的数组计算：广播特性（略）</li></ul><h4>numpy索引与切片</h4><ul><li>一维索引较为简单，与前面的基本相似</li><li>区别于列表切片，数组的切片是原数组的<strong>视图</strong>，意味着数据并<strong>不是被复制了</strong>，任何对于视图的修改都会反映到原数组上</li></ul><pre><code class="language-python">arr_or = np.arange(10)
+arr_float = arr_string.astype(float)</code></pre><p class="note-spacer"><br></p><p><strong>④ numpy数组算数（向量化）</strong></p><ul><li>向量化指可以<strong>批量对数组进行操作</strong>，而不用使用for循环</li><li>支持<strong>加减乘除幂</strong>等标量计算</li><li>同尺寸的数组进行比较，会产生一个布尔值数组</li><li>不同shape的数组计算：广播特性（略）</li></ul><h4>numpy索引与切片</h4><ul><li>一维索引较为简单，与前面的基本相似</li><li>区别于列表切片，数组的切片是原数组的<strong>视图</strong>，意味着数据并<strong>不是被复制了</strong>，任何对于视图的修改都会反映到原数组上</li></ul><pre><code class="language-python">arr_or = np.arange(10)
 arr_slice = arr_or[5:8]
 arr_slice[:] = arr_slice**2
 arr_or
@@ -94,7 +95,7 @@ np.where(cond_arr, xarr, yarr)</code></pre><ul><li>np.where的第二个和第三
 large_arr_sorted = np.sort(large_arr)
 large_arr_sorted[int(0.05*len(large_arr))]</code></pre><h4>unique方法，以及其他的集合逻辑</h4><p><code>np.unique()</code> 返回的是数组中唯一值排序后形成的数组</p><ul><li>其他的集合操作，见P115</li></ul><h4>使用数组进行文件输入与输出</h4><ul><li><code>np.save(), np.load()</code> 方法</li><li><code>np.savez()</code> 方法</li></ul><pre><code class="language-python">np.savez(&#39;array_archive.npz&#39;, a=arr6, b=arr7, c=arr8)
 archive = np.load(&#39;array_archive.npz&#39;) #这里archive是字典形式
-archive[&#39;a&#39;] #从字典中取出key为a的array</code></pre><ul><li>用<code>np.savez_compressed()</code> 将数据存入已经压缩的文件。</li></ul><h4>线性代数</h4><p>略，见书P116</p><h4>伪随机数生成</h4><pre><code class="language-python">#两种生成（0,1）之间正态分布数据的方式
+archive[&#39;a&#39;] #从字典中取出key为a的array</code></pre><ul><li>用<code>np.savez_compressed()</code> 将数据存入已经压缩的文件。</li></ul><h4>线性代数</h4><p>见【第五章：科学计算与统计建模】</p><h4>伪随机数生成</h4><pre><code class="language-python">#两种生成（0,1）之间正态分布数据的方式
 from random import normalvariate
 samples = [normalvariate(0,1) for _ in range(N)]
 samples_2 = np.random.normal(size = N)</code></pre><ul><li>np.random介绍</li></ul><pre><code class="language-python">np.random.seed(42)  # 设置种子,以确保结果可重复
@@ -126,7 +127,7 @@ walks = steps.cumsum(1)
 # 只对实际触及 ±30 的路径求第一次；数组第 0 列对应第一步。
 crossed = np.abs(walks) &gt;= 30
 hit = crossed.any(axis=1)
-first_crossing_step = int(crossed[hit].argmax(axis=1).min() + 1) if hit.any() else None</code></pre><h3>Pandas库</h3><h4>Series对象</h4><ul><li>Series是一种一维的数组型对象</li><li>基本操作</li></ul><pre><code class="language-python">obj2 = pd.Series([1,2,3,4], index=[&#39;a&#39;,&#39;b&#39;,&#39;c&#39;,&#39;d&#39;])
+first_crossing_step = int(crossed[hit].argmax(axis=1).min() + 1) if hit.any() else None</code></pre><h3>4.2 Pandas库</h3><h4>Series对象</h4><ul><li>Series是一种一维的数组型对象</li><li>基本操作</li></ul><pre><code class="language-python">obj2 = pd.Series([1,2,3,4], index=[&#39;a&#39;,&#39;b&#39;,&#39;c&#39;,&#39;d&#39;])
 
 #思考一下，下面的结果会返回什么？
 obj2[[&#39;a&#39;,&#39;b&#39;,&#39;c&#39;]]
@@ -184,7 +185,7 @@ frame2 = pd.DataFrame(np.random.normal(0,2,12).reshape(3,4), index = or_list, co
 frame2.sort_index(axis = 0, inplace = True)
 #这里一次只能sort_index一个轴</code></pre><ul><li>通过指定<code>ascending = False</code> 进行降序排序</li></ul><h4>sort_values方法</h4><ul><li>当对dataframe排序时，可以使用<strong>一列或者多列作为排序键</strong>，需要传入参数by</li></ul><pre><code class="language-python">frame3 = pd.DataFrame({&#39;b&#39;:[4,7,-3,2], &#39;a&#39;:[0,1,0,1]},index = np.arange(1,5))
 frame3.sort_values(by = &#39;b&#39;, ascending = False)
-frame3.sort_values(by = [&#39;a&#39;,&#39;b&#39;], ascending = False)</code></pre><h4>rank方法</h4><ul><li>对数据按照大小进行排名</li><li>如果存在两个数据相同，默认方法<code>method = average</code> 无法打破<strong>平级关系</strong>，类似的<code>max</code> 和<code>min</code> 方法也不行。可以通过<code>first</code> (谁先出现，谁靠前)来处理</li></ul><pre><code class="language-python">frame3.rank(axis = 0, ascending = False, method = &#39;first&#39;)</code></pre><p><strong>8. 处理含有重复标签的轴索引（is_unique属性）</strong></p><ul><li>重复索引的情况可以出现，但是并不支持这么做</li><li>通过<code>obj.index.is_unique</code> 检查是否存在重复索引<ul><li>注：这里is_unique不是一个方法，而是一个属性</li></ul></li></ul><h4>描述性统计概述</h4><h4>相关系数与协方差</h4><p>本节待补。</p><h4>唯一值、计数与成员属性</h4><p>本节待补。</p><h3>数据载入、存储与文件</h3><h4>pandas显示设置</h4><pre><code class="language-python">pd.set_option(&#39;display.max_rows&#39;, 5)  # 设置最大显示行数为5
+frame3.sort_values(by = [&#39;a&#39;,&#39;b&#39;], ascending = False)</code></pre><h4>rank方法</h4><ul><li>对数据按照大小进行排名</li><li>如果存在两个数据相同，默认方法<code>method = average</code> 无法打破<strong>平级关系</strong>，类似的<code>max</code> 和<code>min</code> 方法也不行。可以通过<code>first</code> (谁先出现，谁靠前)来处理</li></ul><pre><code class="language-python">frame3.rank(axis = 0, ascending = False, method = &#39;first&#39;)</code></pre><p><strong>8. 处理含有重复标签的轴索引（is_unique属性）</strong></p><ul><li>重复索引的情况可以出现，但是并不支持这么做</li><li>通过<code>obj.index.is_unique</code> 检查是否存在重复索引<ul><li>注：这里is_unique不是一个方法，而是一个属性</li></ul></li></ul><h4>描述性统计概述</h4><h4>相关系数与协方差</h4><p>本节待补。</p><h4>唯一值、计数与成员属性</h4><p>本节待补。</p><h3>4.3 数据载入、存储与文件</h3><h4>pandas显示设置</h4><pre><code class="language-python">pd.set_option(&#39;display.max_rows&#39;, 5)  # 设置最大显示行数为5
 pd.set_option(&#39;display.max_columns&#39;, 5)         # 设置最大显示列数为5
 pd.set_option(&#39;display.max_colwidth&#39;, 10)       # 设置最大列宽为10个字符
 pd.set_option(&#39;display.float_format&#39;, lambda x: &#39;%.2f&#39; % x)  # 设置浮点数显示格式为保留两位小数
@@ -220,7 +221,7 @@ df4 = pd.read_csv(&#39;test_3.csv&#39;, skiprows = 3, sep = &#39;,&#39;, header 
 print(data)  # 输出: {&#39;name&#39;: &#39;Alice&#39;, &#39;age&#39;: 25, &#39;courses&#39;: [&#39;Math&#39;, &#39;Science&#39;]}
 
 with open(&#39;output.json&#39;, &#39;w&#39;) as file:
-    json.dump(data, file, indent=4)</code></pre><ul><li><code>pd.read_json()</code> 方法可以自动将JSON数据集按照指定次序转化为<strong>Series或DataFrame</strong>。反之则用<code>data.to_json</code></li></ul><h4>HTML和XML与网络抓取</h4><ul><li>Python中可以对HTML和XML进行解析的库：<code>lxml, Beautifulsoup, html5lib</code> 。</li><li>Pandas内建函数：read_html使用lxml和BeautifulSoup自动解析为Dataframe对象</li></ul><h4>使用lxml.objectify解析XML</h4><p>本节待补。</p><h4>xls与xlsx数据</h4><p>本节待补。</p><h4>二进制格式数据</h4><p>本节待补。</p><h4>Web交互与数据库交互</h4><p>本节待补。</p><h3>数据清洗与准备</h3><h4>缺失值</h4><ul><li>pandas采用浮点值NaN（Not a number）来表示缺失值，NaN为容易检测到的标识值</li><li>NA（Not Available）</li></ul><pre><code class="language-python"># how 与 thresh 分开使用：有缺失就删除，或要求至少两个非缺失值。
+    json.dump(data, file, indent=4)</code></pre><ul><li><code>pd.read_json()</code> 方法可以自动将JSON数据集按照指定次序转化为<strong>Series或DataFrame</strong>。反之则用<code>data.to_json</code></li></ul><h4>HTML和XML与网络抓取</h4><ul><li>Python中可以对HTML和XML进行解析的库：<code>lxml, Beautifulsoup, html5lib</code> 。</li><li>Pandas内建函数：read_html使用lxml和BeautifulSoup自动解析为Dataframe对象</li></ul><h4>使用lxml.objectify解析XML</h4><p>本节待补。</p><h4>xls与xlsx数据</h4><p>本节待补。</p><h4>二进制格式数据</h4><p>本节待补。</p><h4>Web交互与数据库交互</h4><p>本节待补。</p><h3>4.4 数据清洗与准备</h3><h4>缺失值</h4><ul><li>pandas采用浮点值NaN（Not a number）来表示缺失值，NaN为容易检测到的标识值</li><li>NA（Not Available）</li></ul><pre><code class="language-python"># how 与 thresh 分开使用：有缺失就删除，或要求至少两个非缺失值。
 df.dropna(how=&quot;any&quot;)
 df.dropna(thresh=2)
 
@@ -296,7 +297,7 @@ matches = data.str.match(r&#39;[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}&#3
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">
       <h2>Chapters</h2>
-      <ol data-chapter-links><li><a href="python程序设计与数据科学.html">一、程序设计基础篇</a></li><li><a href="python程序设计与数据科学.chapter-2.html">二、数据结构篇</a></li><li><a href="python程序设计与数据科学.chapter-3.html">三、算法篇</a></li><li><a href="python程序设计与数据科学.chapter-4.html" aria-current="page">四、数据分析篇（上）</a></li><li><a href="python程序设计与数据科学.chapter-5.html">五、数据分析篇（下）</a></li><li><a href="python程序设计与数据科学.chapter-6.html">六、机器学习篇</a></li><li><a href="python程序设计与数据科学.chapter-7.html">七、神经网络篇</a></li><li><a href="python程序设计与数据科学.chapter-8.html">八、数据库篇</a></li><li><a href="python程序设计与数据科学.chapter-9.html">九、WEB与爬虫篇</a></li><li><a href="python程序设计与数据科学.chapter-10.html">十、项目架构篇</a></li></ol>
+      <ol data-chapter-links><li><a href="python程序设计与数据科学.html">一、程序设计基础篇</a></li><li><a href="python程序设计与数据科学.chapter-2.html">二、数据结构篇</a></li><li><a href="python程序设计与数据科学.chapter-3.html">三、算法篇</a></li><li><a href="python程序设计与数据科学.chapter-4.html" aria-current="page">四、数据分析篇（上）</a></li><li><a href="python程序设计与数据科学.chapter-5.html">五、数据分析篇（下）</a></li><li><a href="python程序设计与数据科学.chapter-6.html">六、数值计算与统计推断</a></li><li><a href="python程序设计与数据科学.chapter-7.html">七、机器学习篇</a></li><li><a href="python程序设计与数据科学.chapter-8.html">八、深度学习篇</a></li><li><a href="python程序设计与数据科学.chapter-9.html">九、数据库篇</a></li><li><a href="python程序设计与数据科学.chapter-10.html">十、WEB与爬虫篇</a></li><li><a href="python程序设计与数据科学.chapter-11.html">十一、项目架构篇</a></li></ol>
     </aside>
   </main>
 
@@ -308,7 +309,7 @@ matches = data.str.match(r&#39;[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}&#3
 
   <script src="../js/site-navigation.js?v=1"></script>
   <script src="../js/main.js?v=2.3.2"></script>
-  <script src="../js/article.js?v=2.5.3"></script>
+  <script src="../js/article.js?v=2.5.4"></script>
 <script defer data-manual src="../js/vendor/prism-1.30.0/prism-core.min.js"></script>
   <script defer src="../js/vendor/prism-1.30.0/prism-python.min.js"></script>
   <script defer src="../js/vendor/prism-1.30.0/prism-clike.min.js"></script>

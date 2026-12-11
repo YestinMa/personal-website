@@ -33,7 +33,7 @@ npm install
 npm run sync
 ```
 
-只发布一条笔记时，用 Notion 页面 ID 限定同步范围。该模式拒绝发布仍在草稿状态或无法下载原图的页面：
+要单独在本地预览一门课，用数据库中**课程父页的 ID** 同步。比如在《随机过程》下编辑「三、泊松过程」后，仍用《随机过程》的 ID，不用子页 ID。这个命令不会提交或推送；草稿或原图下载失败时会停止：
 
 ```powershell
 cd frontend
@@ -79,7 +79,11 @@ powershell -ExecutionPolicy Bypass -File .\scripts\publish-website.ps1 -Validate
 
 ## 本地预览
 
-含多个章标题的笔记按章生成独立页面，原笔记链接仍从第一章进入。在 Notion 修改正文后，先从仓库根目录运行 `npm --prefix frontend run sync` 拉取最新内容，再运行 `npm --prefix frontend run render` 重建全部笔记和章节页。只改本地正文、样式或生成规则时，直接重建即可。GitHub Pages 部署使用仓库中已生成的页面。
+在 `Website Content` 中，每门课保留一条笔记记录，标题、Slug、日期和发布状态都在这里维护。打开课程记录，用直接子页面写各章；在父页拖动子页面即可调整网站目录和翻页顺序。子页内的标题只用于章内导航。没有子页面的旧笔记仍按原章标题分页。
+
+在章节子页顶部更换页面图标即可标记进度：🟢 Ready、🟡 Draft、⚪ Not ready。未设图标也按 Not ready 显示。同步后，笔记主页按章节顺序显示色格；悬停、键盘聚焦或轻点即可查看章名和状态。进度不影响父记录的发布状态。
+
+运行 `npm --prefix frontend run sync` 拉取改动并生成本地网站。笔记索引仍是一门课一个入口，打开后从第一章开始。章节地址按当前目录顺序编号。离线重建用 `npm --prefix frontend run render`；手工修改 Markdown 时保留各章前的 `<!-- note-chapter:… -->` 分页标记。
 
 站点需要通过 HTTP 打开，以便文章列表读取 `content/index.json`：
 

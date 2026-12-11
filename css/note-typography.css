@@ -1,0 +1,107 @@
+/* 仅笔记文章加载。正文宽度与三栏断点沿用站点布局。 */
+.article-notes-page .article-main {
+    --reading-serif: Georgia, "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif;
+    --reading-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+    --body-size: 17px;
+    --body-leading: 1.8;
+    --body-ink: #303030;
+    --reading-rule: #d9d7cf;
+    --reading-tint: #f6f5f1;
+    --paragraph-gap: 14px;
+    --block-gap: 18px;
+    --h1-size: 30px; --h1-before: 40px; --h1-after: 20px;
+    --h2-size: 24px; --h2-before: 32px; --h2-after: 16px;
+    --h3-size: 19px; --h3-before: 24px; --h3-after: 12px;
+    min-width: 0;
+}
+.article-notes-page .article-title { font: 600 clamp(32px, 3vw, 40px)/1.2 var(--sans); letter-spacing: -.025em; }
+.article-notes-page .article-meta { margin-top: 24px; }
+.article-notes-page .article-content {
+    color: var(--body-ink);
+    font: 400 var(--body-size)/var(--body-leading) var(--reading-serif);
+    letter-spacing: .02em;
+    overflow-wrap: anywhere;
+}
+/* 垂直距离只由后一个块负责。嵌套内容从容器内缘起排，不带整节上间距。 */
+.article-notes-page .article-content :where(p,ol,ul,blockquote,aside,pre,figure,table,hr,details,.math-block,.article-code,.note-table,.note-columns) { margin: 0; }
+.article-notes-page .article-content :where(p,ul,ol,blockquote,aside,pre,figure,details,.math-block,.article-code,.note-table,.note-columns) + :where(:not(h1,h2,h3,h4)) { margin-block-start: var(--paragraph-gap); }
+.article-notes-page .article-content :is(h1,h2,h3,h4) {
+    font: 600 var(--heading-size)/1.35 var(--sans);
+    color: var(--ink); letter-spacing: -.015em;
+    margin: var(--heading-before) 0 0; padding: 0; border: 0; scroll-margin-top: 5.5rem;
+}
+.article-notes-page .article-content h1 { --heading-size: var(--h1-size); --heading-before: var(--h1-before); }
+.article-notes-page .article-content h2 { --heading-size: var(--h2-size); --heading-before: var(--h2-before); }
+.article-notes-page .article-content h3 {
+    --heading-size: var(--h3-size);
+    --heading-before: var(--h3-before);
+    padding: .35em .65em;
+    border-inline-start: 3px solid var(--navy);
+    border-radius: 2px;
+    background-color: #edf1f7;
+    color: var(--navy-dark);
+}
+.article-notes-page .article-content h4 { --heading-size: 17px; --heading-before: 20px; }
+.article-notes-page .article-content h1 + * { margin-block-start: var(--h1-after); }
+.article-notes-page .article-content h2 + * { margin-block-start: var(--h2-after); }
+.article-notes-page .article-content h3 + * { margin-block-start: var(--h3-after); }
+.article-notes-page .article-content h4 + * { margin-block-start: 8px; }
+.article-notes-page .article-content :is(h1,h2,h3,h4) + :is(h1,h2,h3,h4) { margin-block-start: 10px; }
+.article-notes-page .article-content > :first-child, .article-notes-page .article-content :is(li,blockquote,aside,td,.note-column) > :first-child { margin-block-start: 0; }
+.article-notes-page .article-content p:has(> strong:only-child) { margin-bottom: 0; }
+.article-notes-page .article-content p.note-spacer { margin: 0; height: .4em; line-height: .4; }
+.article-notes-page .article-content .note-spacer + .note-spacer,
+.article-notes-page .article-content li > .note-spacer:last-child { height: 0; overflow: hidden; }
+.article-notes-page .article-content :is(ul,ol) { list-style-position: outside; padding-inline-start: 2em; }
+.article-notes-page .article-content li { padding-inline-start: .12em; }
+.article-notes-page .article-content li + li { margin-top: .22em; }
+.article-notes-page .article-content li::marker { color: #62615c; font-variant-numeric: tabular-nums; }
+.article-notes-page .article-content li > :is(ul,ol,p,figure,.math-block,.article-code,.note-table) { margin-block: .35em 0; }
+.article-notes-page .article-content ul.note-tasks { list-style: none; padding-inline-start: 0; }
+.article-notes-page .note-tasks > li { display: grid; grid-template-columns: 1em minmax(0,1fr); gap: .55em; }
+.article-notes-page .note-tasks input { width: .95em; height: .95em; margin: .4em 0 0; accent-color: var(--navy); }
+.article-notes-page .article-content .math-block { position: relative; text-align: center; padding-block: .25em; max-width: 100%; overflow-x: auto; }
+.article-notes-page .article-content .math-block[data-tex="display"] {
+    background-color: #F3F6FA;
+    border-radius: 4px;
+    padding: 12px 16px;
+    border: 0;
+    box-shadow: none;
+}
+.article-notes-page .article-content .math-block:not(:first-child) { margin-block-start: var(--block-gap); }
+.article-notes-page .article-content .katex { font-size: 1.06em; letter-spacing: normal; }
+.article-notes-page .article-content .katex-display { margin: 0; }
+.article-notes-page .article-content [data-tex="inline"] { vertical-align: baseline; }
+/* 只在需要时收住超宽行内表达式；普通公式保留 KaTeX 的原生基线。 */
+.article-notes-page .article-content .katex.wide-formula { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
+.article-notes-page .article-content blockquote { padding: .25em 1em; border-left: 2px solid #9aaba7; color: #4c504b; font: inherit; }
+.article-notes-page .article-content .note-callout { display: flex; gap: .65em; padding: .7em 1em; border-inline-start: 2px solid #aab3ad; background: var(--reading-tint); }
+.article-notes-page .note-callout > div { min-width: 0; }
+.article-notes-page .article-content details { padding: .35em 0; }
+.article-notes-page .article-content summary { cursor: pointer; font-weight: 600; }
+.article-notes-page .article-content details[open] > summary { margin-bottom: .45em; }
+.article-notes-page .article-content details > :not(summary) { margin-inline-start: 1.2em; }
+.article-notes-page .article-content hr { border: 0; border-top: 1px solid var(--reading-rule); margin-block: 24px; }
+.article-notes-page .article-content hr + * { margin-block-start: 0; }
+.article-notes-page .article-content a { text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.article-notes-page .article-content :not(pre) > code { border-radius: 3px; padding: .1em .3em; background: var(--reading-tint); }
+.article-notes-page .article-content code, .article-content pre > code { font-family: var(--reading-mono); letter-spacing: normal; }
+.article-notes-page .article-content pre { max-width: 100%; overflow-x: auto; white-space: pre; overflow-wrap: normal; }
+.article-notes-page .article-content .article-code { max-width: 100%; letter-spacing: normal; }
+.article-notes-page .article-content .article-code-bar { font-family: var(--sans); }
+.article-notes-page .article-content .article-code > pre { margin: 0; }
+.article-notes-page .article-content .note-table { max-width: 100%; overflow-x: auto; }
+.article-notes-page .article-content :not(.note-table) > table { display: block; max-width: 100%; overflow-x: auto; }
+.article-notes-page .article-content table { border-collapse: collapse; font-size: .92em; }
+.article-notes-page .article-content .note-table table { width: max-content; min-width: min(100%, 18rem); }
+.article-notes-page .article-content :is(td,th) { min-width: 5em; max-width: 26em; padding: .48em .72em; border: 1px solid var(--reading-rule); line-height: 1.55; }
+.article-notes-page .article-content th { background: var(--reading-tint); font-family: var(--sans); }
+.article-notes-page .article-content figure { max-width: 100%; }
+.article-notes-page .article-content figcaption { font: 400 .8rem/1.55 var(--sans); letter-spacing: 0; }
+.article-notes-page .article-content .note-columns { display: flex; gap: 1rem; }
+.article-notes-page .note-columns > .note-column { flex: var(--column-weight,1) 1 0; min-width: 0; }
+@media (max-width: 720px) {
+    .article-notes-page .article-main { --body-size: 16px; --h1-size: 26px; --h2-size: 22px; --h1-before: 32px; --h2-before: 26px; }
+    .article-notes-page .article-content .note-columns { flex-direction: column; }
+    .article-notes-page .article-content :is(ol,ul) { padding-inline-start: 1.8em; }
+}

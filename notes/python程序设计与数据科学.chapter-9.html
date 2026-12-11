@@ -7,6 +7,7 @@
   <title>Python程序设计与数据科学 — Yuyao Ma</title>
   <link rel="stylesheet" href="../css/style.css?v=2.2.3">
 
+  <link rel="stylesheet" href="../css/note-typography.css?v=1">
 </head>
 <body data-note-file="python程序设计与数据科学.html" class="article-page article-notes-page">
   <header class="site-header">
@@ -32,7 +33,7 @@
     <article class="article-main">
       <div class="article-mobile-nav">
         <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
-        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="python程序设计与数据科学.html">一、程序设计基础篇</a></li><li><a href="python程序设计与数据科学.chapter-2.html">二、数据结构篇</a></li><li><a href="python程序设计与数据科学.chapter-3.html">三、算法篇</a></li><li><a href="python程序设计与数据科学.chapter-4.html">四、数据分析篇（上）</a></li><li><a href="python程序设计与数据科学.chapter-5.html">五、数据分析篇（下）</a></li><li><a href="python程序设计与数据科学.chapter-6.html">六、机器学习篇</a></li><li><a href="python程序设计与数据科学.chapter-7.html">七、神经网络篇</a></li><li><a href="python程序设计与数据科学.chapter-8.html">八、数据库篇</a></li><li><a href="python程序设计与数据科学.chapter-9.html" aria-current="page">九、WEB与爬虫篇</a></li><li><a href="python程序设计与数据科学.chapter-10.html">十、项目架构篇</a></li></ol></details>
+        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="python程序设计与数据科学.html">一、程序设计基础篇</a></li><li><a href="python程序设计与数据科学.chapter-2.html">二、数据结构篇</a></li><li><a href="python程序设计与数据科学.chapter-3.html">三、算法篇</a></li><li><a href="python程序设计与数据科学.chapter-4.html">四、数据分析篇（上）</a></li><li><a href="python程序设计与数据科学.chapter-5.html">五、数据分析篇（下）</a></li><li><a href="python程序设计与数据科学.chapter-6.html">六、数值计算与统计推断</a></li><li><a href="python程序设计与数据科学.chapter-7.html">七、机器学习篇</a></li><li><a href="python程序设计与数据科学.chapter-8.html">八、深度学习篇</a></li><li><a href="python程序设计与数据科学.chapter-9.html" aria-current="page">九、数据库篇</a></li><li><a href="python程序设计与数据科学.chapter-10.html">十、WEB与爬虫篇</a></li><li><a href="python程序设计与数据科学.chapter-11.html">十一、项目架构篇</a></li></ol></details>
       </div>
       <nav class="article-breadcrumb" aria-label="面包屑导航">
         <a href="../notes-blogs.html">Notes &amp; Blogs</a>
@@ -44,12 +45,241 @@
         <span>笔记</span><span>2024-11-10</span><span>study</span>
         <span class="article-tags"><span>coding</span></span>
       </div>
-      <div class="article-content"><h2>九、WEB与爬虫篇</h2><p>【待补充】</p></div>
-    <nav class="chapter-pagination" aria-label="相邻章节"><a href="python程序设计与数据科学.chapter-8.html">← 八、数据库篇</a> <a href="python程序设计与数据科学.chapter-10.html">十、项目架构篇 →</a></nav></article>
+      <div class="article-content"><h2>九、数据库篇</h2><h3>8.1 数据库基础</h3><p>Python 程序中的变量、列表、字典和 DataFrame 通常存在于内存中，程序结束后，这些数据便会丢失。因此，我们需要将数据保存到持久化存储介质中。当然，我们首先想到可以使用CSV、Excel、JSON储存（在简单场景下，这确实是比较好的选择），但随着数据规模扩大、业务逻辑复杂化，直接使用文件管理数据会面临许多问题。</p><p>（1）数据库的基本概念</p><ul><li><strong>数据库（Database，DB）：</strong> 长期存储、有组织、可共享的数据集合。</li><li><strong>数据库管理系统（Database Management System，DBMS）：</strong> 用于定义、组织、存储、查询、修改和管理数据库的软件，例如 SQLite、MySQL、PostgreSQL。</li><li><strong>数据库管理员（Database Administrator，DBA）：</strong> 负责数据库的设计、维护、权限管理、性能优化与安全保障的人员或角色。</li><li><strong>数据库系统（Database System，DBS）：</strong> 由数据库、数据库管理系统、应用程序、相关硬件及人员共同组成的完整系统。</li></ul><p>一些概念如下：</p><div class="note-table"><table><tr><th scope="col">概念</th><th scope="col">英文</th><th scope="col">含义</th></tr><tr><td>关系</td><td>Relation</td><td><strong>由一组元组构成的集合，通常表现为一张表</strong></td></tr><tr><td>元组</td><td>Tuple</td><td>表中的一行记录</td></tr><tr><td>属性</td><td>Attribute</td><td>表中的一列</td></tr><tr><td>域</td><td>Domain</td><td>某个属性允许取值的集合</td></tr><tr><td>关系模式</td><td>Relation Schema</td><td>对关系名称、属性、域及相关约束的描述</td></tr><tr><td>关系实例</td><td>Relation Instance</td><td>某一时刻关系中实际存在的数据</td></tr><tr><td>度</td><td>Degree</td><td>关系包含的属性数量，即列数</td></tr><tr><td>基数</td><td>Cardinality</td><td>关系包含的元组数量，即行数</td></tr><tr><td></td><td></td><td></td></tr></table></div><ul><li>“关系”一词来源于集合论，是「笛卡尔积的任意子集」。1970 年，IBM 的计算机科学家 Edgar F. Codd 提出了<strong>关系模型（Relational Model）</strong>，将集合论和数理逻辑引入数据库领域，用数学意义上的「关系」组织和管理数据，奠定了现代关系型数据库的理论基础。这也是“关系型数据库”名称的由来：<strong>以关系模型为理论基础，使用二维表组织数据，通过关系运算实现数据查询。</strong><ul><li>非关系型数据库（<strong>NoSQL，Not-Only SQL</strong>）使用其他方式组织数据：例如字典</li></ul></li><li><strong>键</strong>用于标识元组，以及建立不同关系之间的联系。<ul><li><strong>主键（Primary Key）：</strong>表中用于唯一标识每一条记录的一个或多个字段。主键的值必须唯一且不能为空（<code>NULL</code>），一张表只能定义一个主键，但该主键可以由多个字段共同组成。</li><li><strong>外键（Foreign Key）：</strong>表中用于引用本表或其他表中主键（或其他满足唯一性要求的字段）的一个或多个字段，用于建立表之间的联系，并保证数据的参照完整性。</li></ul></li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-120.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-120.png" alt=""></a></figure><p>（2）关系代数</p><ul><li><strong>传统的集合运算符</strong><ul><li><strong>并 ∪</strong>：取两个关系的并集，要求两个关系“同构”（即属性名和属性类型一致）。</li><li><strong>差 −</strong>：取在一个关系中有而另一个关系没有的元组。</li><li><strong>交 ∩</strong>：取两个关系的交集（本质上是集合的交集）。</li><li><strong>笛卡尔积 ×</strong>：两个关系所有元组的组合，得到一个新的大关系。</li></ul></li><li><strong>专门的关系运算符</strong>（数据库特有）<ul><li><strong>选择 σ</strong>：从关系里选出满足某个条件的元组（类似 SQL 里的 <code>WHERE</code>）。</li><li><strong>投影 π</strong>：从关系里选出某些属性列（类似 SQL 的 <code>SELECT column1, column2</code>）。</li><li><strong>连接 ⨝</strong>：把两个关系按照某个条件结合起来（SQL 的 <code>JOIN</code>）。</li><li><strong>除 ÷</strong>：用得不多，一般用于查询“包含了另一个关系所有元素的元组”。</li></ul></li></ul><p>（3）常见数据库及应用场景</p><ul><li><strong>按数据模型分类：</strong><div class="note-table"><table><tr><th scope="col">类型</th><th scope="col">数据组织方式</th><th scope="col">代表性数据库</th></tr><tr><td>关系型数据库</td><td>二维关系表</td><td>MySQL、PostgreSQL、SQLite、DuckDB</td></tr><tr><td>键值数据库</td><td>Key-Value</td><td>Redis</td></tr><tr><td>文档数据库</td><td>类 JSON 文档</td><td>MongoDB</td></tr><tr><td>图数据库</td><td>节点与边</td><td>Neo4j</td></tr><tr><td>宽列数据库</td><td>行键与列族等</td><td>Cassandra、HBase</td></tr></table></div></li><li><strong>按部署方式分类</strong><p><strong>嵌入式数据库：</strong> 数据库引擎直接嵌入应用程序进程，无须启动独立的数据库服务器。</p><p><strong>客户端—服务端数据库：</strong> 数据库管理系统作为独立服务运行，应用程序通过数据库连接与服务器通信。</p></li><li><strong>按储存方式分类：</strong><p><strong>行式存储</strong>（SQLite、MySQL、PostgreSQL）</p><p><strong>列式存储</strong>（DuckDB、ClickHouse）</p><figure><a href="../content/assets/notes/python程序设计与数据科学/image-121.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-121.png" alt=""></a></figure><p>（列式存储可以减少不必要的字段读取，通常更容易进行数据压缩。）</p></li></ul><p>（4）OLTP 与 OLAP</p><p>OLTP 与 OLAP 描述的是数据处理的<strong>工作负载类型</strong>，并不意味着一种数据库只能承担其中一种任务。</p><ul><li><strong>在线事务处理（</strong>OLTP<strong>）</strong>，主要用于处理日常业务中的数据读写操作，具有操作频繁、单次涉及数据量较小、响应速度要求高、强调数据一致性和事务完整性等特点。</li><li><strong>在线分析处理（</strong>OLAP<strong>），</strong>主要用于对大量数据进行查询、统计、聚合和分析，为研究与决策提供支持。具有单次处理数据量大、查询逻辑复杂、以读取和计算为主等特点。</li></ul><p class="note-spacer"><br></p><h3>8.2 SQL查询语句（基于MySQL语法）</h3><p>（SQL 用 <code>-- 注释</code> 写单行注释，用 <code>/* ... */</code> 写块注释）</p><p><strong>（1）基础查询</strong></p><p><code>SELECT</code> 语句的基本语法如下：</p><pre><code class="language-plain text">SELECT column1, column2, ...
+FROM table_name;</code></pre><ul><li><code>column1, column2, ...</code>：指定要查询的列名。可以是表中的具体列名，也可以是表达式。</li><li><code>table_name</code>：指定要查询的表名。</li></ul><p>如果想查询表中的所有列，可以使用 <code>*</code> 通配符。</p><pre><code class="language-plain text">SELECT * FROM table_name;</code></pre><p>使用 <code>WHERE</code> 子句可以根据条件过滤查询结果：</p><pre><code class="language-plain text">SELECT column1, column2, ...
+FROM table_name
+WHERE condition;</code></pre><p>使用 <code>DISTINCT</code> 关键字可以去除查询结果中的重复行：</p><pre><code class="language-plain text">SELECT DISTINCT column1, column2, ...
+FROM table_name;</code></pre><p class="note-spacer"><br></p><p><strong>（2）排序</strong></p><p><code>ORDER BY</code> 按给定的列或表达式依次排序。<code>ASC</code> 表示升序（默认），<code>DESC</code> 表示降序</p><ul><li>前一个排序键相同时，再比较后一个。</li></ul><pre><code class="language-sql">-- 先按 column1 升序，再按 column2 降序
+SELECT column1, column2
+FROM table_name
+ORDER BY column1 ASC, column2 DESC;</code></pre><p class="note-spacer"><br></p><p><strong>（3）分组查询</strong></p><p><code>GROUP BY</code> 按列的<strong>取值组合</strong>分组。例如 <code>GROUP BY trade_date, stock_code</code> 表示每个“交易日 × 股票代码”的组合为一组。分组键中的 <code>NULL</code> 可归为同一组。</p><ul><li><code>WHERE</code> 在分组前筛选原始行；<code>HAVING</code> 在聚合后筛选分组，例如 <code>HAVING COUNT(*) &gt;= 5</code>。</li><li><code>SELECT</code> 中未参与聚合的列应是分组列。</li></ul><p>求出每组的平均值后，用聚合结果的别名排序，而不是用原始列 <code>column2</code>：</p><pre><code class="language-sql">SELECT column1, AVG(column2) AS avg_value
+FROM table_name
+GROUP BY column1
+ORDER BY avg_value DESC;</code></pre><p class="note-spacer"><br></p><p><strong>（4）模式匹配与正则表达式</strong></p><ul><li><code>LIKE</code> 用于简单匹配：<code>%</code> 匹配任意个字符，<code>_</code> 匹配一个字符。</li><li>SQLite 的 <code>GLOB</code> 区分大小写，支持 <code>*</code>、<code>?</code>、<code>[abc]</code> 等通配符。它使用的是通配符模式，不是正则表达式。</li><li>MySQL 内置 <code>REGEXP</code>，也可写作 <code>RLIKE</code>。SQLite 提供 <code>REGEXP</code> 操作符，但默认未实现 <code>regexp(pattern, value)</code>；可用 Python 为当前连接注册：</li></ul><pre><code class="language-python">import re
+import sqlite3
+
+def regexp(pattern, value):
+    if pattern is None or value is None:
+        return None
+    return int(re.search(pattern, value) is not None)
+
+
+conn = sqlite3.connect(&quot;stock.db&quot;)
+conn.create_function(&quot;regexp&quot;, 2, regexp)</code></pre><p>注册后，在同一条连接上执行：</p><pre><code class="language-sql">SELECT stock_code
+FROM stock_info
+WHERE stock_code REGEXP &#39;^[0-9]{6}[.]SH$&#39;;</code></pre><p>正则写法可结合 Python 正则表达式一节学习；注册后的 SQLite 使用 Python 的 <code>re</code> 规则。</p><p class="note-spacer"><br></p><p><strong>（5）组合查询</strong></p><p>组合查询把多个 <code>SELECT</code> 的结果按行合并或比较。各查询必须返回<strong>相同的列数</strong>，相同位置的列应具有兼容的数据类型；必要时显式 <code>CAST</code>。</p><ul><li><code>UNION</code> 合并并去重；<code>UNION ALL</code> 合并并保留重复行。</li><li><code>INTERSECT</code> 取交集：返回两边都出现的行。</li><li><code>EXCEPT</code> 取差集：返回左边有、右边没有的行。部分其他数据库称为 <code>MINUS</code>；MySQL 和 SQLite 使用 <code>EXCEPT</code>。</li></ul><p>例如，找出股票列表中尚无日行情的股票：</p><pre><code class="language-sql">SELECT stock_code FROM stock_info
+EXCEPT
+SELECT stock_code FROM daily_price;</code></pre><p class="note-spacer"><br></p><p><strong>（6）连接查询</strong></p><p>连接查询根据匹配条件把不同表的列拼到同一行（可联系 pandas 的 <code>merge()</code>）与组合查询相比，<strong>连接主要是横向拼列，组合主要是纵向处理结果行</strong>。</p><ul><li><code>INNER JOIN</code>：只保留满足 <code>ON</code> 条件的行对。</li><li><code>LEFT JOIN</code> / <code>RIGHT JOIN</code>：保留左表 / 右表的所有行，另一侧未匹配的列补 <code>NULL</code>。（一般不使用右连接）</li><li><code>FULL OUTER JOIN</code>：保留两侧所有匹配行与未匹配行。</li><li><code>CROSS JOIN</code>：返回两表的笛卡尔积，每个左表行都与每个右表行配对。</li></ul><pre><code class="language-sql">SELECT s.stock_code, s.stock_name, d.close
+FROM stock_info AS s
+LEFT JOIN daily_price AS d
+    ON d.stock_code = s.stock_code
+   AND d.trade_date = &#39;2026-11-27&#39;;</code></pre><p class="note-spacer"><br></p><p><strong>（7）嵌套查询</strong></p><p>先看外层需要什么，再决定子查询返回什么</p><ul><li>比较单个值用<strong>标量子查询</strong>，<code>IN</code> 可接单列结果，<code>FROM</code> 可接带别名的派生表。<strong>标量子查询应保证只返回一列、至多一行。</strong></li><li>行子查询则用于比较同样列数的一组值。</li></ul><pre><code class="language-sql">-- 标量子查询：与一个平均值比较
+SELECT stock_code, trade_date, close
+FROM daily_price
+WHERE close &gt; (SELECT AVG(close) FROM daily_price);
+
+-- 列子查询：在单列结果中查找成员
+SELECT stock_code, trade_date, close
+FROM daily_price
+WHERE stock_code IN (SELECT stock_code FROM stock_info);
+
+-- 表子查询：把结果作为派生表，再做分组
+SELECT t.stock_code, AVG(t.close) AS avg_close
+FROM (
+    SELECT stock_code, close
+    FROM daily_price
+    WHERE close IS NOT NULL
+) AS t
+GROUP BY t.stock_code;</code></pre><p class="note-spacer"><br></p><p><strong>（8）条件表达式与空值函数</strong></p><p>优先掌握 <code>CASE WHEN</code>（MySQL 和 SQLite 都支持）。它是表达式，可用于 <code>SELECT</code>、<code>WHERE</code>、<code>ORDER BY</code> 等位置。按顺序返回第一个满足条件的分支；都不满足且没有 <code>ELSE</code> 时返回 <code>NULL</code>。</p><pre><code class="language-sql">SELECT stock_code, trade_date, close,
+       CASE
+           WHEN close IS NULL THEN &#39;缺失&#39;
+           WHEN close &gt;= 100 THEN &#39;不低于 100&#39;
+           ELSE &#39;低于 100&#39;
+       END AS price_band
+FROM daily_price;</code></pre><ul><li><code>IF(condition, value_if_true, value_if_false)</code></li><li><code>COALESCE(a, b, ...)</code>：返回第一个非空值</li><li><code>NULLIF(a, b)</code>：相等时返回 <code>NULL</code>，否则返回 <code>a</code>。例如 <code>amount / NULLIF(volume, 0)</code> 可避免除以零。</li></ul><p class="note-spacer"><br></p><p><strong>（9）分页查询</strong></p><ul><li><code>LIMIT</code> 限制返回行数；<code>OFFSET</code> 跳过指定行数。</li></ul><pre><code class="language-sql">-- 分页前先用 ORDER BY 确定顺序；有并列时补上能打破并列的排序键。例如按交易日倒序、股票代码升序，取第 2 页（每页 20 行）：
+SELECT stock_code, trade_date, close
+FROM daily_price
+ORDER BY trade_date DESC, stock_code ASC
+LIMIT 20 OFFSET 20;</code></pre><p class="note-spacer"><br></p><p><strong>（10）常用过滤条件</strong></p><ul><li><code>IN</code>：判断是否属于列表或子查询结果，例如 <code>stock_code IN (&#39;600519.SH&#39;, &#39;000001.SZ&#39;)</code>。</li><li><code>BETWEEN ... AND ...</code>：两端都包含，例如 <code>close BETWEEN 10 AND 20</code>。</li><li><code>EXISTS</code>：子查询返回至少一行即为真。例如查找已有行情的股票，可在外层用 <code>WHERE EXISTS (SELECT 1 FROM daily_price AS d WHERE d.stock_code = s.stock_code)</code>，其中 <code>s</code> 是外层 <code>stock_info</code> 的别名。</li><li><code>IS NULL</code> / <code>IS NOT NULL</code>：判断空值； <code>= NULL❌️</code>。</li><li>做排除匹配时，若子查询可能含 <code>NULL</code>，优先写 <code>NOT EXISTS</code>，避免 <code>NOT IN</code> 的判断结果变为未知。</li></ul><p class="note-spacer"><br></p><p><strong>（11）公用表表达式（CTE）</strong></p><p><code>WITH 名称 AS (...)</code> 为<strong>当前语句</strong>中的中间结果命名。例如先算每只股票的平均收盘价，再由外层查询筛选；这样聚合和筛选各有一层，检查中间结果也更方便。</p><pre><code class="language-sql">WITH price_summary AS (
+    SELECT stock_code, AVG(close) AS avg_close
+    FROM daily_price
+    GROUP BY stock_code
+)
+SELECT stock_code, avg_close
+FROM price_summary
+WHERE avg_close &gt;= 100
+ORDER BY avg_close DESC, stock_code;</code></pre><p><code>WITH RECURSIVE</code> 用于逐步生成结果：先给出初始行，再从已有行生成下一批，并用条件结束递归。如生成 1 到 5 的序列：</p><pre><code class="language-sql">WITH RECURSIVE seq(n) AS (
+    SELECT 1
+    UNION ALL
+    SELECT n + 1 FROM seq WHERE n &lt; 5
+)
+SELECT n FROM seq ORDER BY n;</code></pre><p><strong>（12）窗口函数</strong></p><p><code>GROUP BY</code> 把多行汇总成一行；<strong>窗口函数保留原有行</strong>，在每行旁边附上排名、上一期收盘价或滚动均值。</p><ul><li><code>OVER (...)</code> 指定窗口；<code>PARTITION BY</code> 划分独立计算的股票序列。</li><li>窗口内的 <code>ORDER BY</code> 确定每只股票的计算顺序；结果展示顺序仍由最外层 <code>ORDER BY</code> 决定。</li><li><code>ROWS BETWEEN 4 PRECEDING AND CURRENT ROW</code> 表示当前行和之前最多 4 行：是最近 5 条行情记录。</li></ul><pre><code class="language-sql">SELECT stock_code, trade_date, close,
+       LAG(close) OVER (
+           PARTITION BY stock_code ORDER BY trade_date
+       ) AS prev_close,
+       AVG(close) OVER (
+           PARTITION BY stock_code ORDER BY trade_date
+           ROWS BETWEEN 4 PRECEDING AND CURRENT ROW
+       ) AS ma5
+FROM daily_price
+ORDER BY stock_code, trade_date;</code></pre><p>例如，若要取每只股票最近三条记录，可在 CTE 里按交易日倒序计算 <code>ROW_NUMBER()</code>，再在外层用 <code>WHERE rn &lt;= 3</code> 筛选。当前层的 <code>WHERE</code> 早于窗口计算，不能直接引用该窗口结果。</p><p class="note-spacer"><br></p><p><strong>（13）查询的逻辑处理顺序</strong></p><p>用下面的顺序判断某个条件应写在哪一层：</p><p><code>FROM / JOIN（ON）</code> → <code>WHERE</code> → <code>GROUP BY / 聚合</code> → <code>HAVING</code> → 窗口计算 → <code>SELECT</code> 输出 → <code>DISTINCT</code> → <code>ORDER BY</code> → <code>LIMIT / OFFSET</code></p><p class="note-spacer"><br></p><p><strong>（14）常用函数</strong></p><div class="note-table"><table><tr><th scope="col">类别</th><th scope="col">常用函数</th></tr><tr><td>日期函数</td><td><code>NOW()</code>、<code>CURDATE()</code>、<code>YEAR()</code>、<code>MONTH()</code>、<code>DAY()</code>、<code>DATE_ADD()</code>、<code>DATE_SUB()</code>、<code>DATEDIFF()</code>、<code>DATE_FORMAT()</code></td></tr><tr><td>文本函数</td><td><code>CONCAT()</code>、<code>LENGTH()</code>、<code>CHAR_LENGTH()</code>、<code>UPPER()</code>、<code>LOWER()</code>、<code>SUBSTRING()</code>、<code>REPLACE()</code>、<code>TRIM()</code></td></tr><tr><td>聚合函数</td><td><code>SUM()</code>、<code>AVG()</code>、<code>COUNT()</code>、<code>MAX()</code>、<code>MIN()</code></td></tr><tr><td>窗口函数</td><td><code>ROW_NUMBER()</code>、<code>RANK()</code>、<code>DENSE_RANK()</code>、<code>LAG()</code>、<code>LEAD()</code>、<code>NTILE()</code></td></tr><tr><td>数学函数</td><td><code>ABS()</code>、<code>CEIL()</code>、<code>FLOOR()</code>、<code>ROUND()</code>、<code>EXP()</code>、<code>LN()</code>、<code>POWER()</code>、<code>SQRT()</code>、<code>MOD()</code></td></tr><tr><td>空值处理</td><td><code>COALESCE()</code>、<code>IFNULL()</code>、<code>NULLIF()</code></td></tr><tr><td>类型转换</td><td><code>CAST()</code></td></tr></table></div><p>鉴于后面使用SQLite进行实践，这里提供MySQL与SQLite语法转换表：</p><div class="note-table"><table><tr><th scope="col">知识点</th><th scope="col">MySQL</th><th scope="col">SQLite</th></tr><tr><td>基础查询</td><td>支持</td><td>支持</td></tr><tr><td><code>ORDER BY</code></td><td>支持</td><td>支持</td></tr><tr><td><code>GROUP BY</code> / <code>HAVING</code></td><td>支持</td><td>支持，但约束更宽松</td></tr><tr><td><code>LIKE</code></td><td>支持</td><td>支持</td></tr><tr><td><code>REGEXP</code></td><td>内置支持</td><td>需要额外实现</td></tr><tr><td><code>RLIKE</code></td><td>支持</td><td>不支持</td></tr><tr><td><code>UNION</code> / <code>UNION ALL</code></td><td>支持</td><td>支持</td></tr><tr><td><code>INTERSECT</code> / <code>EXCEPT</code></td><td>8.0.31 起支持</td><td>支持</td></tr><tr><td><code>MINUS</code></td><td>不支持</td><td>不支持</td></tr><tr><td><code>INNER JOIN</code> / <code>LEFT JOIN</code></td><td>支持</td><td>支持</td></tr><tr><td><code>RIGHT JOIN</code></td><td>支持</td><td>3.39.0 起支持</td></tr><tr><td><code>FULL JOIN</code></td><td>不支持</td><td>3.39.0 起支持</td></tr><tr><td>子查询</td><td>支持</td><td>支持</td></tr><tr><td><code>IF()</code></td><td>支持</td><td>3.48.0 起支持</td></tr><tr><td><code>IIF()</code></td><td>不支持</td><td>3.32.0 起支持</td></tr><tr><td><code>CASE</code></td><td>支持</td><td>支持</td></tr><tr><td><code>COALESCE()</code> / <code>NULLIF()</code> / <code>IFNULL()</code></td><td>支持</td><td>支持</td></tr></table></div><h3>8.3 数据库设计与SQLite实践</h3><p>——即使以后绝大部分 SQL 语句都由 AI 编写，我们依然需要具备判断数据库结构是否合理、数据如何组织的能力。</p><h4><strong>（1）E-R模型与E-R图</strong></h4><p>ER 模型（Entity-Relationship Model，实体—联系模型）是一种用于描述现实世界中实体、属性以及实体之间联系的概念数据模型。它包含三个基本要素：</p><div class="note-table"><table><tr><th scope="col">要素</th><th scope="col">定义</th><th scope="col">示例</th></tr><tr><td>实体（Entity）</td><td>客观存在且可以相互区分的事物</td><td>股票、指数、策略</td></tr><tr><td>属性（Attribute）</td><td>用于描述实体的特征</td><td>股票名称、上市日期</td></tr><tr><td>联系（Relationship）</td><td>不同实体之间的关联</td><td>股票属于某个指数</td></tr></table></div><p>我们可以用Mermaid的<code>erDiagram</code>声明ER图：</p><div class="note-columns"><div class="note-column" style="--column-weight:0.5"><figure><a href="../content/assets/notes/python程序设计与数据科学/image-122.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-122.png" alt=""></a></figure><p class="note-spacer"><br></p></div><div class="note-column" style="--column-weight:0.5"><div class="note-table"><table><tr><td><strong>联系含义</strong></td><td><strong>左侧</strong></td><td><strong>右侧</strong></td></tr><tr><td>恰好一个</td><td><code>||</code></td><td><code>||</code></td></tr><tr><td>零个或一个</td><td><code>|o</code></td><td><code>o|</code></td></tr><tr><td>一个或多个</td><td><code>}|</code></td><td><code>|{</code></td></tr><tr><td>零个或多个</td><td><code>}o</code></td><td><code>o{</code></td></tr></table></div></div></div><figure><a href="../content/assets/notes/python程序设计与数据科学/image-123.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-123.png" alt=""></a></figure><p>完整代码：</p><pre><code class="language-plain text">erDiagram
+    STOCK ||--o{ DAILY_PRICE : has
+    STOCK ||--o{ FACTOR_VALUE : has
+    STOCK ||--o{ INDEX_MEMBER : belongs_to
+    INDEX_INFO ||--o{ INDEX_MEMBER : contains
+
+    STOCK {
+        TEXT stock_code PK
+        TEXT stock_name
+        TEXT list_date
+    }
+    DAILY_PRICE {
+        TEXT stock_code PK, FK
+        TEXT trade_date PK
+        REAL open
+        REAL high
+        REAL low
+        REAL close
+        INTEGER volume
+    }
+
+    FACTOR_VALUE {
+        TEXT stock_code PK, FK
+        TEXT trade_date PK
+        TEXT factor_name PK
+        REAL factor_value
+    }
+    INDEX_INFO {
+        TEXT index_code PK
+        TEXT index_name
+    }
+    INDEX_MEMBER {
+        TEXT index_code PK, FK
+        TEXT stock_code PK, FK
+        TEXT entry_date PK
+        TEXT exit_date
+    }</code></pre><p>常见的设计逻辑是：一对一关系使用具有唯一性约束的外键；一对多关系在多的一方设置外键；多对多则新建一张中间关联表。</p><h4><strong>（2）Schema设计</strong></h4><p>数据库 Schema（数据库模式）是对数据库逻辑结构的描述，定义了数据如何组织、数据之间具有怎样的联系，以及数据需要满足哪些约束。ER图、数据字典、CREATE TABLE语句都是Schema的呈现形式</p><p><strong>① 数据粒度（Data Granuity）</strong></p><p><strong>数据粒度指一条数据记录所代表的业务单位及其详细程度。</strong><span style="color:#b84640">确定数据粒度后，通常就能进一步确定用于唯一标识记录的业务字段。</span></p><p>例如一开始只有一只股票A，以及其Close序列，他的数据粒度是：</p><p>（Date, ）</p><p>后来引入了股票B、股票C，此时的粒度应为：</p><p>（Stock, Date）</p><p>后来又引入了表示Close计算是否复权的字段，此时的粒度应为：<br>（Stock, Date,  FqType）……</p><p>可以理解为：我们总能从（Stock, Date,  FqType）这个三维坐标<strong>唯一</strong>确定Close的值。</p><p><strong>② 表的划分</strong></p><ul><li>具有不同数据粒度的原始数据应该分别存储；</li><li>即使具有相同粒度，但是含义不同的数据也可以考虑分开存储；（eg: 行情表与估值表）</li><li>对于因子数量（字段数量）不断增加的研究系统，可以考虑使用长表作为基础因子库，在实际研究时再转换为宽表。但对于 <code>Open</code>、<code>High</code>、<code>Low</code>、<code>Close</code> 这类含义明确、结构稳定的行情字段，通常直接采用宽表即可。</li><li>避免因同类业务对象数量的增加而不断创建新表，尽可能通过增加<strong>记录</strong>实现业务扩展。</li></ul><p><strong>③ 字段设计</strong></p><p>字段应具有明确、统一且无歧义的业务含义，同时明确其数据类型、计量单位、精度、缺失值规则和时间口径。</p><p><strong>④ 主键与外键设计</strong></p><ul><li>业务字段稳定且唯一时，可以直接采用自然主键。</li><li>不存在合适的业务标识时，可以采用<strong>代理主键</strong>。</li><li>对于多维度面板数据，可以直接使用联合主键。</li><li>外键约束与 <code>JOIN</code> 查询是两个独立的概念。</li><li>谨慎设置<strong>级联删除</strong>。</li></ul><p><strong>⑤</strong> <strong>数据完整性约束</strong></p><p><strong>⑥ 三大范式与反范式设计</strong></p><ul><li><strong>第一范式（1NF）：字段原子性</strong><p>要求每个字段都是不可再分的原子值，不能在一个字段里塞数组、集合或多值。</p></li><li><strong>第二范式（2NF）：消除非主属性对候选键的部分依赖</strong><p>前提是复合主键。要求非主属性<strong>完全依赖整个候选键</strong>，不能只依赖其中一部分。</p><p>例子：选课表 <code>(学生ID, 课程ID, 学生姓名, 成绩)</code></p><ul><li>主键：<code>(学生ID, 课程ID)</code></li><li><code>成绩</code> 依赖整个主键，OK；</li><li><code>学生姓名</code> 只依赖 <code>学生ID</code>，是部分依赖，不合 2NF。</li><li>拆成：<code>学生表(学生ID, 学生姓名)</code>、<code>选课表(学生ID, 课程ID, 成绩)</code>。</li></ul></li><li><strong>第三范式（3NF）：消除非主属性对候选键的传递依赖</strong><p>要求非主属性不依赖其他非主属性。即不能出现 <code>A -&gt; B -&gt; C</code> 这种传递依赖。</p><p>例子：<code>学生表(学生ID, 系ID, 系主任)</code></p><ul><li><code>学生ID -&gt; 系ID</code>，<code>系ID -&gt; 系主任</code>，于是 <code>学生ID -&gt; 系主任</code> 是传递依赖。</li><li>拆成：<code>学生表(学生ID, 系ID)</code>、<code>系表(系ID, 系主任)</code>。</li></ul></li><li><strong>反范式设计（Denormalization）：</strong>指在规范化设计的基础上，为了提高查询效率、降低查询复杂度或满足特定业务需求，<strong>主动引入一定的数据冗余</strong>。<ul><li>常见的反范式：冗余字段、宽表、保存派生指标（预聚合、复杂查询预保存）</li></ul></li></ul><h4>（3）SQLite实践</h4><p><strong>① SQLite基础</strong></p><p>SQLite 是一个轻量级、嵌入式、无须独立服务器的关系型数据库管理系统。它有三种使用方式：SQLite CLI、图形界面（以Letos为例）和Python 接口，Python 自带 <code>sqlite3</code> 模块，无须额外通过 pip 安装。</p><pre><code class="language-python">import sqlite3
+conn = sqlite3.connect(&quot;stock.db&quot;)
+conn.close()</code></pre><p class="note-spacer"><br></p><p><strong>② 数据定义语言（DDL）</strong></p><p><strong>A：CREATE TABLE 创建数据表</strong></p><pre><code class="language-sql">CREATE TABLE [IF NOT EXISTS] table_name (
+    column_name data_type constraints,
+    ...
+    
+    PRIMARY KEY (..., ...)
+    FOREIGN KEY (stock_code) REFERENCES stock_info(stock_code),
+    CHECK ......
+);</code></pre><ul><li>约束可以直接写在字段定义后，也可以在表定义的末尾单独声明。</li><li>联合主键、联合唯一性约束及跨字段检查约束，需要使用表级约束，写在最后面</li><li>可以使用 <code>CREATE TABLE AS SELECT</code>创建新表</li></ul><p>B：<strong>ALTER TABLE：修改表结构</strong></p><pre><code class="language-sql">// 新增字段
+ALTER TABLE table_name
+ADD COLUMN col_new;
+
+// 删除字段
+ALTER TABLE table_name
+DROP COLUMN col_new;
+
+// 重命名字段
+ALTER TABLE table_name
+RENAME COLUMN col_vol TO col_new
+
+//重命名数据表
+ALTER TABLE table_name
+RENAME TO table_name_new</code></pre><p><strong>C. DROP TABLE：删除数据表</strong></p><pre><code class="language-sql">DROP TABLE table_name [IF EXISTS table_name]</code></pre><p class="note-spacer"><br></p><p><strong>③ 数据操纵语言（DML）</strong></p><p>主要用于增加、修改和删除数据。</p><p>A：INSERT 插入数据</p><pre><code class="language-sql">INSERT INTO stock_info (stock_code, stock_name)
+VALUES
+    (&#39;000001.SZ&#39;, &#39;平安银行&#39;),
+    (&#39;600036.SH&#39;, &#39;招商银行&#39;),
+    (&#39;300750.SZ&#39;, &#39;宁德时代&#39;);
+    
+// 或者，如果提供了所有字段的值，可以省略字段名称
+INSERT INTO stock_info VALUES (&#39;600519.SH&#39;, &#39;贵州茅台&#39;, &#39;2001-08-27&#39;, NULL);</code></pre><p class="note-spacer"><br></p><p>B：UPDATE 更新数据</p><pre><code class="language-sql">UPDATE daily_price
+SET close = 1460.00
+WHERE stock_code = &#39;600519.SH&#39;
+  AND trade_date = &#39;2026-11-27&#39;;
+
+// UPDATE支持根据原有数据进行计算
+UPDATE daily_price SET volume = volume * 100;</code></pre><ul><li>如果不指定WHERE，UPDATE将作用于全部数据</li></ul><p class="note-spacer"><br></p><p>C：<strong>DELETE：删除数据</strong></p><pre><code class="language-sql">DELETE FROM daily_price
+WHERE stock_code = &#39;600519.SH&#39;
+  AND trade_date = &#39;2026-11-27&#39;;</code></pre><p class="note-spacer"><br></p><p><strong>D：冲突处理</strong></p><p><strong>INSERT OR IGNORE</strong>：跳过违反适用约束的记录</p><p><strong>INSERT OR REPLACE</strong>：对主键或唯一性冲突，删除冲突记录后重新插入（谨慎使用）</p><p><strong>UPSERT</strong>：记录不存在时插入，存在指定的唯一性冲突时更新（重要）</p><ul><li>eg1: 现有数据表，主键为(stock_code,  trade_date)：<div class="note-table"><table><tr><th scope="col">stock_code</th><th scope="col">trade_date</th><th scope="col">close</th><th scope="col">volume</th></tr><tr><td>A</td><td>2026-11-26</td><td>10.5</td><td>10000</td></tr></table></div><ul><li>执行<strong>INSERT OR REPLACE后：</strong></li></ul><pre><code class="language-sql">INSERT OR REPLACE INTO daily_price (
+    stock_code, trade_date, close
+)
+VALUES (&#39;A&#39;, &#39;2026-11-26&#39;, 10.8);</code></pre><div class="note-table"><table><tr><th scope="col">stock_code</th><th scope="col">trade_date</th><th scope="col">close</th><th scope="col">volume</th></tr><tr><td>A</td><td>2026-11-26</td><td>10.8</td><td><span style="color:#b84640">NULL</span></td></tr></table></div><ul><li>执行<strong>UPSERT后（注意写法, excluded是一个内置的特殊表名）</strong></li></ul><pre><code class="language-sql">INSERT INTO daily_price (
+	stock_code, trade_date, close
+)
+VALUES (&#39;A&#39;, &#39;2026-11-26&#39;, 10.8)
+ON CONFLICT (stock_code, trade_date)
+DO UPDATE SET close = excluded.close</code></pre><div class="note-table"><table><tr><th scope="col">stock_code</th><th scope="col">trade_date</th><th scope="col">close</th><th scope="col">volume</th></tr><tr><td>A</td><td>2026-11-26</td><td>10.8</td><td>10000</td></tr></table></div></li><li>eg2: 利用UPSERT特性实现新数据的更新时间晚于已有数据时，才执行更新<pre><code class="language-sql">INSERT INTO daily_price (
+    stock_code, trade_date, close, updated_at
+)
+VALUES (&#39;A&#39;, &#39;2026-11-26&#39;, 10.8, &#39;2026-11-27 09:00:00&#39;)
+ON CONFLICT (stock_code, trade_date)
+DO UPDATE SET
+    close = excluded.close,
+    updated_at = excluded.updated_at
+WHERE excluded.updated_at &gt; daily_price.updated_at;</code></pre></li></ul><p class="note-spacer"><br></p><p><strong>④</strong> <strong>SQLite 特有机制：PRAGMA、ROWID 与 STRICT</strong></p><p><code>PRAGMA</code> 是 SQLite 提供的一种特殊 SQL 扩展，用于查询数据库内部信息、修改数据库配置以及控制数据库引擎的运行行为。</p><pre><code class="language-sql">PRAGMA table_info(table_name); // 查询表结构
+
+PRAGMA foreign_keys = ON; // SQLite 通常需要显式开启外键检查
+
+PRAGMA journal_mode = WAL; // WAL模式
+
+PRAGMA busy_timeout = 5000; // 设置锁等待时间，单位为毫秒
+
+PRAGMA synchronous = NORMAL; // 同步级别</code></pre><ul><li><strong>WAL（Write-Ahead Logging，预写日志）</strong>是一种日志记录机制，可以改善 SQLite 的读写并发性能。<span style="color:#b84640">但是没有改变同一时刻只允许一个写事务的基本限制。</span></li></ul><p>【部分待补充】</p><p><strong>⑤ 索引</strong></p><p><strong>索引是数据库为提高数据检索效率而建立的一种辅助数据结构。</strong>数据库可以通过索引快速定位满足查询条件的记录，减少对整张表的扫描。（SQLite 的普通索引<strong>基于 B-tree的结构</strong>实现）</p><pre><code class="language-sql">-- 创建索引
+CREATE INDEX [IF NOT EXISTS] index_name
+ON table_name (column_name);
+
+-- 创建联合索引
+CREATE INDEX [IF NOT EXISTS] index_name
+ON table_name (column1, column2, ...);
+
+-- 删除索引
+DROP INDEX [IF EXISTS] index_name;
+
+-- 查看索引（PRAGMA命令）
+PRAGMA index_list(table_name);
+PRAGMA index_info(index_name);
+PRAGMA index_xinfo(index_name); -- 详细信息</code></pre><ul><li>联合索引的字段排列顺序会影响索引的适用，这就是<strong>最左前缀原则（Leftmost Prefix Principle），例如设置索引是</strong><code>(stock_code, trade_date)</code> ，使用<code>WHERE trade_date =</code> 通常难以充分利用索引提高效率</li></ul><p class="note-spacer"><br></p><p><strong>⑥ 视图</strong></p><p><strong>视图（View）是由 SQL 查询语句定义的一张虚拟表。</strong>它只保存查询定义，不存储数据。可以将视图理解为一个具有名称、能够重复调用的 SQL 查询。</p><figure><a href="../content/assets/notes/python程序设计与数据科学/image-124.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-124.png" alt=""></a></figure><p>语法：</p><pre><code class="language-sql">-- 创建视图
+CREATE [TEMP | TEMPORARY] VIEW [IF NOT EXISTS] view_name
+[(column1, column2, ...)]
+AS
+SELECT ...;
+
+-- 之后，视图的查询语法与普通数据表完全相同：
+SELECT column1, column2, ...
+FROM view_name
+WHERE condition;
+
+-- 删除视图
+DROP VIEW [IF EXISTS] view_name;</code></pre><ul><li>注意：视图不支持ALTER操作，如需修改，需要删除视图后重建</li><li>视图与CTE都可以封装查询逻辑，但CTE只生效在当前SQL语句。</li><li><strong>物化视图（Materialized View）</strong>是一种将查询结果实际存储起来的数据库对象（SQLite不支持物化视图）</li></ul><p class="note-spacer"><br></p><p><strong>⑦ 触发器</strong></p><p><strong>当指定的数据操作发生时，数据库自动执行预先定义的一组 SQL 语句</strong></p><pre><code class="language-sql">CREATE TRIGGER trigger_name
+AFTER UPDATE ON table_name
+FOR EACH ROW
+WHEN condition
+BEGIN
+    sql_statement;
+END;</code></pre><p class="note-spacer"><br></p><p><strong>⑧ Python与SQLite交互</strong></p><p>基本流程：<strong>建立数据库连接 → 创建游标（Cursor）→ 执行SQL → 获取查询结果 → 提交数据修改 → 关闭数据库连接。代码如下：</strong></p><pre><code class="language-python">import sqlite3
+conn = sqlite3.connect(&quot;example.db&quot;)
+cursor = conn.cursor()
+cursor.execute(&quot;SELECT * FROM table_name&quot;)
+data = cursor.fetchall()
+cursor.close()
+conn.close()</code></pre><p>其中，最核心的两个对象就是：<strong>Connection</strong> 和 <strong>Cursor</strong></p><figure><a href="../content/assets/notes/python程序设计与数据科学/image-125.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-125.png" alt=""></a></figure><p><code>sqlite3.connect()</code> 返回一个 <code>sqlite3.Connection</code> 对象，用于管理 Python 程序与 SQLite 数据库之间的连接。Connection可以创建多个Cursor，Cursor和Connection都具有 <code>execute()</code>、<code>executemany()</code> 和 <code>executescript()</code> 方法。（实际上，Connection 提供的这三个方法是快捷方法，会自动创建 Cursor 并返回该对象）。Cursor还拥有<code>cursor.fetchone()</code> 、<code>cursor.fetchmany()</code> 、<code>cursor.fetchall()</code> 方法，用于查询一条（<strong>元组返回</strong>）；多条（<strong>列表返回</strong>）以及所有尚未读取的记录。</p><p><strong>参数化查询</strong>是指将 SQL 语句的结构与实际传入的数据分离，通过占位符传递参数，这样的好处是可以防止<strong>SQL注入</strong>：</p><pre><code class="language-python">sql = &quot;&quot;&quot;SELECT * FROM records WHERE name = ? AND value &gt; ?&quot;&quot;&quot;
+cursor.execute(sql, (&quot;A&quot;, 10))</code></pre><p>Pandas提供了从数据库读取数据和写入数据的方式：</p><pre><code class="language-python"># 从数据库读取数据(read_sql_query()更精确)
+df = pd.read_sql(sql, conn)
+
+# 向数据库写入数据
+df.to_sql(
+    name=&quot;table_name&quot;,
+    con=conn,
+    if_exists=&quot;append&quot;,
+    index=False
+)</code></pre><p class="note-spacer"><br></p><p><strong>⑨ 事务与并发控制</strong></p><p><strong>事务（Transaction）</strong>是数据库中一个独立的逻辑工作单元，可以包含一条或多条 SQL 语句，其修改操作作为一个整体<strong>提交（COMMIT）</strong>或<strong>回滚（ROLLBACK）</strong>。例如在银行转账业务中，账户 A 向账户 B 转账 100 元，需要执行两个操作：</p><pre><code class="language-python">UPDATE accounts
+SET balance = balance - 100
+WHERE id = &#39;A&#39;;
+
+UPDATE accounts
+SET balance = balance + 100
+WHERE id = &#39;B&#39;;</code></pre><p>如果第一条语句执行成功，第二条语句执行失败，就会造成数据不一致。因此，需要将两个操作组织在同一个事务中。除此之外，还可以在事务中<strong>保存点（SAVEPOINT）</strong>，用于在事务内部设置一个可回滚的位置，从而实现局部回滚。</p><p>事务具有四项基本特征，简称为ACID。</p><div class="note-table"><table><tr><th scope="col">特性</th><th scope="col">英文</th><th scope="col">含义</th></tr><tr><td>原子性</td><td>Atomicity</td><td>事务中的修改作为一个整体提交或回滚</td></tr><tr><td>一致性</td><td>Consistency</td><td>事务使数据库从一个合法状态转换到另一个合法状态</td></tr><tr><td>隔离性</td><td>Isolation</td><td>控制并发事务之间的相互影响</td></tr><tr><td>持久性</td><td>Durability</td><td>事务成功提交后，其结果应当能够持久保存</td></tr></table></div><figure><a href="../content/assets/notes/python程序设计与数据科学/image-126.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-126.png" alt=""></a></figure><p class="note-spacer"><br></p><p><strong>并发（Concurrency）</strong>是指多个事务在时间上交叠执行。当多个事务同时访问或修改相同的数据时，如果缺乏适当的控制，就可能产生数据一致性问题（主要会出现以下问题）</p><ul><li><strong>脏读：</strong>一个事务读取了另一个事务尚未提交的数据。</li><li><strong>不可重复读：</strong>同一个事务两次读取同一条记录，由于另一个事务在期间修改并提交了该记录，导致两次读取结果不一致。</li><li><strong>幻读：</strong>同一个事务两次执行相同条件的查询，由于其他事务插入、删除或修改了满足查询条件的记录，导致结果集中的记录发生变化。</li><li><strong>丢失更新：</strong>多个事务读取同一个旧值，并分别计算和写入新值，后一次写入覆盖了前一次更新，导致部分修改丢失。</li></ul><p>SQL 标准定义了四种事务隔离级别，其中最严格的隔离要求是<strong>可串行化（Serializable），要求并发事务的执行结果等价于这些事务按照某种顺序串行执行的结果。</strong>数据库主要通过<strong>锁机制</strong>和<strong>多版本并发控制（MVCC）</strong>等方式实现事务隔离。这里不再展开。</p><p>SQLite 的WAL 模式具有【<strong>单写多读，读写并发】</strong>的特点，即允许多个读事务同时存在，但同一个数据库同一时刻只允许一个写事务。</p><figure><a href="../content/assets/notes/python程序设计与数据科学/image-127.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-127.png" alt=""></a></figure><p><strong>SQLite 的事务开启方式：</strong></p><div class="note-table"><table><tr><th scope="col">语法</th><th scope="col">含义</th></tr><tr><td><code>BEGIN DEFERRED</code></td><td>默认方式，根据后续操作开启读事务或写事务</td></tr><tr><td><code>BEGIN IMMEDIATE</code></td><td>立即尝试开启写事务</td></tr><tr><td><code>BEGIN EXCLUSIVE</code></td><td>立即尝试开启写事务，在非 WAL 模式下还会阻止其他连接读取</td></tr></table></div><ul><li>没写就是默认第一种，实际上对于个人开发者，第一种就够了。</li></ul><p><strong>在实际数据库开发中的原则：</strong></p><ul><li><strong>业务原子性：</strong> 将必须共同成功或失败的数据操作组织在同一个事务中。</li><li><strong>批量提交：</strong> 避免逐条记录提交事务，合理使用 <code>executemany()</code>。</li><li><strong>短事务原则：</strong> 尽量缩短事务持续时间，避免长时间占用写锁。</li><li><strong>职责分离：</strong> 数据下载、清洗、复杂计算尽量在开启写事务之前完成。</li><li><strong>读写并发：</strong> 存在多个连接同时读写时，可以考虑开启 WAL。</li><li><strong>连接管理：</strong> 及时提交或回滚事务，并关闭不再使用的连接。</li></ul><h3>8.4 数据库工程</h3><p>【待补充】</p></div>
+    <nav class="chapter-pagination" aria-label="相邻章节"><a href="python程序设计与数据科学.chapter-8.html">← 八、深度学习篇</a> <a href="python程序设计与数据科学.chapter-10.html">十、WEB与爬虫篇 →</a></nav></article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">
       <h2>Chapters</h2>
-      <ol data-chapter-links><li><a href="python程序设计与数据科学.html">一、程序设计基础篇</a></li><li><a href="python程序设计与数据科学.chapter-2.html">二、数据结构篇</a></li><li><a href="python程序设计与数据科学.chapter-3.html">三、算法篇</a></li><li><a href="python程序设计与数据科学.chapter-4.html">四、数据分析篇（上）</a></li><li><a href="python程序设计与数据科学.chapter-5.html">五、数据分析篇（下）</a></li><li><a href="python程序设计与数据科学.chapter-6.html">六、机器学习篇</a></li><li><a href="python程序设计与数据科学.chapter-7.html">七、神经网络篇</a></li><li><a href="python程序设计与数据科学.chapter-8.html">八、数据库篇</a></li><li><a href="python程序设计与数据科学.chapter-9.html" aria-current="page">九、WEB与爬虫篇</a></li><li><a href="python程序设计与数据科学.chapter-10.html">十、项目架构篇</a></li></ol>
+      <ol data-chapter-links><li><a href="python程序设计与数据科学.html">一、程序设计基础篇</a></li><li><a href="python程序设计与数据科学.chapter-2.html">二、数据结构篇</a></li><li><a href="python程序设计与数据科学.chapter-3.html">三、算法篇</a></li><li><a href="python程序设计与数据科学.chapter-4.html">四、数据分析篇（上）</a></li><li><a href="python程序设计与数据科学.chapter-5.html">五、数据分析篇（下）</a></li><li><a href="python程序设计与数据科学.chapter-6.html">六、数值计算与统计推断</a></li><li><a href="python程序设计与数据科学.chapter-7.html">七、机器学习篇</a></li><li><a href="python程序设计与数据科学.chapter-8.html">八、深度学习篇</a></li><li><a href="python程序设计与数据科学.chapter-9.html" aria-current="page">九、数据库篇</a></li><li><a href="python程序设计与数据科学.chapter-10.html">十、WEB与爬虫篇</a></li><li><a href="python程序设计与数据科学.chapter-11.html">十一、项目架构篇</a></li></ol>
     </aside>
   </main>
 
@@ -61,8 +291,13 @@
 
   <script src="../js/site-navigation.js?v=1"></script>
   <script src="../js/main.js?v=2.3.2"></script>
-  <script src="../js/article.js?v=2.5.3"></script>
-
+  <script src="../js/article.js?v=2.5.4"></script>
+<script defer data-manual src="../js/vendor/prism-1.30.0/prism-core.min.js"></script>
+  <script defer src="../js/vendor/prism-1.30.0/prism-python.min.js"></script>
+  <script defer src="../js/vendor/prism-1.30.0/prism-clike.min.js"></script>
+  <script defer src="../js/vendor/prism-1.30.0/prism-c.min.js"></script>
+  <script defer src="../js/vendor/prism-1.30.0/prism-bash.min.js"></script>
+  <script defer src="../js/article-code.js?v=3"></script>
 
 
 </body>

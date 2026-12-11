@@ -7,6 +7,7 @@
   <title>Python程序设计与数据科学 — Yuyao Ma</title>
   <link rel="stylesheet" href="../css/style.css?v=2.2.3">
   <link rel="stylesheet" href="../css/vendor/katex-0.16.11/katex.min.css">
+  <link rel="stylesheet" href="../css/note-typography.css?v=1">
 </head>
 <body data-note-file="python程序设计与数据科学.html" class="article-page article-notes-page">
   <header class="site-header">
@@ -32,7 +33,7 @@
     <article class="article-main">
       <div class="article-mobile-nav">
         <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
-        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="python程序设计与数据科学.html">一、程序设计基础篇</a></li><li><a href="python程序设计与数据科学.chapter-2.html">二、数据结构篇</a></li><li><a href="python程序设计与数据科学.chapter-3.html">三、算法篇</a></li><li><a href="python程序设计与数据科学.chapter-4.html">四、数据分析篇（上）</a></li><li><a href="python程序设计与数据科学.chapter-5.html" aria-current="page">五、数据分析篇（下）</a></li><li><a href="python程序设计与数据科学.chapter-6.html">六、机器学习篇</a></li><li><a href="python程序设计与数据科学.chapter-7.html">七、神经网络篇</a></li><li><a href="python程序设计与数据科学.chapter-8.html">八、数据库篇</a></li><li><a href="python程序设计与数据科学.chapter-9.html">九、WEB与爬虫篇</a></li><li><a href="python程序设计与数据科学.chapter-10.html">十、项目架构篇</a></li></ol></details>
+        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="python程序设计与数据科学.html">一、程序设计基础篇</a></li><li><a href="python程序设计与数据科学.chapter-2.html">二、数据结构篇</a></li><li><a href="python程序设计与数据科学.chapter-3.html">三、算法篇</a></li><li><a href="python程序设计与数据科学.chapter-4.html">四、数据分析篇（上）</a></li><li><a href="python程序设计与数据科学.chapter-5.html" aria-current="page">五、数据分析篇（下）</a></li><li><a href="python程序设计与数据科学.chapter-6.html">六、数值计算与统计推断</a></li><li><a href="python程序设计与数据科学.chapter-7.html">七、机器学习篇</a></li><li><a href="python程序设计与数据科学.chapter-8.html">八、深度学习篇</a></li><li><a href="python程序设计与数据科学.chapter-9.html">九、数据库篇</a></li><li><a href="python程序设计与数据科学.chapter-10.html">十、WEB与爬虫篇</a></li><li><a href="python程序设计与数据科学.chapter-11.html">十一、项目架构篇</a></li></ol></details>
       </div>
       <nav class="article-breadcrumb" aria-label="面包屑导航">
         <a href="../notes-blogs.html">Notes &amp; Blogs</a>
@@ -44,7 +45,7 @@
         <span>笔记</span><span>2024-11-10</span><span>study</span>
         <span class="article-tags"><span>coding</span></span>
       </div>
-      <div class="article-content"><h2>五、数据分析篇（下）</h2><h3>Matplotlib与可视化</h3><h4>matplotlib API入门</h4><ul><li>导入惯例</li></ul><pre><code class="language-python">import matplotlib.pyplot as plt</code></pre><h4>图片与子图、调用机制</h4><ul><li>mat绘制的图位于<strong>图片对象中</strong>（Figure）</li></ul><pre><code class="language-python">fig = plt.figure()
+      <div class="article-content"><h2>五、数据分析篇（下）</h2><h3>5.1 Matplotlib与可视化</h3><h4>matplotlib API入门</h4><ul><li>导入惯例</li></ul><pre><code class="language-python">import matplotlib.pyplot as plt</code></pre><h4>图片与子图、调用机制</h4><ul><li>mat绘制的图位于<strong>图片对象中</strong>（Figure）</li></ul><pre><code class="language-python">fig = plt.figure()
 # 用fig.add_subplot()方法添加子图
 ax1 = fig.add_subplot(2,2,1)
 ax2 = fig.add_subplot(2,2,2)
@@ -148,7 +149,7 @@ sns.kdeplot(data, shade=True, color=&#39;red&#39;)
 plt.title(&#39;Density Plot using seaborn&#39;)
 plt.xlabel(&#39;Value&#39;)
 plt.ylabel(&#39;Density&#39;)
-plt.show()</code></pre><h3>时间序列</h3><h4>日期和时间数据的类型</h4><h4>时间序列类型</h4><ul><li>时间戳Timestamp：具体的时刻</li><li>固定时期period：例如2007年1月或整个2010年</li><li>时间间隔interval：由起始和结束时间戳表示</li></ul><h4>time模块</h4><ul><li>提供简单低等级的时间操作<ul><li>获取当前时间戳<code>time.time()</code></li><li>程序暂停功能<code>time.sleep(second)</code></li></ul></li></ul><h4>datetime模块</h4><ul><li>高级别的时间操作</li><li>导入方式</li></ul><pre><code class="language-python">from datetime import datetime</code></pre><ul><li>获取当前时间</li></ul><pre><code class="language-python">now = datetime.now()
+plt.show()</code></pre><h3>5.2 时间序列</h3><h4>日期和时间数据的类型</h4><h4>时间序列类型</h4><ul><li>时间戳Timestamp：具体的时刻</li><li>固定时期period：例如2007年1月或整个2010年</li><li>时间间隔interval：由起始和结束时间戳表示</li></ul><h4>time模块</h4><ul><li>提供简单低等级的时间操作<ul><li>获取当前时间戳<code>time.time()</code></li><li>程序暂停功能<code>time.sleep(second)</code></li></ul></li></ul><h4>datetime模块</h4><ul><li>高级别的时间操作</li><li>导入方式</li></ul><pre><code class="language-python">from datetime import datetime</code></pre><ul><li>获取当前时间</li></ul><pre><code class="language-python">now = datetime.now()
 now # datetime.datetime类型</code></pre><ul><li>时间加减</li></ul><pre><code class="language-python">date1 = datetime(2011,1,7)
 date2 = datetime(2024,4,5)
 delta = date2 - date1
@@ -222,13 +223,12 @@ fig,ax = plt.subplots(1,1)
 ax.plot(ma30, &#39;k-&#39;, label=&#39;MA30&#39;)
 ax.plot(ewma30,&#39;g--&#39;, label=&#39;EWMA30&#39;)
 plt.legend(loc=&#39;best&#39;)</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-88.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-88.png" alt=""></a></figure><h4>二元移动窗口函数——协方差与相关系数计算</h4><ul><li><code>rolling_corr()</code> 方法计算dataframe所有列与TS之间的协方差；<code>rolling_cov()</code> 则是协方差</li></ul><pre><code class="language-python"># returns为一个dataframe，spx_ret为标普500的return，意在每只股票与spx_ret之间的相关性
-corr = returns.rolling(125, min_periods=100).corr(spx_rets)</code></pre><h4>自定义窗口函数</h4><p><code>rolling_apply()</code> 方法</p><h4>移动时区</h4><p>（这个暂时用不到，先放下）</p><h3>数据连接与透视</h3><h4>分层索引 hierarchical indexing</h4><ul><li>分层索引指的是在一个轴上拥有两个及以上的索引</li></ul><pre><code class="language-python">data = pd.Series(np.random.randn(9), index=[[&#39;a&#39;,&#39;a&#39;,&#39;a&#39;,&#39;b&#39;,&#39;b&#39;,&#39;b&#39;,&#39;c&#39;,&#39;c&#39;,&#39;c&#39;],[1,2,3,1,3,1,2,2,3]])
-data.index # MutiIndex类型</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-89.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-89.png" alt=""></a></figure><figure><a href="../content/assets/notes/python程序设计与数据科学/image-90.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-90.png" alt=""></a></figure><pre><code class="language-python">data.loc[&#39;b&#39;] # 进行部分索引
+corr = returns.rolling(125, min_periods=100).corr(spx_rets)</code></pre><h4>自定义窗口函数</h4><p><code>rolling_apply()</code> 方法</p><h4>移动时区</h4><p>（这个暂时用不到，先放下）</p><h3>5.3 数据连接与透视</h3><p><strong>数据连接（Join）</strong>与<strong>数据透视（Pivot）</strong>是数据处理中两类常见的操作，分别用于整合不同的数据表和转换数据的组织结构。在 SQL、Pandas、Excel 中都非常常见。</p><h4><strong>（1）分层索引 hierarchical indexing</strong></h4><p>分层索引指的是在一个轴上拥有两个及以上的索引。Pandas的MultiIndex 类型使用多层标签组织数据，适合面板、分组结果与多级列。</p><p>常用语法：</p><ul><li>设置多重索引：<code>df.set_index([&quot;date&quot;, &quot;code&quot;])</code> </li><li>按层取截面：<code>df.xs(value, level=&quot;date&quot;)</code></li><li>交换索引层级：<code>df.swaplevel()</code></li><li>将多层索引“解开”成为单索引：<code>df.reset_index()</code></li></ul><p>多层索引结构的索引和切片</p><pre><code class="language-python">data.loc[&#39;b&#39;] # 进行部分索引
 data.loc[&#39;b&#39;:&#39;c&#39;]
 data.loc[[&#39;b&#39;,&#39;a&#39;]]
-data.loc[:,[1,2]] # 在内层中进行选取</code></pre><ul><li>利用<code>stack</code> 和<code>unstack</code> 在多层索引Series和DataFrame之间进行转换</li></ul><pre><code class="language-python">data_unstack = data.unstack()
+data.loc[:,[1,2]] # 在内层中进行选取</code></pre><p>利用<code>stack</code> 和<code>unstack</code> 在多层索引Series和DataFrame之间进行转换</p><pre><code class="language-python">data_unstack = data.unstack()
 data_or = data_stack()
-# 注意，不能存在重复索引，否则会报错</code></pre><ul><li>对于DataFrame来说，每条轴都可以有分层索引</li></ul><pre><code class="language-python">frame = pd.DataFrame(np.arange(12).reshape((4,3)), index=[
+# 注意，不能存在重复索引，否则会报错</code></pre><p>对于DataFrame来说，每条轴都可以有分层索引</p><pre><code class="language-python">frame = pd.DataFrame(np.arange(12).reshape((4,3)), index=[
     [&#39;a&#39;,&#39;a&#39;,&#39;b&#39;,&#39;b&#39;],
     [1,2,1,2]],
     columns=[
@@ -238,37 +238,62 @@ data_or = data_stack()
 frame.index.names = [&#39;key1&#39;,&#39;key2&#39;]
 frame.index.names = [&#39;state&#39;,&#39;color&#39;]
 
-# 传入多层索引要使用**分层列表**的结构</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-91.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-91.png" alt=""></a></figure><ul><li>单独创建MultiIndex并复用</li></ul><pre><code class="language-python">columns1 = [&#39;WW&#39;,&#39;GG&#39;,&#39;GG&#39;]
+# 传入多层索引要使用**分层列表**的结构</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-89.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-89.png" alt=""></a></figure><p>单独创建MultiIndex并复用</p><pre><code class="language-python">columns1 = [&#39;WW&#39;,&#39;GG&#39;,&#39;GG&#39;]
 columns2 = [&#39;aa&#39;,&#39;bb&#39;,&#39;cc&#39;]
 
-pd.MultiIndex.from_arrays([columns1, columns2])</code></pre><h4>索引交换</h4><ul><li>调整某条轴上各级别的顺序：</li></ul><pre><code class="language-python">frame.swaplevel(0,1)
-# 或
-frame.swaplevel(&#39;key1&#39;,&#39;key2&#39;)</code></pre><ul><li>swaplevel常与sort_index连用：</li></ul><pre><code class="language-python">frame.swaplevel(0,1).sort_index(level=0)</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-92.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-92.png" alt=""></a></figure><h4>列与索引的转化</h4><ul><li>用set_index()将DataFrame的列转化为索引，用reset_index将索引还原到列中：</li></ul><pre><code class="language-python">frame2 = frame.set_index([&#39;a&#39;,&#39;b&#39;], drop=True)
-frame2.reset_index()</code></pre><h4>数据集合并</h4><h4>merge操作（数据库风格）</h4><pre><code class="language-python">df1 = pd.DataFrame({ &#39;A&#39;: [&#39;A0&#39;, &#39;A1&#39;, &#39;A2&#39;, &#39;A3&#39;],
+pd.MultiIndex.from_arrays([columns1, columns2])</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-90.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-90.png" alt=""></a></figure><h4>（2）数据集合并</h4><p><strong>① merge操作（数据库风格）</strong></p><pre><code class="language-python">df1 = pd.DataFrame({ &#39;A&#39;: [&#39;A0&#39;, &#39;A1&#39;, &#39;A2&#39;, &#39;A3&#39;],
                                         &#39;B&#39;: [&#39;B0&#39;, &#39;B1&#39;, &#39;B2&#39;, &#39;B3&#39;],
                                          &#39;key&#39;: [&#39;K0&#39;, &#39;K1&#39;, &#39;K2&#39;, &#39;K3&#39;] })
 df2 = pd.DataFrame({ &#39;C&#39;: [&#39;C0&#39;, &#39;C1&#39;, &#39;C2&#39;, &#39;C3&#39;],
                                         &#39;D&#39;: [&#39;D0&#39;, &#39;D1&#39;, &#39;D2&#39;, &#39;D3&#39;],
                                         &#39;key&#39;: [&#39;K0&#39;, &#39;K1&#39;, &#39;K2&#39;, &#39;K3&#39;] })
 
-result = pd.merge(df1, df2, on=&#39;key&#39;)</code></pre><ul><li>on参数用于指定连接键</li><li>how参数用于指定连接方式</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-93.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-93.png" alt=""></a></figure><ul><li>如果左表和右表的<strong>key列列名不同</strong>，可以这样操作：</li></ul><pre><code class="language-python">result = pd.merge(df1, df2, left_on=&#39;key_of_df1&#39;, right_on=&#39;key_of_df2&#39;)</code></pre><ul><li>多对多合并：例如df1中key有两个K0，df2中key有三个K0，合并后的key有六个K0</li><li>多键合并（略）</li><li>在进行列列连接时，原有的DataFrame索引会被丢弃</li><li>传入left_index=True或right_index=True来实现按索引合并</li></ul><h4>concat操作</h4><ul><li>与merge不同， concat是基于索引（标签）进行拼接的，没有了key的参与</li></ul><pre><code class="language-python">s1 = pd.Series([0, 1], index=[&#39;a&#39;, &#39;b&#39;])
+result = pd.merge(df1, df2, on=&#39;key&#39;)</code></pre><ul><li>on参数用于指定连接键</li><li>how参数用于指定连接方式</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-91.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-91.png" alt=""></a></figure><ul><li>如果左表和右表的<strong>key列列名不同</strong>，可以这样操作：</li></ul><pre><code class="language-python">result = pd.merge(df1, df2, left_on=&#39;key_of_df1&#39;, right_on=&#39;key_of_df2&#39;)</code></pre><ul><li>多对多合并：例如df1中key有两个K0，df2中key有三个K0，合并后的key有六个K0</li><li>多键合并（略）</li><li>在进行列列连接时，原有的DataFrame索引会被丢弃</li><li>传入<code>left_index=True</code>或<code>right_index=True</code>来实现按索引合并</li></ul><h4>concat操作</h4><ul><li>与merge不同， concat是基于索引（标签）进行拼接的，没有了key的参与</li></ul><pre><code class="language-python">s1 = pd.Series([0, 1], index=[&#39;a&#39;, &#39;b&#39;])
 s2 = pd.Series([2, 3, 4], index=[&#39;c&#39;, &#39;d&#39;, &#39;e&#39;])
 s3 = pd.Series([5, 6], index=[&#39;f&#39;, &#39;g&#39;])
 
 res = pd.concat([s1,s2,s3], axis=0)
-res2 = pd.concat([s1,s2,s3], axis=1)</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-94.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-94.png" alt=""></a></figure><figure><a href="../content/assets/notes/python程序设计与数据科学/image-95.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-95.png" alt=""></a></figure><ul><li>当<strong>拼接的方向存在重复索引</strong>时，可以指定join=或join_axes=指定参与的索引</li><li>可以指定 <code>keys</code> 来区分参与连接的片段。</li></ul><pre><code class="language-python">res = pd.concat([s1,s2,s3], axis=0, keys=[&#39;A&#39;,&#39;B&#39;,&#39;C&#39;])
+res2 = pd.concat([s1,s2,s3], axis=1)</code></pre><div class="note-columns"><div class="note-column" style="--column-weight:0.5"><figure><a href="../content/assets/notes/python程序设计与数据科学/image-92.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-92.png" alt=""></a></figure></div><div class="note-column" style="--column-weight:0.5"><figure><a href="../content/assets/notes/python程序设计与数据科学/image-93.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-93.png" alt=""></a></figure></div></div><ul><li>当<strong>拼接的方向存在重复索引</strong>时，可以指定join=或join_axes=指定参与的索引</li><li>可以指定 <code>keys</code> 来区分参与连接的片段。<pre><code class="language-python">res = pd.concat([s1,s2,s3], axis=0, keys=[&#39;A&#39;,&#39;B&#39;,&#39;C&#39;])
 res2 = pd.concat([s1,s2,s3], axis=1,keys=[&#39;A&#39;,&#39;B&#39;,&#39;C&#39;])
 
 # 等价于下面这种方法
 res = pd.concat({&#39;A&#39;:s1,
                  &#39;B&#39;:s2,
                  &#39;C&#39;:s3},
-                 axis=1)</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-96.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-96.png" alt=""></a></figure><figure><a href="../content/assets/notes/python程序设计与数据科学/image-97.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-97.png" alt=""></a></figure><ul><li>ignore_index = True用于不保留连接轴上的索引，产生一组新的索引</li></ul><h4>combine_first方法</h4><ul><li>DataFrame.combine_first(other)，用other中对应的数据填充df1</li></ul><h4>np.concatenate方法</h4><ul><li>数组拼接的方法，要注意拼接的方向必须具有相同的形状</li></ul><h4>重塑与轴向旋转</h4><ul><li>df.pivot()</li><li>df.pivot_table()</li></ul><p>pivot_table方法允许有重复索引，可以通过指定<code>aggfunc=</code> 参数指定聚合方式</p><ul><li>df.melt()</li></ul><h3>数据聚合与分组</h3><p>主要是groupby方法</p><h3>科学计算与统计学习</h3><p>学习SciPy、statsmodels库，待补充</p></div>
-    <nav class="chapter-pagination" aria-label="相邻章节"><a href="python程序设计与数据科学.chapter-4.html">← 四、数据分析篇（上）</a> <a href="python程序设计与数据科学.chapter-6.html">六、机器学习篇 →</a></nav></article>
+                 axis=1)</code></pre></li></ul><div class="note-columns"><div class="note-column" style="--column-weight:0.5"><figure><a href="../content/assets/notes/python程序设计与数据科学/image-94.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-94.png" alt=""></a></figure></div><div class="note-column" style="--column-weight:0.5"><figure><a href="../content/assets/notes/python程序设计与数据科学/image-95.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-95.png" alt=""></a></figure></div></div><ul><li><code>ignore_index = True</code>用于不保留连接轴上的索引，产生一组新的索引</li></ul><p><strong>② combine_first方法</strong></p><p><code>df.combine_first(other)</code>，用other中对应的数据填充df</p><p><strong>③ np.concatenate方法</strong></p><p>数组拼接的方法，要注意拼接的方向必须具有相同的形状</p><h4>（3）长宽表转换 pivot、melt</h4><h4>（4）时间近邻连接 merge_asof</h4><h3>5.4 数据聚合与分组</h3><h4>（1）分组运算 Groupby</h4><p>分组运算（GroupBy）是指按照指定字段将数据划分为若干组，分别对各组进行计算，再将结果合并的过程，又称 Split-Apply-Combine。</p><figure><a href="../content/assets/notes/python程序设计与数据科学/image-96.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-96.png" alt=""></a></figure><p>基本语法：<code>df.groupby(by, as_index=True, sort=True, dropna=True)</code></p><ul><li><code>by</code> 分组依据，可以为列名，也可以为列表</li><li><code>as_index</code>  聚合时是否将分组字段作为结果索引</li><li><code>sort</code>  是否对分组键排序</li><li><code>dropna</code> 是否忽略分组键为缺失值的记录</li></ul><p>需要注意，<code>groupby()</code> 本身并不返回计算后的 DataFrame，而是返回一个 <code>GroupBy</code> 对象，需要进一步指定计算方法。</p><h4>（2）常用分组计算函数</h4><p>分组运算主要包括三类：<strong>聚合（Aggregation）、转换（Transformation）和过滤（Filtration）。</strong></p><figure><a href="../content/assets/notes/python程序设计与数据科学/image-97.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-97.png" alt=""></a></figure><p><strong>① 聚合运算 Aggregation</strong></p><p>常用的聚合统计函数：<code>sum</code>; <code>mean</code>; <code>median</code>; <code>max</code>; <code>min</code>; <code>std</code>; <code>var</code>; <code>count</code>; <code>size</code>(组内记录总数); <code>nunique</code>(不同值的数量); <code>quantile</code>; <code>first</code>; <code>last</code>.</p><p>通用聚合方法：<code>agg()</code> ，可以同时指定多个聚合函数，也可以对不同字段执行不同的聚合操作。（<strong>更推荐命名聚合</strong>）例如：</p><pre><code class="language-python">df.groupby(&quot;industry&quot;, as_index=False).agg(
+    mean_ret=(&quot;ret&quot;, &quot;mean&quot;),
+    std_ret=(&quot;ret&quot;, &quot;std&quot;),
+    total_mv=(&quot;mv&quot;, &quot;sum&quot;)
+)</code></pre><p><strong>② 转换运算：Transformation</strong></p><p><code>transform()</code> 对各组执行计算，并将结果映射回原始数据，保持原有行数和索引不变。支持自定义函数。</p><p>还有一些常用的组内逐行运算方法，可以直接通过 GroupBy 对象调用：<code>rank; shift; diff; pct_change; cumsum; cumprod; cumcount; cummax; cummin</code>等</p><p>一个常用的案例：对股票因子标准化:</p><pre><code class="language-python">df.groupby([&quot;date&quot;, &quot;industry&quot;])[&quot;factor&quot;].transform(
+    lambda x: (x - x.mean()) / x.std()
+)</code></pre><p><strong>③ 过滤运算：Filtration</strong></p><p><code>filter()</code> 根据<strong>自定义条件</strong>判断是否保留整个分组，传入的函数应当返回一个布尔值。</p><pre><code class="language-python"># 保留平均收益率大于2的行业
+df.groupby(&quot;industry&quot;).filter(lambda x: x[&quot;ret&quot;].mean() &gt; 2)
+
+# 注意和普通布尔索引的区别：
+# 筛选收益率大于 2 的股票
+df[df[&quot;ret&quot;] &gt; 2]</code></pre><h4>（3）更通用的方法：apply</h4><p>更灵活的方法，将自定义函数分别应用于各组，并根据函数的返回值自动合并计算结果。</p><pre><code class="language-python"># 返回标量
+def weighted_ret(group):
+    return (group[&quot;ret&quot;] * group[&quot;mv&quot;]).sum() / group[&quot;mv&quot;].sum()
+df.groupby(&quot;industry&quot;)[[&quot;ret&quot;, &quot;mv&quot;]].apply(weighted_ret)
+
+# 返回Series
+def statistics(group):
+    return pd.Series({
+        &quot;mean_ret&quot;: group[&quot;ret&quot;].mean(),
+        &quot;weighted_ret&quot;: weighted_ret(group),
+        &quot;win_rate&quot;: (group[&quot;ret&quot;] &gt; 0).mean()
+    })
+df.groupby(&quot;industry&quot;)[[&quot;ret&quot;, &quot;mv&quot;]].apply(statistics)
+
+# 返回DataFrame
+df.groupby(&quot;industry&quot;, group_keys=False)[[&quot;stock&quot;, &quot;ret&quot;, &quot;mv&quot;]].apply(
+    lambda x: x.nlargest(1, &quot;ret&quot;)
+) # group_keys=False 用于避免在拼接这类结果时，将分组键额外加入结果索引。</code></pre><p>提示：<strong>实际编程中，应优先使用 Pandas 内置的分组计算方法，其次使用 </strong><code>agg()</code><strong> 和 </strong><code>transform()</code><strong>，最后考虑 </strong><code>apply()</code><strong>。</strong> <code>apply()</code> 虽然灵活，但执行自定义 Python 函数通常具有更高的计算开销，在处理大规模数据时尤其需要注意。</p></div>
+    <nav class="chapter-pagination" aria-label="相邻章节"><a href="python程序设计与数据科学.chapter-4.html">← 四、数据分析篇（上）</a> <a href="python程序设计与数据科学.chapter-6.html">六、数值计算与统计推断 →</a></nav></article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">
       <h2>Chapters</h2>
-      <ol data-chapter-links><li><a href="python程序设计与数据科学.html">一、程序设计基础篇</a></li><li><a href="python程序设计与数据科学.chapter-2.html">二、数据结构篇</a></li><li><a href="python程序设计与数据科学.chapter-3.html">三、算法篇</a></li><li><a href="python程序设计与数据科学.chapter-4.html">四、数据分析篇（上）</a></li><li><a href="python程序设计与数据科学.chapter-5.html" aria-current="page">五、数据分析篇（下）</a></li><li><a href="python程序设计与数据科学.chapter-6.html">六、机器学习篇</a></li><li><a href="python程序设计与数据科学.chapter-7.html">七、神经网络篇</a></li><li><a href="python程序设计与数据科学.chapter-8.html">八、数据库篇</a></li><li><a href="python程序设计与数据科学.chapter-9.html">九、WEB与爬虫篇</a></li><li><a href="python程序设计与数据科学.chapter-10.html">十、项目架构篇</a></li></ol>
+      <ol data-chapter-links><li><a href="python程序设计与数据科学.html">一、程序设计基础篇</a></li><li><a href="python程序设计与数据科学.chapter-2.html">二、数据结构篇</a></li><li><a href="python程序设计与数据科学.chapter-3.html">三、算法篇</a></li><li><a href="python程序设计与数据科学.chapter-4.html">四、数据分析篇（上）</a></li><li><a href="python程序设计与数据科学.chapter-5.html" aria-current="page">五、数据分析篇（下）</a></li><li><a href="python程序设计与数据科学.chapter-6.html">六、数值计算与统计推断</a></li><li><a href="python程序设计与数据科学.chapter-7.html">七、机器学习篇</a></li><li><a href="python程序设计与数据科学.chapter-8.html">八、深度学习篇</a></li><li><a href="python程序设计与数据科学.chapter-9.html">九、数据库篇</a></li><li><a href="python程序设计与数据科学.chapter-10.html">十、WEB与爬虫篇</a></li><li><a href="python程序设计与数据科学.chapter-11.html">十一、项目架构篇</a></li></ol>
     </aside>
   </main>
 
@@ -280,7 +305,7 @@ res = pd.concat({&#39;A&#39;:s1,
 
   <script src="../js/site-navigation.js?v=1"></script>
   <script src="../js/main.js?v=2.3.2"></script>
-  <script src="../js/article.js?v=2.5.3"></script>
+  <script src="../js/article.js?v=2.5.4"></script>
 <script defer data-manual src="../js/vendor/prism-1.30.0/prism-core.min.js"></script>
   <script defer src="../js/vendor/prism-1.30.0/prism-python.min.js"></script>
   <script defer src="../js/vendor/prism-1.30.0/prism-clike.min.js"></script>
