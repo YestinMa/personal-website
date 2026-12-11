@@ -1,7 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
   const parallaxTitles = document.querySelectorAll(".display-name, [data-pointer-parallax]");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (!parallaxTitles.length || reduceMotion.matches) return;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+  if (!parallaxTitles.length) return;
 
   let frame = 0;
   let targetX = 0;
@@ -10,22 +11,28 @@ document.addEventListener("DOMContentLoaded", () => {
   // 将指针位置映射到极小位移，并通过动画帧合并高频事件，保持排版稳定。
   const renderOffset = () => {
     parallaxTitles.forEach((title) => {
-      title.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+      // reveal 动画保留自己的 transform，独立位移不会被 forwards 的终帧覆盖。
+      title.style.translate = `${targetX}px ${targetY}px`;
     });
     frame = 0;
   };
 
   window.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") { if (targetX || targetY) reset(); return; }
+    if (!finePointer.matches || reduceMotion.matches) return;
     targetX = ((event.clientX / window.innerWidth) - 0.5) * 8;
     targetY = ((event.clientY / window.innerHeight) - 0.5) * 8;
     if (!frame) frame = window.requestAnimationFrame(renderOffset);
   }, { passive: true });
 
-  document.addEventListener("mouseleave", () => {
+  const reset = () => {
     targetX = 0;
     targetY = 0;
     if (!frame) frame = window.requestAnimationFrame(renderOffset);
-  });
+  };
+  document.addEventListener("mouseleave", reset);
+  finePointer.addEventListener("change", reset);
+  reduceMotion.addEventListener("change", reset);
 });
 
 (() => {

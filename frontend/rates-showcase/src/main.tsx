@@ -1,4 +1,3 @@
-import "../../../js/site-navigation.js";
 import {useEffect,useRef,useState} from "react";
 import {createRoot} from "react-dom/client";
 import * as ec from "echarts/core";

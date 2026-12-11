@@ -1,4 +1,5 @@
 import { nativeHtml } from "./notion-blocks.js";
+import katex from "../../js/vendor/katex-0.16.11/katex.min.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
@@ -862,6 +863,46 @@ function markdownToHtml(markdown, chapterMarkers = false) {
   return html.join("\n");
 }
 
+// 仅预排版渲染器产生的原生公式；代码示例和 Markdown 定界符继续走原有流程。
+function typesetEquations(html) {
+  const entities = {"&amp;":"&","&lt;":"<","&gt;":">","&quot;":'"',"&#39;":"'"};
+  return html.replace(/(<(span|div)(?: class="math-block")? data-tex="(inline|display)">)([^<]*)<\/\2>/g,
+    (_, open, tag, mode, text) => {
+      const tex = text.replace(/&(?:amp|lt|gt|quot|#39);/g, key => entities[key]);
+      return open + katex.renderToString(tex, { displayMode:mode === "display", throwOnError:false }) + "</" + tag + ">";
+    });
+}
+
+async function reserveFigureSpace(body, file) {
+  const sizes = new Map();
+  const assets = path.resolve(path.dirname(file), "../content/assets") + path.sep;
+  // 只读取本站已发布的图片头；远程图片和其他格式仍按浏览器原生尺寸展示。
+  for (const match of body.matchAll(/<img [^>]*?src="(\.\.\/content\/assets\/[^"]+\.(?:png|svg))"[^>]*>/gi)) {
+    const src = match[1], local = path.resolve(path.dirname(file), src);
+    if (!local.startsWith(assets) || sizes.has(src)) continue;
+    let fd;
+    try {
+      fd = await fs.open(local, "r");
+      const header = Buffer.alloc(2048);
+      const {bytesRead} = await fd.read(header, 0, header.length, 0);
+      const viewBox = header.toString("utf8", 0, bytesRead).match(/<svg\b[^>]*\bviewBox="[^"]*?\s([\d.]+)\s+([\d.]+)"/);
+      const size = bytesRead >= 24 && header.toString("ascii", 1, 4) === "PNG"
+        ? [header.readUInt32BE(16), header.readUInt32BE(20)] : viewBox?.slice(1).map(Number);
+      if (size?.every(n => Number.isFinite(n) && n > 0)) sizes.set(src, size);
+    } catch (error) { if (error.code !== "ENOENT") throw error; }
+    finally { await fd?.close(); }
+  }
+  return body.replace(/<img ([^>]*?src="([^"]+)"[^>]*)>/g,(tag,attrs,src)=>{
+    const size=sizes.get(src);
+    return size && !/\b(?:width|height)=/.test(attrs) ? `<img width="${size[0]}" height="${size[1]}" ${attrs}>` : tag;
+  }).replace(/(<figure\b[^>]*>)(<a\b[^>]*>)(<img width="(\d+)" height="(\d+)")/g, (_, figure, link, img, w, h) => {
+    // 首帧就使用拖动组件的默认图幅；图片解码与交互初始化不再推移后文。
+    const notionWidth = figure.match(/data-notion-width="([\d.]+)"/)?.[1];
+    const width = notionWidth ? Number(notionWidth) + "px" : `min(80%, ${w}px, ${54*w/h}svh)`;
+    return figure + link.replace(/>$/, ` style="--initial-figure-width:${width}">`) + img;
+  });
+}
+
 function buildArticleHtml(meta, markdownBody, nativeBody) {
   const body = nativeBody ?? markdownToHtml(markdownBody);
   // 只压缩完全空白的原生段落；含文字及换行的段落保持原样，也兼容旧排版快照。
@@ -891,13 +932,14 @@ function buildArticleHtml(meta, markdownBody, nativeBody) {
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
+  <link rel="icon" href="../images/site-mark.svg" type="image/svg+xml">
+    <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="${escapeHtml(meta.title)}">
   <title>${title} — Yuyao Ma</title>
-  <link rel="stylesheet" href="../css/style.css?v=2.2.3">
+  <link rel="stylesheet" href="../css/style.css?v=2.2.16">
 ${mathStylesheet}
-${isNote ? '  <link rel="stylesheet" href="../css/note-typography.css?v=1">' : ""}
+${isNote ? '  <link rel="stylesheet" href="../css/note-typography.css?v=2">' : ""}
 </head>
 <body class="article-page${isNote ? " article-notes-page" : ""}">
   <header class="site-header">
@@ -931,7 +973,7 @@ ${isNote ? '  <link rel="stylesheet" href="../css/note-typography.css?v=1">' : "
         <span>${isNote ? "笔记" : escapeHtml(meta.kind)}</span><span>${date}</span><span>${category}</span>${tags ? `
         <span class="article-tags">${tags}</span>` : ""}
       </div>
-      <div class="article-content">${articleHtml}</div>
+      <div class="article-content">${typesetEquations(articleHtml)}</div>
     </article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="${tocLabel}">
@@ -946,9 +988,9 @@ ${isNote ? '  <link rel="stylesheet" href="../css/note-typography.css?v=1">' : "
     <a class="text-link footer-social" href="https://github.com/YestinMa" target="_blank" rel="noreferrer">GitHub</a>
   </footer>
 
-  <script src="../js/site-navigation.js?v=1"></script>
-  <script src="../js/main.js?v=2.3.2"></script>
-  <script src="../js/article.js?v=2.5.4"></script>
+  <script src="../js/site-navigation.js?v=2"></script>
+  <script src="../js/main.js?v=2.3.3"></script>
+  <script src="../js/article.js?v=2.5.5"></script>
 ${
     hasCode
       ? `<script defer data-manual src="../js/vendor/prism-1.30.0/prism-core.min.js"></script>
@@ -966,7 +1008,7 @@ ${
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       if (typeof renderMathInElement !== "function") return;
-      document.querySelectorAll("[data-tex]").forEach(el => katex.render(el.textContent, el, {displayMode: el.dataset.tex === "display", throwOnError:false}));
+
       renderMathInElement(document.querySelector(".article-content"), {
         ignoredClasses: ["katex"],
         delimiters: [
@@ -1048,7 +1090,7 @@ export async function writeArticlePages(file,meta,md,nativeBody,chapterOffsets){
   const chapters=meta.kind==="notes"?headings.filter(h=>boundaries ? boundaries.has(h.index) : Number(h[1])===level):[];
   const files=new Set();
   const name=i=>stem+(i?".chapter-"+(i+1):"")+".html";
-  if(chapters.length<2)await fs.writeFile(file,buildArticleHtml(meta,md,nativeBody ?? (meta.chapterRevision ? html : undefined)),"utf8");
+  if(chapters.length<2)await fs.writeFile(file,await reserveFigureSpace(buildArticleHtml(meta,md,nativeBody ?? (meta.chapterRevision ? html : undefined)),file),"utf8");
   else{
     const labels=chapters.map(h=>h[2].replace(/<[^>]*>/g,""));
     const used=new Set(), routes=[];
@@ -1072,7 +1114,7 @@ export async function writeArticlePages(file,meta,md,nativeBody,chapterOffsets){
       page=page.replace("</article>",'<nav class="chapter-pagination" aria-label="相邻章节">'+pager+'</nav></article>');
       // 兼容旧的单页锚点，只重定向明确属于其他章节的标题。
       if(!i)page=page.replace("</head>",'<script>if(location.hash){try{const f=new Map('+JSON.stringify(routes).replaceAll("<","\\u003c")+').get(decodeURIComponent(location.hash.slice(1)));if(f)location.replace(f+location.hash)}catch{}}</script></head>');
-      files.add(name(i));await fs.writeFile(path.join(dir,name(i)),page,"utf8");
+      files.add(name(i));await fs.writeFile(path.join(dir,name(i)),await reserveFigureSpace(page,file),"utf8");
     }
   }
   await cleanChapterFiles(file,files);

@@ -1,0 +1,167 @@
+[
+  {
+    "name": "menu",
+    "errors": [],
+    "dialogs": [],
+    "outside": "false",
+    "pass": true
+  },
+  {
+    "name": "contact",
+    "errors": [],
+    "dialogs": [],
+    "footer": "CONTACT",
+    "top": "NOTES",
+    "pass": true
+  },
+  {
+    "name": "notes-recovery",
+    "errors": [],
+    "dialogs": [],
+    "loading": "正在加载笔记目录…",
+    "pass": true
+  },
+  {
+    "name": "chapter",
+    "errors": [],
+    "dialogs": [],
+    "target": [
+      24,
+      28
+    ],
+    "zoom": 1.5,
+    "pass": true
+  },
+  {
+    "name": "parallax",
+    "errors": [],
+    "dialogs": [],
+    "transform": "",
+    "pass": true
+  },
+  {
+    "name": "notes-inventory",
+    "errors": [],
+    "dialogs": [],
+    "total": 51,
+    "pass": true
+  },
+  {
+    "name": "wide-table",
+    "errors": [],
+    "dialogs": [],
+    "geometry": {
+      "viewport": 390,
+      "page": 375,
+      "table": 330,
+      "localScroll": 60
+    },
+    "pass": true
+  },
+  {
+    "name": "motion",
+    "errors": [],
+    "dialogs": [],
+    "reveal": [
+      0,
+      0.961383,
+      1
+    ],
+    "mouse": [
+      "-3.88287px -3.6875px",
+      "matrix(1, 0, 0, 1, 0, 0)"
+    ],
+    "interrupted": "0px",
+    "pass": true
+  },
+  {
+    "name": "nav-ts-tl",
+    "errors": [],
+    "dialogs": [],
+    "pass": true
+  },
+  {
+    "name": "nav-treasury-options",
+    "errors": [],
+    "dialogs": [],
+    "pass": true
+  },
+  {
+    "name": "chart-ts-tl",
+    "errors": [],
+    "dialogs": [],
+    "pass": true
+  },
+  {
+    "name": "chart-treasury-options",
+    "errors": [],
+    "dialogs": [],
+    "pass": true
+  },
+  {
+    "name": "dashboard-race",
+    "errors": [],
+    "dialogs": [],
+    "correct": true,
+    "pass": true
+  },
+  {
+    "name": "dashboard-recovery",
+    "errors": [],
+    "dialogs": [],
+    "pass": true
+  },
+  {
+    "name": "dashboard-history",
+    "errors": [],
+    "dialogs": [],
+    "pass": true
+  },
+  {
+    "name": "dashboard-keyboard",
+    "errors": [],
+    "dialogs": [],
+    "pass": true
+  },
+  {
+    "name": "reading-controls",
+    "errors": [],
+    "dialogs": [],
+    "pass": true
+  },
+  {
+    "name": "pet",
+    "errors": [],
+    "dialogs": [],
+    "start": "idle",
+    "middle": "react",
+    "end": "idle",
+    "pass": true
+  },
+  {
+    "name": "nav-fcn-research",
+    "errors": [],
+    "dialogs": [],
+    "pass": true
+  },
+  {
+    "name": "nav-portfolio-management",
+    "errors": [],
+    "dialogs": [],
+    "pass": true
+  },
+  {
+    "name": "fcn",
+    "errors": [],
+    "dialogs": [],
+    "mail": "mailto:yestyn_ma@163.com",
+    "cards": 8,
+    "pass": true
+  },
+  {
+    "name": "chart-portfolio-management",
+    "errors": [],
+    "dialogs": [],
+    "pass": true
+  }
+]

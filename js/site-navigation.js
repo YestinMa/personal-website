@@ -12,7 +12,11 @@
 
   function syncLocation() {
     // Contact 是页内位置；离开页脚锚点后恢复本页原属的栏目。
-    const current = contact && location.hash === "#contact" ? contact : section;
+    const footer = contact && document.getElementById("contact");
+    // 短页初次展示仍属于本栏目；长页滚入页脚时才切换为 Contact。
+    const atFooter = footer && footer.getBoundingClientRect().top < innerHeight - 1
+      && (scrollY > 1 || location.hash === "#contact");
+    const current = atFooter ? contact : section;
     for (const link of nav.querySelectorAll("a")) {
       link.classList.toggle("active", link === current);
       if (link === current) link.setAttribute("aria-current", link === contact ? "location" : "page");
@@ -30,6 +34,19 @@
       toggle.focus();
     }
   });
+  document.addEventListener("pointerdown", event => { if (!header.contains(event.target)) setMenu(false); });
+  header.addEventListener("focusout", event => { if (!header.contains(event.relatedTarget)) setMenu(false); });
+  matchMedia("(max-width: 720px)").addEventListener("change", () => setMenu(false));
+  let pending = false;
+  function scheduleSync() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; syncLocation(); });
+  }
+  const footer = contact && document.getElementById("contact");
+  if (footer) new IntersectionObserver(scheduleSync).observe(footer);
+  window.addEventListener("scroll", scheduleSync, {passive:true});
+  window.addEventListener("resize", scheduleSync);
   window.addEventListener("hashchange", syncLocation);
   window.addEventListener("pageshow", () => {
     setMenu(false);

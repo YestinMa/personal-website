@@ -1,0 +1,47 @@
+{
+  "zoom": [
+    {
+      "actual": 0.8,
+      "width": 1557,
+      "scroll": 1538,
+      "dpr": 0.800000011920929
+    },
+    {
+      "actual": 1.25,
+      "width": 997,
+      "scroll": 985,
+      "dpr": 1.25
+    },
+    {
+      "actual": 2,
+      "width": 623,
+      "scroll": 615,
+      "dpr": 2
+    },
+    {
+      "actual": 1,
+      "width": 1246,
+      "scroll": 1231,
+      "dpr": 1
+    }
+  ],
+  "slow": [
+    {
+      "route": "notes-blogs.html",
+      "readyMs": 358
+    },
+    {
+      "route": "logs.html",
+      "readyMs": 354
+    },
+    {
+      "route": "index.html",
+      "readyMs": 5093
+    }
+  ],
+  "asyncPanels": {
+    "universe": true,
+    "runs": 19,
+    "portfolio": true
+  }
+}

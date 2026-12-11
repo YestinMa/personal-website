@@ -1,4 +1,3 @@
-import "../../../js/site-navigation.js";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";

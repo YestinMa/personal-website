@@ -29,9 +29,13 @@ function chapterGrid(noteHref, chapters = []) {
       tip.anchor = cell;
       tip.hidden = false;
       const rect = cell.getBoundingClientRect();
-      // 靠近屏幕边缘时向内收，避免长章名或首行提示被截断。
-      tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, rect.left + rect.width/2 - tip.offsetWidth/2)) + "px";
-      tip.style.top = (rect.top > tip.offsetHeight + 10 ? rect.top-tip.offsetHeight-8 : rect.bottom+8) + "px";
+      // 双指缩放时以可视视口为界，而不是仍保持原宽度的布局视口。
+      const view = window.visualViewport;
+      const x = view?.offsetLeft || 0, y = view?.offsetTop || 0;
+      const w = view?.width || innerWidth, h = view?.height || innerHeight;
+      tip.style.maxWidth = `min(21rem, ${w - 16}px)`;
+      tip.style.left = Math.max(x+8, Math.min(x+w-tip.offsetWidth-8, rect.left+(rect.width-tip.offsetWidth)/2)) + "px";
+      tip.style.top = Math.max(y+8, Math.min(y+h-tip.offsetHeight-8, rect.top-y > tip.offsetHeight+10 ? rect.top-tip.offsetHeight-8 : rect.bottom+8)) + "px";
     };
     cell.addEventListener("pointerenter", show);
     cell.addEventListener("pointerleave", hide);
@@ -79,6 +83,9 @@ function renderList(listId, items) {
 async function loadContentIndex() {
   const status = document.querySelector(".sync-status");
 
+  const retry = document.getElementById("retry-notes");
+  retry.hidden = true;
+  status.textContent = "正在加载笔记目录…";
   try {
     const response = await fetch("content/index.json", { cache: "no-store" });
     if (!response.ok) throw new Error(`Content index returned ${response.status}`);
@@ -94,6 +101,7 @@ async function loadContentIndex() {
     renderList("notes-list", []);
     renderList("blog-list", []);
     if (status) status.textContent = "笔记目录暂时无法加载。";
+    retry.hidden = false;
     console.error(error);
   }
 }
@@ -103,6 +111,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const dismiss = () => { tip.hidden = true; tip.anchor = null; };
   window.addEventListener("scroll", dismiss, {passive:true});
   window.addEventListener("resize", dismiss);
+  window.visualViewport?.addEventListener("resize", dismiss);
+  window.visualViewport?.addEventListener("scroll", dismiss);
   document.addEventListener("pointerdown", e => { if (!e.target.closest(".chapter-cell")) dismiss(); });
+  document.getElementById("retry-notes").addEventListener("click", loadContentIndex);
   loadContentIndex();
 });

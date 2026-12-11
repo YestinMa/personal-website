@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
+    <link rel="icon" href="../images/site-mark.svg" type="image/svg+xml">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Factor research and portfolio backtesting by Yuyao Ma." />
     <title>Factor Dashboard — Yuyao Ma</title>
-    <link rel="stylesheet" href="static/styles.css?v=2.2.4" />
+    <link rel="stylesheet" href="static/styles.css?v=2.2.5" />
   </head>
   <body>
     <header class="site-header">
@@ -45,6 +46,8 @@
       <header class="topbar">
         <div>
           <h1 id="pageTitle">因子总览 <span>Factor Overview</span></h1>
+          <p class="page-subtitle">历史研究快照 · RiceQuant 数据权限已结束，看板暂停维护。</p>
+          <p id="dashboardError" role="status"></p>
           <p id="pageSubtitle" class="page-subtitle">聚焦因子表现、分组收益与区间收益分析</p>
         </div>
         <div class="top-actions">
@@ -425,8 +428,8 @@
       </section>
     </main>
 
-    <script src="../js/site-navigation.js?v=1"></script>
+    <script src="../js/site-navigation.js?v=2"></script>
     <script>window.FACTOR_DASHBOARD_STATIC = true;</script>
-    <script src="static/app.js?v=2.1.2"></script>
+    <script src="static/app.js?v=2.1.3"></script>
   </body>
 </html>

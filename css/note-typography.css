@@ -90,13 +90,15 @@
 .article-notes-page .article-content .article-code { max-width: 100%; letter-spacing: normal; }
 .article-notes-page .article-content .article-code-bar { font-family: var(--sans); }
 .article-notes-page .article-content .article-code > pre { margin: 0; }
-.article-notes-page .article-content .note-table { max-width: 100%; overflow-x: auto; }
+.article-notes-page .article-content .note-table { position: relative; max-width: 100%; overflow-x: auto; }
 .article-notes-page .article-content :not(.note-table) > table { display: block; max-width: 100%; overflow-x: auto; }
 .article-notes-page .article-content table { border-collapse: collapse; font-size: .92em; }
 .article-notes-page .article-content .note-table table { width: max-content; min-width: min(100%, 18rem); }
 .article-notes-page .article-content :is(td,th) { min-width: 5em; max-width: 26em; padding: .48em .72em; border: 1px solid var(--reading-rule); line-height: 1.55; }
 .article-notes-page .article-content th { background: var(--reading-tint); font-family: var(--sans); }
 .article-notes-page .article-content figure { max-width: 100%; }
+.article-notes-page .article-content figure > a[style*="--initial-figure-width"] { width: var(--initial-figure-width); }
+.article-notes-page .article-content figure > a > img[width] { display:block; width:100%; height:auto; }
 .article-notes-page .article-content figcaption { font: 400 .8rem/1.55 var(--sans); letter-spacing: 0; }
 .article-notes-page .article-content .note-columns { display: flex; gap: 1rem; }
 .article-notes-page .note-columns > .note-column { flex: var(--column-weight,1) 1 0; min-width: 0; }

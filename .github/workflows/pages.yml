@@ -30,7 +30,7 @@ jobs:
         with:
           node-version: '22'
       - name: Test logs and article rendering
-        run: node --test scripts/generate-logs.test.mjs scripts/logs-ui.test.mjs frontend/scripts/sync-notion.test.mjs
+        run: node --test scripts/generate-logs.test.mjs scripts/logs-ui.test.mjs scripts/public-assets.test.mjs frontend/scripts/sync-notion.test.mjs frontend/scripts/reading-blocks.test.mjs
       - name: Package tracked public assets
         env:
           GITHUB_TOKEN: ${{ github.token }}

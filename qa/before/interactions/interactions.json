@@ -1,0 +1,173 @@
+[
+  {
+    "name": "menu",
+    "errors": [],
+    "dialogs": [],
+    "outside": "true",
+    "pass": false,
+    "failure": "Expected values to be strictly equal:\n\n'true' !== 'false'\n"
+  },
+  {
+    "name": "contact",
+    "errors": [],
+    "dialogs": [],
+    "footer": "CONTACT",
+    "top": "CONTACT",
+    "pass": false,
+    "failure": "Expected values to be strictly equal:\n\n'contact' !== 'notes'\n"
+  },
+  {
+    "name": "notes-recovery",
+    "errors": [],
+    "dialogs": [],
+    "loading": "",
+    "pass": false,
+    "failure": "locator.click: Timeout 4500ms exceeded.\nCall log:\n  - waiting for locator('#retry-notes')\n"
+  },
+  {
+    "name": "chapter",
+    "errors": [],
+    "dialogs": [],
+    "target": [
+      16,
+      16
+    ],
+    "zoom": 1.5,
+    "pass": false,
+    "failure": "The expression evaluated to a falsy value:\n\n  assert(r.target.every(v=>v>=24))\n"
+  },
+  {
+    "name": "parallax",
+    "errors": [],
+    "dialogs": [],
+    "transform": "translate3d(-3.38462px, -3.33649px, 0px)",
+    "pass": false,
+    "failure": "The expression evaluated to a falsy value:\n\n  assert(!r.transform||r.transform==='translate3d(0px, 0px, 0px)')\n"
+  },
+  {
+    "name": "nav-fcn-research",
+    "errors": [],
+    "dialogs": [],
+    "pass": false,
+    "failure": "The expression evaluated to a falsy value:\n\n  assert(await p.locator('.site-nav').isVisible())\n"
+  },
+  {
+    "name": "nav-portfolio-management",
+    "errors": [],
+    "dialogs": [],
+    "pass": false,
+    "failure": "The expression evaluated to a falsy value:\n\n  assert(await p.locator('.site-nav').isVisible())\n"
+  },
+  {
+    "name": "nav-ts-tl",
+    "errors": [],
+    "dialogs": [],
+    "pass": false,
+    "failure": "The expression evaluated to a falsy value:\n\n  assert(await p.locator('.site-nav').isVisible())\n"
+  },
+  {
+    "name": "nav-treasury-options",
+    "errors": [],
+    "dialogs": [],
+    "pass": false,
+    "failure": "The expression evaluated to a falsy value:\n\n  assert(await p.locator('.site-nav').isVisible())\n"
+  },
+  {
+    "name": "fcn",
+    "errors": [],
+    "dialogs": [],
+    "mail": "mailto:yestinma@outlook.com",
+    "cards": 8,
+    "pass": false,
+    "failure": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'mailto:yestinma@outlook.com'\n- 'mailto:yestyn_ma@163.com'\n              ^\n"
+  },
+  {
+    "name": "chart-portfolio-management",
+    "errors": [],
+    "dialogs": [],
+    "pass": true
+  },
+  {
+    "name": "chart-ts-tl",
+    "errors": [],
+    "dialogs": [],
+    "pass": true
+  },
+  {
+    "name": "chart-treasury-options",
+    "errors": [],
+    "dialogs": [],
+    "pass": true
+  },
+  {
+    "name": "dashboard-race",
+    "errors": [],
+    "dialogs": [],
+    "correct": false,
+    "pass": false,
+    "failure": "The expression evaluated to a falsy value:\n\n  assert(r.correct)\n"
+  },
+  {
+    "name": "dashboard-recovery",
+    "errors": [],
+    "dialogs": [
+      "看板加载失败: ./data/summary.json: 503"
+    ],
+    "pass": false,
+    "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   '看板加载失败: ./data/summary.json: 503'\n+ ]\n- []\n"
+  },
+  {
+    "name": "dashboard-history",
+    "errors": [
+      "Cannot read properties of null (reading 'parentElement')"
+    ],
+    "dialogs": [],
+    "pass": false,
+    "failure": "locator.waitFor: Timeout 4500ms exceeded.\nCall log:\n  - waiting for locator('#barraView') to be visible\n"
+  },
+  {
+    "name": "pet",
+    "errors": [],
+    "dialogs": [],
+    "start": "idle",
+    "middle": "react",
+    "end": "idle",
+    "pass": true
+  },
+  {
+    "name": "dashboard-keyboard",
+    "errors": [],
+    "dialogs": [],
+    "pass": false,
+    "failure": "locator.focus: Timeout 4500ms exceeded.\nCall log:\n  - waiting for locator('tr[data-factor] button').nth(1)\n"
+  },
+  {
+    "name": "motion",
+    "errors": [],
+    "dialogs": [],
+    "reveal": [
+      0,
+      0.961383,
+      1
+    ],
+    "mouse": [
+      "none",
+      "matrix(1, 0, 0, 1, 0, 0)"
+    ],
+    "pass": false,
+    "failure": "The expression evaluated to a falsy value:\n\n  assert(!['none','0px','0px 0px'].includes(r.mouse[0])||await work.evaluate(e=>Math.abs(new DOMMatrix(getComputedStyle(e).transform).m41)>1))\n"
+  },
+  {
+    "name": "wide-table",
+    "errors": [],
+    "dialogs": [],
+    "geometry": {
+      "viewport": 390,
+      "page": 500,
+      "table": 330,
+      "localScroll": 60
+    },
+    "pass": false,
+    "failure": "The expression evaluated to a falsy value:\n\n  assert(r.geometry.page<=r.geometry.viewport)\n"
+  }
+]

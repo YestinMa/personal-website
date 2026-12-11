@@ -61,6 +61,8 @@ const VIEW_META = {
   },
 };
 
+// 各面板只接纳最近一次选择的结果；互不相关的面板可以继续并行加载。
+let dashboardToken = 0, factorToken = 0, portfolioToken = 0, barraToken = 0;
 let lsAnalysisToken = 0;
 let lsAnalysisTimer = null;
 let toastTimer = null;
@@ -813,10 +815,11 @@ function renderFactors() {
     .filter((item) => passesMetricFilters(item, metricFilters))
     .sort((left, right) => compareFactorRows(left, right, sortBy, sortDir));
   setText("factorCount", `(${filtered.length})`);
+  const focusedFactor = tbody.contains(document.activeElement) && document.activeElement.closest("tr")?.dataset.factor;
   tbody.innerHTML = filtered
     .map((item) => `
       <tr data-factor="${item.factor_name}" class="${state.selectedFactor === item.factor_name ? "selected" : ""}">
-        <td class="factor-name">${item.factor_name}</td>
+        <td class="factor-name"><button type="button" class="panel-choice" aria-pressed="${state.selectedFactor === item.factor_name}">${escapeHtml(item.factor_name)}</button></td>
         <td><span class="badge ${item.lifecycle_status}">${item.lifecycle_status}</span></td>
         <td>${item.version || "--"}</td>
         <td class="${cssNum(item.rolling_ic_mean)}">${fmt(item.rolling_ic_mean, 3)}</td>
@@ -830,8 +833,9 @@ function renderFactors() {
     `)
     .join("");
 
+  if (focusedFactor) tbody.querySelector(`[data-factor="${CSS.escape(focusedFactor)}"] button`)?.focus({preventScroll:true});
   tbody.querySelectorAll("tr").forEach((tr) => {
-    tr.addEventListener("click", () => selectFactor(tr.dataset.factor));
+    tr.addEventListener("click", () => selectFactor(tr.dataset.factor).catch(reportPanelError));
   });
 }
 
@@ -1327,10 +1331,11 @@ function renderPortfolioList() {
     node.innerHTML = '<div class="empty-state">暂无组合回测结果</div>';
     return;
   }
+  const focusedRun = node.contains(document.activeElement) && document.activeElement.closest("[data-run-id]")?.dataset.runId;
   node.innerHTML = runs.map((item) => `
     <article class="portfolio-run-card ${state.selectedPortfolioRunId === item.run_id ? "selected" : ""}" data-run-id="${escapeHtml(item.run_id)}">
       <div class="panel-head">
-        <h3>${escapeHtml(item.run_id)}</h3>
+        <h3><button type="button" class="panel-choice" aria-pressed="${state.selectedPortfolioRunId === item.run_id}">${escapeHtml(item.run_id)}</button></h3>
         <span class="badge ${escapeHtml(item.status || "skipped")}">${escapeHtml(item.status || "--")}</span>
       </div>
       <p>${escapeHtml(displayText(item.start_date))} ~ ${escapeHtml(displayText(item.end_date))}</p>
@@ -1342,8 +1347,9 @@ function renderPortfolioList() {
       </div>
     </article>
   `).join("");
+  if (focusedRun) node.querySelector(`[data-run-id="${CSS.escape(focusedRun)}"] button`)?.focus({preventScroll:true});
   node.querySelectorAll(".portfolio-run-card").forEach((card) => {
-    card.addEventListener("click", () => selectPortfolioRun(card.dataset.runId));
+    card.addEventListener("click", () => selectPortfolioRun(card.dataset.runId).catch(reportPanelError));
   });
 }
 
@@ -1582,16 +1588,27 @@ function queueLongShortAnalysis() {
   }, 90);
 }
 
+// 过期请求的失败与过期数据同样不能覆盖当前选择，当前请求的错误仍交由界面反馈。
+async function currentResult(pending, isCurrent) {
+  try { return await pending; }
+  catch (error) { if (isCurrent()) throw error; }
+}
+
 async function loadFactorDependentPanels() {
+  const token = ++factorToken;
+  ++lsAnalysisToken;
+  clearTimeout(lsAnalysisTimer);
   if (!state.selectedFactor) return;
-  const [ic1, ic5, ic22, backtestNav, groupReturns, attribution] = await Promise.all([
+  const panels = await currentResult(Promise.all([
     fetchEvalSeries(state.selectedFactor, 1),
     fetchEvalSeries(state.selectedFactor, 5),
     fetchEvalSeries(state.selectedFactor, 22),
     fetchBacktestNav(state.selectedFactor),
     fetchGroupReturns(state.selectedFactor),
     fetchBarraReturnAttribution(state.selectedFactor),
-  ]);
+  ]), () => token === factorToken);
+  if (token !== factorToken) return;
+  const [ic1, ic5, ic22, backtestNav, groupReturns, attribution] = panels;
   state.chartData.ic = mergeIC(ic1, ic5, ic22);
   state.chartData.group = groupReturns || { columns: [], series: [] };
   state.chartData.lsRaw = backtestNav?.series || [];
@@ -1619,9 +1636,7 @@ async function loadPortfolioPanels() {
     renderPortfolioDetail();
     return;
   }
-  state.portfolioDetail = await fetchPortfolioBacktestDetail(state.selectedPortfolioRunId);
-  renderPortfolioList();
-  renderPortfolioDetail();
+  await selectPortfolioRun(state.selectedPortfolioRunId);
 }
 
 async function selectFactor(factorName) {
@@ -1642,7 +1657,10 @@ async function selectBarraFactor(factorName) {
 async function selectPortfolioRun(runId) {
   state.selectedPortfolioRunId = runId;
   renderPortfolioList();
-  state.portfolioDetail = await fetchPortfolioBacktestDetail(runId);
+  const token = ++portfolioToken;
+  const detail = await currentResult(fetchPortfolioBacktestDetail(runId), () => token === portfolioToken);
+  if (token !== portfolioToken) return;
+  state.portfolioDetail = detail;
   renderPortfolioDetail();
 }
 
@@ -1663,18 +1681,29 @@ async function showLatestJobItems() {
     : "最近任务没有明细记录";
 }
 
+async function loadBarraPanel() {
+  const token = ++barraToken;
+  const factors = await currentResult(fetchBarraFactors(), () => token === barraToken);
+  if (token !== barraToken) return;
+  const details = await currentResult(fetchBarraStyleDetails(factors), () => token === barraToken);
+  if (token !== barraToken) return;
+  state.barraFactors = factors;
+  state.barraDetails = details;
+  renderBarraCards();
+}
+
 async function loadDashboard() {
-  const [summary, factors, barraFactors, statusPayload, portfolioBacktests] = await Promise.all([
+  const token = ++dashboardToken;
+  const [summary, factors, , statusPayload, portfolioBacktests] = await Promise.all([
     fetchSummary(),
     fetchFactors(),
-    fetchBarraFactors(),
+    loadBarraPanel(),
     fetchJobs(),
     fetchPortfolioBacktests(),
   ]);
+  if (token !== dashboardToken) return;
   state.summary = summary;
   state.factors = factors;
-  state.barraFactors = barraFactors;
-  state.barraDetails = await fetchBarraStyleDetails(barraFactors);
   state.status = statusPayload;
   state.portfolioBacktests = portfolioBacktests || [];
   state.jobs = statusPayload?.scheduler?.recent_stages || [];
@@ -1697,6 +1726,7 @@ function bindNavigation() {
         return;
       }
       event.preventDefault();
+      if (location.hash !== "#" + view) history.pushState(null, "", "#" + view);
       switchView(view);
     });
     if (link.dataset.view === "building") {
@@ -1735,12 +1765,7 @@ function bindRangeHandlers() {
 }
 
 function bindEvents() {
-  document.getElementById("refreshBtn").addEventListener("click", () => {
-    loadDashboard().catch((err) => {
-      console.error(err);
-      alert(`看板加载失败: ${err.message}`);
-    });
-  });
+  document.getElementById("refreshBtn").addEventListener("click", refreshDashboard);
   document.getElementById("searchInput").addEventListener("input", renderFactors);
   document.getElementById("sortBy").addEventListener("change", (event) => {
     state.factorTable.sortBy = event.target.value;
@@ -1754,9 +1779,7 @@ function bindEvents() {
   document.getElementById("barraUniverse").addEventListener("change", async (event) => {
     state.barraUniverse = event.target.value;
     try {
-      state.barraFactors = await fetchBarraFactors();
-      state.barraDetails = await fetchBarraStyleDetails(state.barraFactors);
-      renderBarraCards();
+      await loadBarraPanel();
     } catch (err) {
       console.error(err);
       showToast(`Barra 股票池切换失败: ${err.message}`);
@@ -1776,12 +1799,22 @@ function bindEvents() {
   bindStatusTableFilter();
 }
 
-window.addEventListener("pageshow", () => {
-  showToast("因本项目数据源RiceQuant不再提供数据权限，因子看板暂停维护，敬请谅解！", 3000);
-});
-bindEvents();
-switchView("overview");
-loadDashboard().catch((err) => {
+function reportPanelError(err) {
   console.error(err);
-  alert(`看板加载失败: ${err.message}`);
-});
+  setText("dashboardError", `加载失败：${err.message}。请点击刷新重试。`);
+}
+async function refreshDashboard() {
+  setText("dashboardError", "");
+  const pending = loadDashboard();
+  const token = dashboardToken;
+  try { await pending; }
+  catch (err) { if (token === dashboardToken) reportPanelError(err); }
+}
+function restoreView() {
+  const view = location.hash.slice(1);
+  switchView(Object.hasOwn(VIEW_META, view) ? view : "overview");
+}
+bindEvents();
+window.addEventListener("hashchange", restoreView);
+restoreView();
+refreshDashboard();
