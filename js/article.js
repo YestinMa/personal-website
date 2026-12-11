@@ -268,10 +268,13 @@ function initializeReadingFigures() {
       scale = scales[localStorage.getItem("article-picture:" + src)] || 1;
     } catch { /* 本地存储不可用时仍允许拖动。 */ }
     function initialSize() {
-      if (!img.naturalWidth || frame.style.width) return;
+      // 懒加载前使用静态尺寸预留同样的图幅，避免页内锚点随图片解码下移。
+      const width = img.naturalWidth || Number(img.getAttribute("width"));
+      const height = img.naturalHeight || Number(img.getAttribute("height"));
+      if (!width || !height || frame.style.width) return;
       const base = Number(figure.dataset.notionWidth);
       frame.style.width = base ? (base * scale) + "px" :
-        `min(${80 * scale}%, ${img.naturalWidth * scale}px, ${54 * scale * img.naturalWidth / img.naturalHeight}svh)`;
+        `min(${80 * scale}%, ${width * scale}px, ${54 * scale * width / height}svh)`;
     }
     img.addEventListener("load", initialSize, {once:true});
     initialSize();

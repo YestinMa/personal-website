@@ -41,3 +41,10 @@ build/
 *.tmp
 *.temp
 /content/assets/**/.sync-assets-*/
+
+# QA 截图与本地对照索引不随网站推送
+/qa/**/*.jpg
+/qa/**/*.jpeg
+/qa/**/*.png
+/qa/**/*.webp
+/qa/SCREENSHOTS.md

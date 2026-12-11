@@ -80,7 +80,7 @@ img { display: block; max-width: 100%; }
     line-height: .85;
     letter-spacing: .035em;
     white-space: nowrap;
-    transition: letter-spacing 260ms var(--ease), transform 260ms var(--ease);
+    transition: letter-spacing 260ms var(--ease), translate 260ms var(--ease), transform 260ms var(--ease);
     will-change: transform;
 }
 .display-name:hover { letter-spacing: .043em; }
@@ -113,6 +113,9 @@ img { display: block; max-width: 100%; }
 .reveal-3 { animation-delay: 260ms; }
 @keyframes reveal-up { to { opacity: 1; transform: translateY(0); } }
 
+/* 研究正文异步挂载前保留首屏，页脚不会在数据返回时从导航下方跳走。 */
+body > #root { min-height: calc(100svh - var(--site-header-height)); }
+
 .site-footer {
     margin: 0 var(--page-x);
     padding: 2rem 0 2.3rem;
@@ -129,6 +132,12 @@ img { display: block; max-width: 100%; }
 .site-footer p { margin: 0; }
 .footer-contact { display: flex; justify-content: center; gap: 1.4rem; align-items: center; }
 .footer-social { justify-self: end; }
+@media (min-width: 721px) {
+    body:has(.desktop-pet-root) .footer-social { margin-inline-end: max(0px, calc(11rem - var(--page-x))); }
+}
+/* 仅提升控件本身，周围仍可拖动桌宠。 */
+.site-footer a, .article-code-copy { position: relative; z-index: 41; }
+.article-content .picture-grip { z-index: 41; }
 
 .index-page { display: grid; min-height: 100svh; grid-template-rows: auto 1fr auto; }
 .editorial-main { --serif: Georgia, "Songti SC", SimSun, serif; font-family: var(--serif); font-weight: 400; line-height: 1.6; width: min(100%, 92rem); margin: 0 auto; padding: 6rem var(--page-x) 9rem; }
@@ -231,7 +240,8 @@ img { display: block; max-width: 100%; }
 .note-row:hover .chapter-cell { background-position: 70% 65%; }
 .chapter-cell:is(:hover, :focus-visible) { transform: translateY(-2px); outline: 2px solid var(--navy); outline-offset: 2px; }
 .chapter-tip {
-    position: fixed; z-index: 20; pointer-events: none; max-width: min(21rem, calc(100vw - 16px));
+    position: fixed; z-index: 42; pointer-events: none; max-width: min(21rem, calc(100vw - 16px));
+    overflow-wrap: anywhere; box-sizing: border-box;
     padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 5px;
     background: #fbfaf7; color: var(--ink); box-shadow: 0 4px 16px rgb(39 37 30 / 12%);
     font: 500 .8rem/1.45 var(--sans);
@@ -245,6 +255,13 @@ img { display: block; max-width: 100%; }
     .note-row .work-arrow { grid-column: 4; }
     .chapter-grid { grid-column: 2 / -1; grid-row: 2; margin-top: .25rem; }
     .chapter-grid:empty { display: none; }
+}
+@media (pointer: coarse) {
+    .chapter-grid { grid-template-columns: repeat(11, 24px); }
+    .chapter-cell { min-height: 28px; }
+}
+@media (pointer: coarse) and (max-width: 370px) {
+    .chapter-grid { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
     .chapter-cell { transition: none; }

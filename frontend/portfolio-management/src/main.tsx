@@ -1,4 +1,3 @@
-import "../../../js/site-navigation.js";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 import { ModelPlate } from "./ModelPlate";

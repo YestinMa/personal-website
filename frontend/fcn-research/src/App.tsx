@@ -52,10 +52,7 @@ export default function App() {
         ))}
       </main>
 
-      <footer className="site-footer" id="contact">
-        <p>© 2026 YUYAO MA</p>
-        <div><a href="mailto:yestinma@outlook.com">Email</a><a href="../work.html">Work</a><a href="../notes-blogs.html">Notes</a></div>
-      </footer>
+
     </div>
   );
 }
