@@ -3,6 +3,46 @@ function formatDate(value) {
   return String(value).slice(0, 10).replaceAll("-", ".");
 }
 
+function chapterGrid(chapters = []) {
+  const grid = document.createElement("span");
+  grid.className = "chapter-grid";
+  if (!chapters.length) {
+    grid.setAttribute("aria-hidden", "true");
+    return grid;
+  }
+  grid.setAttribute("role", "group");
+  grid.setAttribute("aria-label", "章节进度");
+  const tip = document.getElementById("chapter-tip");
+  for (const chapter of chapters) {
+    const cell = document.createElement("button");
+    cell.type = "button";
+    cell.className = "chapter-cell";
+    const status = ["Ready", "Draft"].includes(chapter.status) ? chapter.status : "Not ready";
+    cell.dataset.state = status;
+    cell.setAttribute("aria-label", chapter.title + " · " + status);
+    const hide = () => { if (tip.anchor === cell) { tip.hidden = true; tip.anchor = null; } };
+    const show = () => {
+      tip.querySelector("strong").textContent = chapter.title;
+      tip.querySelector("small").textContent = status;
+      tip.dataset.state = status;
+      tip.anchor = cell;
+      tip.hidden = false;
+      const rect = cell.getBoundingClientRect();
+      // 靠近屏幕边缘时向内收，避免长章名或首行提示被截断。
+      tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, rect.left + rect.width/2 - tip.offsetWidth/2)) + "px";
+      tip.style.top = (rect.top > tip.offsetHeight + 10 ? rect.top-tip.offsetHeight-8 : rect.bottom+8) + "px";
+    };
+    cell.addEventListener("pointerenter", show);
+    cell.addEventListener("pointerleave", hide);
+    cell.addEventListener("focus", show);
+    cell.addEventListener("blur", hide);
+    cell.addEventListener("click", show);
+    cell.addEventListener("keydown", event => { if (event.key === "Escape") hide(); });
+    grid.append(cell);
+  }
+  return grid;
+}
+
 function renderList(listId, items) {
   const list = document.getElementById(listId);
   if (!list) return;
@@ -22,6 +62,15 @@ function renderList(listId, items) {
     arrow.className = "work-arrow";
     arrow.setAttribute("aria-hidden", "true");
     arrow.textContent = "↗";
+    if (listId === "notes-list") {
+      const row = document.createElement("div");
+      row.className = "work-row note-row reveal";
+      row.style.animationDelay = link.style.animationDelay;
+      link.className = "note-title";
+      link.append(title);
+      row.append(link, chapterGrid(item.chapters), tag, arrow);
+      return row;
+    }
     link.append(title, tag, arrow);
     return link;
   }));
@@ -49,4 +98,11 @@ async function loadContentIndex() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", loadContentIndex);
+document.addEventListener("DOMContentLoaded", () => {
+  const tip = document.getElementById("chapter-tip");
+  const dismiss = () => { tip.hidden = true; tip.anchor = null; };
+  window.addEventListener("scroll", dismiss, {passive:true});
+  window.addEventListener("resize", dismiss);
+  document.addEventListener("pointerdown", e => { if (!e.target.closest(".chapter-cell")) dismiss(); });
+  loadContentIndex();
+});

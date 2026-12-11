@@ -2,14 +2,17 @@
 title: "Python程序设计与数据科学"
 slug: "python程序设计与数据科学"
 date: "2024-11-10"
-lastEditedTime: "2026-11-30T09:32:00.000Z"
-renderVersion: "12"
+lastEditedTime: "2026-12-11T05:22:00.000Z"
+renderVersion: "13"
 layoutRevision: ""
+chapterRevision: "[[\"433db726-82a8-81de-ad41-dc20baff4a21\",\"一、程序设计基础篇\",\"2026-12-11T05:21:00.000Z\",\"Ready\"],[\"433db726-82a8-8138-9058-eae8fa4004ac\",\"二、数据结构篇\",\"2026-12-11T05:22:00.000Z\",\"Ready\"],[\"433db726-82a8-81b1-959c-d5d6fd2ea19a\",\"三、算法篇\",\"2026-12-11T05:22:00.000Z\",\"Ready\"],[\"433db726-82a8-811e-99a4-d106f26db5ef\",\"四、数据分析篇（上）\",\"2026-12-11T05:22:00.000Z\",\"Draft\"],[\"433db726-82a8-81c9-8be9-f55996b58d6a\",\"五、数据分析篇（下）\",\"2026-12-11T05:22:00.000Z\",\"Draft\"],[\"433db726-82a8-81f1-8d24-c2e8a81edb81\",\"六、数值计算与统计推断\",\"2026-12-11T05:22:00.000Z\",\"Draft\"],[\"433db726-82a8-81d2-918f-dbeb5c015afd\",\"七、机器学习篇\",\"2026-12-11T05:22:00.000Z\",\"Draft\"],[\"433db726-82a8-8111-bf7b-d651469474c0\",\"八、深度学习篇\",\"2026-12-11T05:22:00.000Z\",\"Draft\"],[\"433db726-82a8-8124-a69e-db3020fb5533\",\"九、数据库篇\",\"2026-12-11T05:22:00.000Z\",\"Draft\"],[\"433db726-82a8-811c-bd10-ecd744c6cae7\",\"十、WEB与爬虫篇\",\"2026-12-11T03:32:00.000Z\",\"Not ready\"],[\"433db726-82a8-81b1-84c8-ec51fc735e43\",\"十一、项目架构篇\",\"2026-12-11T03:32:00.000Z\",\"Not ready\"]]"
 category: "study"
 tags: ["coding","study"]
 status: "Published"
 notionPageId: "424db726-82a8-81a5-92ee-e6cf7c07980d"
 ---
+
+<!-- note-chapter:1 -->
 
 ## 一、程序设计基础篇
 
@@ -468,7 +471,51 @@ sum(x**2 for x in range(1,100))
 
 `itertools\.groupby(iterable, key)`
 
+- 根据每一独一的key，生成`(key,sub\-iterator)`元组
+- 用法：`for key, sub in itertools\.groupby(iterable, key):`
+- `groupby()` 只对**相邻的元素**按 `key` 分组。如果希望按同一个键合并分组，先用 `sorted()` 按同一个键排序。
+```python
+import itertools
+
+students_scores = [
+    ('Alice', 85),
+    ('Bob', 92),
+    ('Charlie', 85),
+    ('David', 90),
+    ('Eva', 92),
+    ('Frank', 75),
+    ('Grace', 90),
+]
+scores = lambda x : x[1] #对列表中每一个元素（元组），取出第二个即分数
+sorted_students = sorted(students_scores, key = scores) #先排序
+for score, group in itertools.groupby(sorted_students, scores):
+    print(score, list(group))
+
+#如果希望按照ABC进行分组，可以先：
+def grade_key(x):
+    if x[1] >= 90:
+        return 'A'
+    elif x[1] >= 80:
+        return 'B'
+    else:
+        return 'C'
+#之后将函数改为grade_key就可以了
+#注：如果希望永久储存，可以使用list.append()方法
+```
+
 `itertools\.product` 其实就是一个高效生成“笛卡尔积”的工具，相当于多层嵌套 for 循环的懒加载版。
+
+```python
+from itertools import product
+
+for p in product([1, 2], ['a', 'b']):
+    print(p)
+
+(1, 'a')
+(1, 'b')
+(2, 'a')
+(2, 'b')
+```
 
 #### （19）random模块
 
@@ -1266,6 +1313,8 @@ CLI 是程序的入口，argparse 是入口参数的解析器，调度器是自�
 
 ---
 
+<!-- note-chapter:2 -->
+
 ## 二、数据结构篇
 
 ### 2\.1 线性结构
@@ -1656,7 +1705,7 @@ assert xs.remove(2) and list(xs) == [1, 3]
 
 $$h(s)=\left(\sum_{i=0}^{k-1}s_i p^{k-1-i}\right)\bmod m$$
 
-**与文件摘要的区别。** 哈希表关心键在槽位间的分布；下面的 MD5 示例则为字节串计算固定的 128 位摘要。MD5 可以检测非恶意的数据变化，但摘要相同不能证明文件相同，也不应将它用于安全签名。
+**与文件摘要的区别。** 哈希表关心键在槽位间的分布；下面的 MD5 示例则为字节串计算固定的 128 位摘要。MD5 可以检测非恶意的数据变化。
 
 ```python
 import hashlib
@@ -1693,17 +1742,11 @@ CPython 的 `dict` 用开放寻址存储键值对。查询 `d\[key\]` 时，先�
 - **二叉树：**每个节点至多有两个子节点，且区分左、右位置。只有左孩子和只有右孩子是两种不同的结构。
 #### （2）树的遍历
 
-前序遍历
+**前序遍历**：在前序遍历中，先访问根节点，然后递归地前序遍历左子树，最后递归地前序遍历右子树。
 
-在前序遍历中，先访问根节点，然后递归地前序遍历左子树，最后递归地前序遍历右子树。
+**中序遍历**：在中序遍历中，先递归地中序遍历左子树，然后访问根节点，最后递归地中序遍历右子树。
 
-中序遍历
-
-在中序遍历中，先递归地中序遍历左子树，然后访问根节点，最后递归地中序遍历右子树。
-
-后序遍历
-
-在后序遍历中，我们先递归地后序遍历访问左子树和右子树，最后访问根节点
+**后序遍历**：在后序遍历中，我们先递归地后序遍历访问左子树和右子树，最后访问根节点
 
 ```python
 def preorder(tree):
@@ -2052,6 +2095,8 @@ class Graph:
     def __iter__(self):
         return iter(self.vertList.values())
 ```
+
+<!-- note-chapter:3 -->
 
 ## 三、算法篇
 
@@ -3267,15 +3312,18 @@ def prim(graph, start):
 
 ---
 
+<!-- note-chapter:4 -->
+
 ## 四、数据分析篇（上）
 
-### NumPy库、数组与向量化计算
+### 4\.1 NumPy库、数组与向量化计算
 
-#### 多维数组对象ndarray
+#### （1）多维数组对象ndarray
 
-#### ndarray的生成
+**① ndarray的生成**
 
-- 可以使用`np\.array()` 生成。
+可以使用`np\.array()` 生成。
+
 ```python
 data1 = [1,2,3,4]
 arr1 = np.array(data1)
@@ -3298,21 +3346,24 @@ arr_ones2 = np.zeros_like(arr2) #创建一个形状和arr2相同的全0数组
 ```
 
 - `np\.arange` 是Python内建函数range的数组版
-#### ndarray的数据类型
+
+**② ndarray的数据类型**
 
 - dtype 是 NumPy 中用来**描述数组中元素类型的对象**，表示数据的类型（data type）。当你创建NumPy数组时，**dtype决定了数组中每个元素的存储类型，以及它们在内存中的表示方式**。
 - dtype类型为数据类型 跟一个**表示元素位数的数字**，例如int32。
 - 当需要在内存或硬盘上做深入的存取操作时，才需要了解dtype。
-#### dtype的类型转化
 
-- `arr\.astype()` 方法（astype方法**总会生成一个新的数组**）
+**③ dtype的类型转化**
+
+`arr\.astype()` 方法（astype方法**总会生成一个新的数组**）
+
 ```python
 arr_string = np.array([3.7,-1.2,5.6,4.7],dtype = str)
 #在生成数组的时候，用dtype=进行指定（这里书上给的是dtype = np.string，区别在哪里？）
 arr_float = arr_string.astype(float)
 ```
 
-#### numpy数组算数（向量化）
+**④ numpy数组算数（向量化）**
 
 - 向量化指可以**批量对数组进行操作**，而不用使用for循环
 - 支持**加减乘除幂**等标量计算
@@ -3485,7 +3536,7 @@ archive['a'] #从字典中取出key为a的array
 - 用`np\.savez\_compressed()` 将数据存入已经压缩的文件。
 #### 线性代数
 
-略，见书P116
+见【第五章：科学计算与统计建模】
 
 #### 伪随机数生成
 
@@ -3545,7 +3596,7 @@ hit = crossed.any(axis=1)
 first_crossing_step = int(crossed[hit].argmax(axis=1).min() + 1) if hit.any() else None
 ```
 
-### Pandas库
+### 4\.2 Pandas库
 
 #### Series对象
 
@@ -3767,7 +3818,7 @@ frame3.rank(axis = 0, ascending = False, method = 'first')
 
 本节待补。
 
-### 数据载入、存储与文件
+### 4\.3 数据载入、存储与文件
 
 #### pandas显示设置
 
@@ -3907,7 +3958,7 @@ with open('output.json', 'w') as file:
 
 本节待补。
 
-### 数据清洗与准备
+### 4\.4 数据清洗与准备
 
 #### 缺失值
 
@@ -4233,9 +4284,11 @@ data.str.contains('gmail') #返回（True， False， NaN）
 matches = data.str.match(r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}')
 ```
 
+<!-- note-chapter:5 -->
+
 ## 五、数据分析篇（下）
 
-### Matplotlib与可视化
+### 5\.1 Matplotlib与可视化
 
 #### matplotlib API入门
 
@@ -4513,7 +4566,7 @@ plt.ylabel('Density')
 plt.show()
 ```
 
-### 时间序列
+### 5\.2 时间序列
 
 #### 日期和时间数据的类型
 
@@ -4787,19 +4840,21 @@ corr = returns.rolling(125, min_periods=100).corr(spx_rets)
 
 （这个暂时用不到，先放下）
 
-### 数据连接与透视
+### 5\.3 数据连接与透视
 
-#### 分层索引 hierarchical indexing
+**数据连接（Join）**与**数据透视（Pivot）**是数据处理中两类常见的操作，分别用于整合不同的数据表和转换数据的组织结构。在 SQL、Pandas、Excel 中都非常常见。
 
-- 分层索引指的是在一个轴上拥有两个及以上的索引
-```python
-data = pd.Series(np.random.randn(9), index=[['a','a','a','b','b','b','c','c','c'],[1,2,3,1,3,1,2,2,3]])
-data.index # MutiIndex类型
-```
+#### **（1）分层索引 hierarchical indexing**
 
-![](../content/assets/notes/python程序设计与数据科学/image-89.png)
+分层索引指的是在一个轴上拥有两个及以上的索引。Pandas的MultiIndex 类型使用多层标签组织数据，适合面板、分组结果与多级列。
 
-![](../content/assets/notes/python程序设计与数据科学/image-90.png)
+常用语法：
+
+- 设置多重索引：`df\.set\_index(\["date", "code"\])` 
+- 按层取截面：`df\.xs(value, level="date")`
+- 交换索引层级：`df\.swaplevel()`
+- 将多层索引“解开”成为单索引：`df\.reset\_index()`
+多层索引结构的索引和切片
 
 ```python
 data.loc['b'] # 进行部分索引
@@ -4808,14 +4863,16 @@ data.loc[['b','a']]
 data.loc[:,[1,2]] # 在内层中进行选取
 ```
 
-- 利用`stack` 和`unstack` 在多层索引Series和DataFrame之间进行转换
+利用`stack` 和`unstack` 在多层索引Series和DataFrame之间进行转换
+
 ```python
 data_unstack = data.unstack()
 data_or = data_stack()
 # 注意，不能存在重复索引，否则会报错
 ```
 
-- 对于DataFrame来说，每条轴都可以有分层索引
+对于DataFrame来说，每条轴都可以有分层索引
+
 ```python
 frame = pd.DataFrame(np.arange(12).reshape((4,3)), index=[
     ['a','a','b','b'],
@@ -4830,9 +4887,10 @@ frame.index.names = ['state','color']
 # 传入多层索引要使用**分层列表**的结构
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-91.png)
+![](../content/assets/notes/python程序设计与数据科学/image-89.png)
 
-- 单独创建MultiIndex并复用
+单独创建MultiIndex并复用
+
 ```python
 columns1 = ['WW','GG','GG']
 columns2 = ['aa','bb','cc']
@@ -4840,33 +4898,11 @@ columns2 = ['aa','bb','cc']
 pd.MultiIndex.from_arrays([columns1, columns2])
 ```
 
-#### 索引交换
+![](../content/assets/notes/python程序设计与数据科学/image-90.png)
 
-- 调整某条轴上各级别的顺序：
-```python
-frame.swaplevel(0,1)
-# 或
-frame.swaplevel('key1','key2')
-```
+#### （2）数据集合并
 
-- swaplevel常与sort\_index连用：
-```python
-frame.swaplevel(0,1).sort_index(level=0)
-```
-
-![](../content/assets/notes/python程序设计与数据科学/image-92.png)
-
-#### 列与索引的转化
-
-- 用set\_index()将DataFrame的列转化为索引，用reset\_index将索引还原到列中：
-```python
-frame2 = frame.set_index(['a','b'], drop=True)
-frame2.reset_index()
-```
-
-#### 数据集合并
-
-#### merge操作（数据库风格）
+**① merge操作（数据库风格）**
 
 ```python
 df1 = pd.DataFrame({ 'A': ['A0', 'A1', 'A2', 'A3'],
@@ -4881,7 +4917,7 @@ result = pd.merge(df1, df2, on='key')
 
 - on参数用于指定连接键
 - how参数用于指定连接方式
-![](../content/assets/notes/python程序设计与数据科学/image-93.png)
+![](../content/assets/notes/python程序设计与数据科学/image-91.png)
 
 - 如果左表和右表的**key列列名不同**，可以这样操作：
 ```python
@@ -4891,7 +4927,7 @@ result = pd.merge(df1, df2, left_on='key_of_df1', right_on='key_of_df2')
 - 多对多合并：例如df1中key有两个K0，df2中key有三个K0，合并后的key有六个K0
 - 多键合并（略）
 - 在进行列列连接时，原有的DataFrame索引会被丢弃
-- 传入left\_index=True或right\_index=True来实现按索引合并
+- 传入`left\_index=True`或`right\_index=True`来实现按索引合并
 #### concat操作
 
 - 与merge不同， concat是基于索引（标签）进行拼接的，没有了key的参与
@@ -4904,9 +4940,9 @@ res = pd.concat([s1,s2,s3], axis=0)
 res2 = pd.concat([s1,s2,s3], axis=1)
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-94.png)
+![](../content/assets/notes/python程序设计与数据科学/image-92.png)
 
-![](../content/assets/notes/python程序设计与数据科学/image-95.png)
+![](../content/assets/notes/python程序设计与数据科学/image-93.png)
 
 - 当**拼接的方向存在重复索引**时，可以指定join=或join\_axes=指定参与的索引
 - 可以指定 `keys` 来区分参与连接的片段。
@@ -4920,42 +4956,488 @@ res = pd.concat({'A':s1,
                  'C':s3},
                  axis=1)
 ```
+![](../content/assets/notes/python程序设计与数据科学/image-94.png)
+
+![](../content/assets/notes/python程序设计与数据科学/image-95.png)
+
+- `ignore\_index = True`用于不保留连接轴上的索引，产生一组新的索引
+**② combine\_first方法**
+
+`df\.combine\_first(other)`，用other中对应的数据填充df
+
+**③ np\.concatenate方法**
+
+数组拼接的方法，要注意拼接的方向必须具有相同的形状
+
+#### （3）长宽表转换 pivot、melt
+
+#### （4）时间近邻连接 merge\_asof
+
+### 5\.4 数据聚合与分组
+
+#### （1）分组运算 Groupby
+
+分组运算（GroupBy）是指按照指定字段将数据划分为若干组，分别对各组进行计算，再将结果合并的过程，又称 Split\-Apply\-Combine。
 
 ![](../content/assets/notes/python程序设计与数据科学/image-96.png)
 
+基本语法：`df\.groupby(by, as\_index=True, sort=True, dropna=True)`
+
+- `by` 分组依据，可以为列名，也可以为列表
+- `as\_index`  聚合时是否将分组字段作为结果索引
+- `sort`  是否对分组键排序
+- `dropna` 是否忽略分组键为缺失值的记录
+
+需要注意，`groupby()` 本身并不返回计算后的 DataFrame，而是返回一个 `GroupBy` 对象，需要进一步指定计算方法。
+
+#### （2）常用分组计算函数
+
+分组运算主要包括三类：**聚合（Aggregation）、转换（Transformation）和过滤（Filtration）。**
+
 ![](../content/assets/notes/python程序设计与数据科学/image-97.png)
 
-- ignore\_index = True用于不保留连接轴上的索引，产生一组新的索引
-#### combine\_first方法
+**① 聚合运算 Aggregation**
 
-- DataFrame\.combine\_first(other)，用other中对应的数据填充df1
-#### np\.concatenate方法
+常用的聚合统计函数：`sum`; `mean`; `median`; `max`; `min`; `std`; `var`; `count`; `size`(组内记录总数); `nunique`(不同值的数量); `quantile`; `first`; `last`\.
 
-- 数组拼接的方法，要注意拼接的方向必须具有相同的形状
-#### 重塑与轴向旋转
+通用聚合方法：`agg()` ，可以同时指定多个聚合函数，也可以对不同字段执行不同的聚合操作。（**更推荐命名聚合**）例如：
 
-- df\.pivot()
-- df\.pivot\_table()
-pivot\_table方法允许有重复索引，可以通过指定`aggfunc=` 参数指定聚合方式
+```python
+df.groupby("industry", as_index=False).agg(
+    mean_ret=("ret", "mean"),
+    std_ret=("ret", "std"),
+    total_mv=("mv", "sum")
+)
+```
 
-- df\.melt()
-### 数据聚合与分组
+**② 转换运算：Transformation**
 
-主要是groupby方法
+`transform()` 对各组执行计算，并将结果映射回原始数据，保持原有行数和索引不变。支持自定义函数。
 
-### 科学计算与统计学习
+还有一些常用的组内逐行运算方法，可以直接通过 GroupBy 对象调用：`rank; shift; diff; pct\_change; cumsum; cumprod; cumcount; cummax; cummin`等
 
-学习SciPy、statsmodels库，待补充
+一个常用的案例：对股票因子标准化:
 
-## 六、机器学习篇
+```python
+df.groupby(["date", "industry"])["factor"].transform(
+    lambda x: (x - x.mean()) / x.std()
+)
+```
+
+**③ 过滤运算：Filtration**
+
+`filter()` 根据**自定义条件**判断是否保留整个分组，传入的函数应当返回一个布尔值。
+
+```python
+# 保留平均收益率大于2的行业
+df.groupby("industry").filter(lambda x: x["ret"].mean() > 2)
+
+# 注意和普通布尔索引的区别：
+# 筛选收益率大于 2 的股票
+df[df["ret"] > 2]
+```
+
+#### （3）更通用的方法：apply
+
+更灵活的方法，将自定义函数分别应用于各组，并根据函数的返回值自动合并计算结果。
+
+```python
+# 返回标量
+def weighted_ret(group):
+    return (group["ret"] * group["mv"]).sum() / group["mv"].sum()
+df.groupby("industry")[["ret", "mv"]].apply(weighted_ret)
+
+# 返回Series
+def statistics(group):
+    return pd.Series({
+        "mean_ret": group["ret"].mean(),
+        "weighted_ret": weighted_ret(group),
+        "win_rate": (group["ret"] > 0).mean()
+    })
+df.groupby("industry")[["ret", "mv"]].apply(statistics)
+
+# 返回DataFrame
+df.groupby("industry", group_keys=False)[["stock", "ret", "mv"]].apply(
+    lambda x: x.nlargest(1, "ret")
+) # group_keys=False 用于避免在拼接这类结果时，将分组键额外加入结果索引。
+```
+
+提示：**实际编程中，应优先使用 Pandas 内置的分组计算方法，其次使用 **`agg()`** 和 **`transform()`**，最后考虑 **`apply()`**。** `apply()` 虽然灵活，但执行自定义 Python 函数通常具有更高的计算开销，在处理大规模数据时尤其需要注意。
+
+---
+
+<!-- note-chapter:6 -->
+
+## 六、数值计算与统计推断
+
+### 6\.1 数值算法
+
+数值算法（Numerical Algorithm）是指通过有限次算术运算，求解或近似求解数学问题的算法。当数学问题不存在解析解，或解析解的计算成本较高时，通常采用数值方法。
+
+#### （1）**线性代数**常用矩阵运算
+
+Numpy内置了`linalg`模块实现矩阵运算，非常方便：
+
+```python
+import numpy as np
+from scipy import linalg
+```
+
+| 函数 | 功能 |
+| --- | --- |
+| `det(A)` | 行列式 |
+| `inv(A)` | 逆矩阵 |
+| `pinv(A)` | Moore\-Penrose 伪逆 |
+| `norm(A)` | 向量或矩阵范数 |
+| `trace(A)` | 矩阵的迹（NumPy） |
+| `matrix\_rank(A)` | 矩阵的秩（NumPy） |
+| `cond(A)` | 矩阵条件数（NumPy） |
+
+对于线性方程组Ax = b, 当A非奇异时，我们可以使用 `solve(A, b)` 求解：
+
+```python
+A = np.array([[2, 1], [1, 3]])
+b = np.array([5, 5])
+x = linalg.solve(A, b)
+# array([2., 1.])
+
+# 通常不写linalg.inv(A) @ b, 即使A非奇异 
+```
+
+**矩阵分解（Matrix Decomposition）**是指将矩阵表示为若干具有特定性质的矩阵的乘积，以简化后续计算。
+
+| 分解方法 | 函数 | 数学形式 | 典型用途 |
+| --- | --- | --- | --- |
+| 特征分解 | `eig()` | \(A=V\Lambda V^{-1}\) | 特征值分析 |
+| 对称矩阵特征分解 | `eigh()` | \(A=Q\Lambda Q^\top\) | PCA、协方差分析 |
+| 奇异值分解 | `svd()` | \(A=U\Sigma V^\top\) | 降维、低秩近似 |
+| QR 分解 | `qr()` | \(A=QR\) | 最小二乘求解 |
+| LU 分解 | `lu()` | \(A=PLU\) | 线性方程组求解 |
+| Cholesky 分解 | `cholesky()` | \(A=LL^\top\) | 正定矩阵计算 |
+
+```python
+eigenvalues, eigenvectors = linalg.eig(A) # 特征分解
+U, s, Vh = linalg.svd(A) # 奇异值分解
+Q, R = linalg.qr(A) # QR 分解
+L = linalg.cholesky(A, lower=True) # Cholesky 分解（下三角形式）
+```
+
+#### （2）数值插值
+
+数值插值是指根据一组已知离散数据点，构造满足这些观测值的函数，从而估计观测点之间的未知数值。常用方法有：**线性插值、三次样条插值、PCHIP 插值等**。
+
+一个常用的场景是：**国债收益率曲线的插值**
+
+```python
+from scipy.interpolate import CubicSpline, PchipInterpolator
+
+x = np.array([1, 2, 5, 10]) # 期限
+y = np.array([1.2, 1.3, 1.6, 1.8]) # 收益率
+
+np.interp(3, x, y) # 线性插值
+
+cs = CubicSpline(x, y) # 三次样条插值
+cs(3)
+
+pchip = PchipInterpolator(x, y) # PCHIP 插值
+pchip(3)
+
+# CubicSpline对象也可以调用其导数、定积分：cs(3, nu=1)、cs.integrate(2, 5)
+```
+
+![](../content/assets/notes/python程序设计与数据科学/image-98.png)
+
+**样条插值的过冲（Overshoot）**：插值曲线在两个相邻节点之间超出了节点值所限定的范围，产生了额外的峰值或谷值。这是因为：样条插值要满足一阶、二阶导数连续，曲线可能在节点之间继续沿原有趋势运动，随后再折返回来，从而产生过冲。
+
+**插值与外推（Extrapolation）：**插值估计已知数据范围以内的数值，外推则估计已知数据范围以外的数值。外推结果通常具有更大的不确定性。
+
+#### （3）数值积分
+
+数值积分主要有两种计算场景，一种是已知函数的表达式，一种是已知一些离散的点。
+
+```python
+from scipy.integrate import quad
+
+value, error = quad(lambda x: x**2, 0, 2) # quad()返回积分结果和估计的绝对误差。
+quad(lambda x: np.exp(-x), 0, np.inf) # 也可以计算无穷区间的反常积分
+```
+
+离散数据积分采用**梯形积分法（Trapezoidal Rule）**将相邻数据点之间的面积近似为梯形面积： \(\int_a^b f(x)\,dx\approx
+\sum_{i=1}^{n-1}
+\frac{y_i+y_{i+1}}{2}(x_{i+1}-x_i)\)
+
+```python
+from scipy.integrate import trapezoid, simpson
+
+x = np.linspace(0, 2, 101)
+y = x**2
+
+trapezoid(y, x=x)
+simpson(y, x=x) # Simpson 积分法则使用分段二次多项式近似被积函数。
+```
+
+#### （4）数值求根
+
+数值求根是指利用迭代算法，寻找使函数值f(x)等于零的未知变量。
+
+| 算法 | 函数 | 特点 |
+| --- | --- | --- |
+| 二分法 | `bisect()` | 收敛稳定，需要变号区间 |
+| Newton 法 | `newton()` | 局部收敛快，需要导数 |
+| 割线法 | `newton()` | 使用割线近似导数 |
+| Brent 法 | `brentq()` | 兼顾收敛速度与稳定性 |
+| 一元方程求根 | `root\_scalar()` | 统一求根接口 |
+| 多元方程组求根 | `root()` | 求解非线性方程组 |
+
+```python
+from scipy.optimize import brentq
+
+# 求解IRR
+cashflows = np.array([-10000, 6000, 7200])
+def npv(r):
+    t = np.arange(len(cashflows))
+    return np.sum(cashflows / (1 + r)**t)
+irr = brentq(npv, 0, 1)
+print(f"IRR = {irr:.2%}")
+
+>> IRR = 20.00%
+```
+
+#### （5）优化问题
+
+优化是指在给定目标函数及约束条件的情况下，寻找使目标函数取得最优值的决策变量。**通常是以最小化的形式。**更多细节请移步【最优化方法】。基本形式如下：
+
+$$\begin{aligned}
+\min_x\quad &f(x)\\
+\text{s.t.}\quad &g_i(x)\geq 0\\
+&h_j(x)=0
+\end{aligned}$$
+
+通用优化方法`scipy\.optimize\.minimize()` :
+
+```python
+from scipy.optimize import minimize
+result = minimize(
+    fun,          # 目标函数
+    x0,           # 决策变量初始值
+    method=None,  # 优化算法
+    jac=None,     # 目标函数梯度
+    bounds=None,  # 上下界
+    constraints=()# 约束
+)
+```
+
+**案例一： 构建一个做多、满仓的最小方差投资组合：**
+
+```python
+cov = np.array([[0.04, 0.01],
+                [0.01, 0.09]])
+
+def objective(w):
+    return w.T @ cov @ w
+
+result = minimize(
+    fun=objective,
+    x0=np.array([0.5, 0.5]),
+    method="SLSQP", # 序列最小二乘二次规划
+    bounds=[(0, 1), (0, 1)],
+    constraints={
+        "type": "eq",
+        "fun": lambda w: w.sum() - 1}
+) # 返回的是一个OptimizeResult对象，result.x获取最优决策变量值
+```
+
+**案例二： 极大似然估计MLE**
+
+假设获得了一组样本数据，假定其服从正态分布： \(X\sim N(\mu,\sigma^2)\)。希望估计总体均值与标准差，使对数似然函数最大化。由于 `minimize()` 执行最小化，因此构造负对数似然函数：
+
+$$\min_{\mu,\sigma}
+-\sum_{i=1}^{n}\ln f(x_i;\mu,\sigma)$$
+
+```python
+ np.array([2.1, 3.5, 4.2, 5.1, 6.3])
+
+def objective(params):
+    mu, sigma = params
+    return -norm.logpdf(data, loc=mu, scale=sigma).sum()
+
+result = minimize(
+    objective,
+    x0=[0, 1],
+    method="L-BFGS-B", # 
+    bounds=[(None, None), (1e-8, None)]
+)
+mu, sigma = result.x
+```
+
+- 使用 `minimize()` 时，最重要的是将实际问题抽象为四个要素: 决策变量、目标函数、变量初始值与可行域。至于选择 BFGS、SLSQP 还是其他算法，则是完成数学建模之后需要考虑的问题。**优化建模能力比调用优化算法的能力更加重要。**
+- 一般而言，标准凸优化问题优先考虑 **CVXPY库**，通用非线性或非凸优化问题则优先考虑 `scipy\.optimize`。CVXPY 是 Python 中专门用于凸优化的数学建模库。
+### 6\.2 概率分布
+
+概率分布用于描述随机变量可能的取值及其对应的概率规律。根据随机变量取值的性质，可以将概率分布分为**离散型概率分布**和**连续型概率分布**。Python 中，概率分布相关的计算主要通过 `scipy\.stats` 实现，包括概率计算、分位数计算、随机采样和分布参数估计等。
 
 【待补充】
 
-## 七、神经网络篇
+### 6\.3 参数估计和假设检验
+
+参数估计是指根据观测样本，利用一定的统计方法推断总体分布或统计模型中未知参数的过程。
+
+**95% 置信区间的统计含义：** 如果不断重复抽样，并采用相同的方法构造置信区间，那么长期来看，约有 95% 的区间能够覆盖真实总体参数。
+
+矩估计MM，极大似然估计MLE，广义矩估计GMM，标准误估计，置信区间，Bootstrap。
+
+假设检验是指根据样本数据，利用统计量及其抽样分布，判断是否存在足够的统计证据拒绝某个总体假设的方法。Python 中的假设检验主要通过 `scipy\.stats` 实现，部分高级统计检验则由 `statsmodels` 提供。
+
+![](../content/assets/notes/python程序设计与数据科学/image-99.png)
 
 【待补充】
 
-### 深度前馈网络 (多层感知机)
+### 6\.4 最小二乘法 OLS
+
+#### （1）用Python实现最小二乘法 OLS
+
+Python 中常用的统计建模库是 **Statsmodels**。
+
+多元线性回归模型（矩阵形式）为 \(\boldsymbol  y=X\boldsymbol\beta+\boldsymbol\varepsilon\), 当X列满秩时，其解析解为：
+
+$$
+\hat{\boldsymbol\beta}=(X^\top X)^{-1}X^\top\boldsymbol y
+
+$$
+
+使用sm\.OLS进行回归建模：
+
+```python
+X = df[["hours", "attendance"]]
+X = sm.add_constant(X)
+y = df["score"]
+model = sm.OLS(y, X, missing="raise") 
+result = model.fit()
+
+print(result.summary())
+```
+
+- `sm\.OLS()` 默认不会自动添加截距项，需要使用 `sm\.add\_constant()`；而 `smf\.ols()` 默认包含截距项。（smf为公式接口，具体请查看文档，这里不做讲解）
+- Statsmodels将模型设定与参数估计结果分别封装为 `model` 和 `result` 对象。例如：
+  - `result\.params` 回归系数；
+  - `result\.bse` 标准误；
+  - `result\.tvalues` 和`result\.pvalues` 分别为t值和p值；
+  - `result\.rsquared` 和`result\.rsquared\_adj` 分别为判定系数和调整后判定系数。
+  - `result\.resid` 和`result\.fittedvalues` 为回归残差和样本内拟合值
+- `model\.predict()` 用于根据估计结果生成点预测，`get\_prediction()` 则可以进一步获得区间估计。
+#### （2）稳健标准误
+
+经典 OLS 的标准误计算假设误差项同方差且互不相关。当误差存在异方差或自相关时，传统标准误可能失效，从而影响假设检验和区间估计。Statsmodels 可以通过 `cov\_type` 指定参数协方差矩阵的估计方法。
+
+```python
+# 异方差稳健标准误
+result = sm.OLS(y, X).fit(cov_type="HC3")
+
+# Newey-West HAC 标准误（数据应按时间排序）
+result = sm.OLS(y, X).fit(
+    cov_type="HAC",
+    cov_kwds={"maxlags": 5}
+)
+
+# 聚类稳健标准误（groups 为聚类标签）
+result = sm.OLS(y, X).fit(
+    cov_type="cluster",
+    cov_kwds={"groups": groups}
+)
+```
+
+**调整标准误计算方式不会改变 OLS 回归系数，但会改变标准误、t 统计量、p 值和置信区间。** 稳健标准误也无法解决内生性等导致系数估计不一致的问题。对于金融时间序列，HAC 标准误尤其常用。
+
+#### （3）回归诊断
+
+回归诊断是指对回归模型的误差结构、变量关系及模型设定进行检查，以判断模型是否存在潜在问题。常见的回归诊断方法如下：
+
+| 诊断对象 | 检验方法 | 函数 |
+| --- | --- | --- |
+| 异方差 | Breusch–Pagan | `het\_breuschpagan()` |
+| 异方差 | White | `het\_white()` |
+| 自相关 | Durbin–Watson | `durbin\_watson()` |
+| 自相关 | Ljung–Box | `acorr\_ljungbox()` |
+| 自相关 | Breusch–Godfrey | `acorr\_breusch\_godfrey()` |
+| 正态性 | Jarque–Bera | `jarque\_bera()` |
+| 多重共线性 | VIF | `variance\_inflation\_factor()` |
+| 模型设定 | Ramsey RESET | `linear\_reset()` |
+
+#### （4）**加权最小二乘法 WLS 与广义最小二乘法 GLS**
+
+OLS、WLS、GLS 均属于线性回归模型的估计方法，其区别主要在于对误差协方差结构的处理。 设： \(y=X\beta+\varepsilon,\qquad
+\operatorname{Var}(\varepsilon\mid X)=\Omega\)，三种线性回归模型的协方差结构如下：
+
+![](../content/assets/notes/python程序设计与数据科学/image-100.png)
+
+### 6\.5 时间序列模型
+
+<!-- note-chapter:7 -->
+
+## 七、机器学习篇
+
+机器学习（Machine Learning，ML）是通过数据学习规律，并利用所学习的规律进行预测、分类或决策的一类方法。其发展可以追溯至20世纪60年代，演进过程主要体现为学习能力、模型复杂度、数据规模与计算能力的不断提升。
+
+有些模型虽然历史悠久，但是现在仍然展现出非常强大的生命力，例如：PCA、线性回归模型等。一个两百多年前诞生的 OLS，在实际量化研究中完全有可能打败一个训练了数小时的 Transformer。模型的年代和复杂程度，从来都不是衡量其有效性的标准。
+
+因此，在学习机器学习的过程中，应当重视模型的数学原理、基本假设与适用边界，而非停留在算法调用与参数调优层面。在实际研究中，应从简单模型出发，重视数据质量与样本外泛化能力，通过严谨的实证检验判断复杂模型是否真正带来了增量价值。
+
+**学习机器学习的目的，在于掌握解决问题的方法，而非掌握尽可能多的模型。** 一个成熟的研究者，既需要具备使用复杂模型的能力，也需要具备选择简单模型的判断力。
+
+> 
+
+Entities should not be multiplied beyond necessity\. (奥卡姆剃刀法则)
+
+### 7\.1 机器学习基础
+
+（1）基础概念
+
+对于典型的**监督学习**问题，给定包含\(n\)个样本的数据集： \(\mathcal D=\{(\boldsymbol x_i,y_i)\}_{i=1}^{n}\)。机器学习的目标是学习一个映射函数： \(\hat y=f(\boldsymbol x;\boldsymbol\theta)\)。其中， \(\boldsymbol x\)为输入特征， \(y\)为真实目标值， \(\hat y\) 为预测值， \(\boldsymbol\theta\) 为模型参数。机器学习中有以下概念：
+
+| 基本概念 | 英文 | 含义 |
+| --- | --- | --- |
+| 样本 | Sample | 一条独立的观测记录 |
+| 特征 | Feature | 用于描述样本的输入变量 |
+| 标签 | Label | 样本对应的已知目标值 |
+| 模型 | Model | 描述数据规律的数学结构 |
+| 参数 | Parameter | 通过训练学习得到的模型内部变量 |
+| 超参数 | Hyperparameter | 在训练外部设定或选择的配置 |
+| 损失函数 | Loss Function | 衡量预测值与真实值之间的差异 |
+| 训练 | Training | 根据数据估计模型参数的过程 |
+| 推断 | Inference | 利用已训练的模型处理新样本的过程 |
+| 泛化 | Generalization | 模型在未见样本上的表现能力 |
+
+（2）机器学习分类
+
+（3）过拟合与欠拟合
+
+（4）模型评估方法
+
+### 7\.2 数据预处理与特征工程
+
+【待补充】
+
+### 7\.3 监督学习
+
+【待补充】
+
+### 7\.4 无监督学习
+
+【待补充】
+
+### 6\.5 模型评估与模型优化
+
+【待补充】
+
+### **6\.6 机器学习工程实践**
+
+【待补充】
+
+<!-- note-chapter:8 -->
+
+## 八、深度学习篇
+
+### 7\.1 深度前馈网络 (多层感知机)
 
 #### 神经网络原理
 
@@ -4978,8 +5460,6 @@ $$\begin{aligned}
 
 #### pytorch张量计算
 
-张量(Tensor): Pytorch基本数据类型，类似于ndarrays。不同于向量和矩阵只有一维和两维，张量可以有任意多个维度。在机器学习和深度学习中，张量是一种重要的数据结构，用于表示输入和输出数据。
-
 标量 \- 零维张量
 
 向量 \- 一维张量
@@ -4988,7 +5468,7 @@ $$\begin{aligned}
 
 多维矩阵 \- 多维张量
 
-![](../content/assets/notes/python程序设计与数据科学/image-98.png)
+![](../content/assets/notes/python程序设计与数据科学/image-101.png)
 
 **张量初始化**
 
@@ -5366,7 +5846,7 @@ model.load_state_dict(torch.load("model.pth"))
 
 里面既有可训练参数（`requires\_grad=True` ），也有 buffer（比如 BatchNorm 的统计量），都能保存下来。
 
-### 深度学习工程策略
+### 5\.2 深度学习工程策略
 
 #### 激活函数
 
@@ -5404,7 +5884,7 @@ $$\operatorname{ReLU}(x)=\max(0,x)$$
 - 负半轴导数为 0；如果一个单元对训练样本长期处于负半轴，它可能失活。一次出现负输入并不意味着永久失活。
 - ReLU 的正半轴不饱和，可以缓解部分梯度衰减，但不能保证深层网络不出现梯度消失。
 - 其他变体：Leaky ReLU\\ELU（不让负区间直接归零）
-![](../content/assets/notes/python程序设计与数据科学/image-99.png)
+![](../content/assets/notes/python程序设计与数据科学/image-102.png)
 
 #### 损失函数
 
@@ -5448,7 +5928,7 @@ for label_class, plot_row in enumerate(ax):
         plot_cell.imshow(x)
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-100.png)
+![](../content/assets/notes/python程序设计与数据科学/image-103.png)
 
 **3\. 创建数据集并定义数据获取函数**
 
@@ -5560,9 +6040,9 @@ Loss
 
 Accuracy
 
-![](../content/assets/notes/python程序设计与数据科学/image-101.png)
+![](../content/assets/notes/python程序设计与数据科学/image-104.png)
 
-![](../content/assets/notes/python程序设计与数据科学/image-102.png)
+![](../content/assets/notes/python程序设计与数据科学/image-105.png)
 
 #### 学习率
 
@@ -5578,7 +6058,7 @@ Accuracy
 
 优化器的本质是利用数值方法逼近最优参数（最小化Loss）
 
-### 序列建模
+### 7\.3 序列建模
 
 循环神经网络（RNN）和长短期记忆网络（LSTM）是两种常见的处理序列数据的架构，RNN是一种具有循环连接的神经网络，它使其在处理序列数据时可以考虑上下文信息。但是当序列较长时，过去的信息难以正确传递到当前步。LSTM引入门控机制来有效处理长期依赖关系。
 
@@ -5594,7 +6074,7 @@ RNN 的隐藏状态依赖当前输入和上一个时间步的隐藏状态。普�
 
 $$h_t=f(W_x x_t+W_h h_{t-1}+b).$$
 
-![](../content/assets/notes/python程序设计与数据科学/image-103.png)
+![](../content/assets/notes/python程序设计与数据科学/image-106.png)
 
 - RNN的训练过程跟普通的神经网络一样，也是采用反向传播梯度下降算法，只不过在计算隐层的时候需要引入之前的数据。
 - 由于时序上的层级结构，使得RNN在输入输出关系上具备了更大的灵活性，能够解决不同的问题。结构可以为：
@@ -5606,38 +6086,38 @@ $$h_t=f(W_x x_t+W_h h_{t-1}+b).$$
 
 LSTM 在 RNN 的基础上引入门控与细胞状态。细胞状态提供了一条可以跨越多个时间步的梯度路径，有助于缓解梯度消失，但不能保证梯度始终不衰减。
 
-![](../content/assets/notes/python程序设计与数据科学/image-104.png)
+![](../content/assets/notes/python程序设计与数据科学/image-107.png)
 
 - 输入门（Input Gate）：决定当前输入的信息是否更新到记忆单元中。输入门包含两个部分：一个是 Sigmoid 激活函数，决定哪些信息要更新；另一个是 tanh 激活函数，生成新的候选值（可能被加入到记忆单元中）。
-![](../content/assets/notes/python程序设计与数据科学/image-105.png)
+![](../content/assets/notes/python程序设计与数据科学/image-108.png)
 
 \(i_t\) 控制新信息写入多少，\(\tilde c_t\) 是候选细胞状态。令 \(u_t=[h_{t-1};x_t]\) 为前一隐藏状态和当前输入的拼接：
 
 $$i_t=\sigma(W_i u_t+b_i),\qquad \tilde c_t=\tanh(W_c u_t+b_c).$$
 
 - 遗忘门 \(f_t=\sigma(W_f u_t+b_f)\) 决定旧状态各分量保留的比例。分量越接近 0，遗忘越多。
-![](../content/assets/notes/python程序设计与数据科学/image-106.png)
+![](../content/assets/notes/python程序设计与数据科学/image-109.png)
 
 - 细胞状态更新：旧状态经遗忘门保留一部分，再加入输入门允许写入的候选信息。
 $$c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t.$$
 
-![](../content/assets/notes/python程序设计与数据科学/image-107.png)
+![](../content/assets/notes/python程序设计与数据科学/image-110.png)
 
 输出门决定细胞状态中有多少信息作为当前隐藏状态输出：
 
 $$o_t=\sigma(W_o u_t+b_o),\qquad h_t=o_t\odot\tanh(c_t).$$
 
-![](../content/assets/notes/python程序设计与数据科学/image-108.png)
+![](../content/assets/notes/python程序设计与数据科学/image-111.png)
 
-![](../content/assets/notes/python程序设计与数据科学/image-109.png)
+![](../content/assets/notes/python程序设计与数据科学/image-112.png)
 
-### 图神经网络
+### 7\.4 图神经网络
 
 #### 图的表示
 
 在图神经网络中，常见的表示方法有邻接矩阵、度矩阵、拉普拉斯矩阵等。
 
-![](../content/assets/notes/python程序设计与数据科学/image-110.png)
+![](../content/assets/notes/python程序设计与数据科学/image-113.png)
 
 #### 图神经网络 GNN
 
@@ -5653,7 +6133,7 @@ $$o_t=\sigma(W_o u_t+b_o),\qquad h_t=o_t\odot\tanh(c_t).$$
 
 本节待补。
 
-### 注意力机制与Transformer架构
+### 7\.5 注意力机制与Transformer架构
 
 #### seq2seq框架
 
@@ -5671,12 +6151,12 @@ $$o_t=\sigma(W_o u_t+b_o),\qquad h_t=o_t\odot\tanh(c_t).$$
 两种注意力架构：
 
 - 加性注意力（Additive Attention）
-![](../content/assets/notes/python程序设计与数据科学/image-111.png)
+![](../content/assets/notes/python程序设计与数据科学/image-114.png)
 
 - 缩放点积注意力（Transformer）
-![](../content/assets/notes/python程序设计与数据科学/image-112.png)
+![](../content/assets/notes/python程序设计与数据科学/image-115.png)
 
-![](../content/assets/notes/python程序设计与数据科学/image-113.png)
+![](../content/assets/notes/python程序设计与数据科学/image-116.png)
 
 用Pytorch实现加性注意力
 
@@ -5709,7 +6189,7 @@ class Attention(nn.Module):
         return att_weights
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-114.png)
+![](../content/assets/notes/python程序设计与数据科学/image-117.png)
 
 #### 自注意力机制
 
@@ -5717,9 +6197,9 @@ class Attention(nn.Module):
 
 让 decoder 在生成每个词时，都能自动挑选 encoder 输出里哪些信息更重要。
 
-![](../content/assets/notes/python程序设计与数据科学/image-115.png)
+![](../content/assets/notes/python程序设计与数据科学/image-118.png)
 
-![](../content/assets/notes/python程序设计与数据科学/image-116.png)
+![](../content/assets/notes/python程序设计与数据科学/image-119.png)
 
 以下以计算第一个位置的输出 \(b^{(1)}\) 为例。
 
@@ -5741,7 +6221,9 @@ $$s_i=\frac{q^{(1)}\cdot k^{(i)}}{\sqrt{d_k}},\qquad \alpha_i=\frac{\exp(s_i)}{\
 
 $$b^{(1)}=\sum_i\alpha_i v^{(i)}.$$
 
-## 八、数据库篇
+<!-- note-chapter:9 -->
+
+## 九、数据库篇
 
 ### 8\.1 数据库基础
 
@@ -5772,7 +6254,7 @@ Python 程序中的变量、列表、字典和 DataFrame 通常存在于内存�
 - **键**用于标识元组，以及建立不同关系之间的联系。
   - **主键（Primary Key）：**表中用于唯一标识每一条记录的一个或多个字段。主键的值必须唯一且不能为空（`NULL`），一张表只能定义一个主键，但该主键可以由多个字段共同组成。
   - **外键（Foreign Key）：**表中用于引用本表或其他表中主键（或其他满足唯一性要求的字段）的一个或多个字段，用于建立表之间的联系，并保证数据的参照完整性。
-![](../content/assets/notes/python程序设计与数据科学/image-117.png)
+![](../content/assets/notes/python程序设计与数据科学/image-120.png)
 
 （2）关系代数
 
@@ -5805,7 +6287,7 @@ Python 程序中的变量、列表、字典和 DataFrame 通常存在于内存�
 
   **列式存储**（DuckDB、ClickHouse）
 
-  ![](../content/assets/notes/python程序设计与数据科学/image-118.png)
+  ![](../content/assets/notes/python程序设计与数据科学/image-121.png)
 
   （列式存储可以减少不必要的字段读取，通常更容易进行数据压缩。）
 （4）OLTP 与 OLAP
@@ -6106,13 +6588,7 @@ ER 模型（Entity\-Relationship Model，实体—联系模型）是一种用于
 
 我们可以用Mermaid的`erDiagram`声明ER图：
 
-<!-- Unsupported Notion block: column_list -->
-
-<!-- Unsupported Notion block: column -->
-
-![](../content/assets/notes/python程序设计与数据科学/image-119.png)
-
-<!-- Unsupported Notion block: column -->
+![](../content/assets/notes/python程序设计与数据科学/image-122.png)
 
 | **联系含义** | **左侧** | **右侧** |
 | --- | --- | --- |
@@ -6121,7 +6597,7 @@ ER 模型（Entity\-Relationship Model，实体—联系模型）是一种用于
 | 一个或多个 | `\}\\|` | `\\|\{` |
 | 零个或多个 | `\}o` | `o\{` |
 
-![](../content/assets/notes/python程序设计与数据科学/image-120.png)
+![](../content/assets/notes/python程序设计与数据科学/image-123.png)
 
 完整代码：
 
@@ -6174,6 +6650,17 @@ erDiagram
 **① 数据粒度（Data Granuity）**
 
 **数据粒度指一条数据记录所代表的业务单位及其详细程度。**确定数据粒度后，通常就能进一步确定用于唯一标识记录的业务字段。
+
+例如一开始只有一只股票A，以及其Close序列，他的数据粒度是：
+
+（Date, ）
+
+后来引入了股票B、股票C，此时的粒度应为：
+
+（Stock, Date）
+
+后来又引入了表示Close计算是否复权的字段，此时的粒度应为：
+（Stock, Date,  FqType）……
 
 可以理解为：我们总能从（Stock, Date,  FqType）这个三维坐标**唯一**确定Close的值。
 
@@ -6381,6 +6868,7 @@ PRAGMA synchronous = NORMAL; // 同步级别
 ```
 
 - **WAL（Write\-Ahead Logging，预写日志）**是一种日志记录机制，可以改善 SQLite 的读写并发性能。但是没有改变同一时刻只允许一个写事务的基本限制。
+【部分待补充】
 
 **⑤ 索引**
 
@@ -6410,7 +6898,7 @@ PRAGMA index_xinfo(index_name); -- 详细信息
 
 **视图（View）是由 SQL 查询语句定义的一张虚拟表。**它只保存查询定义，不存储数据。可以将视图理解为一个具有名称、能够重复调用的 SQL 查询。
 
-![](../content/assets/notes/python程序设计与数据科学/image-121.png)
+![](../content/assets/notes/python程序设计与数据科学/image-124.png)
 
 语法：
 
@@ -6464,7 +6952,7 @@ conn.close()
 
 其中，最核心的两个对象就是：**Connection** 和 **Cursor**
 
-![](../content/assets/notes/python程序设计与数据科学/image-122.png)
+![](../content/assets/notes/python程序设计与数据科学/image-125.png)
 
 `sqlite3\.connect()` 返回一个 `sqlite3\.Connection` 对象，用于管理 Python 程序与 SQLite 数据库之间的连接。Connection可以创建多个Cursor，Cursor和Connection都具有 `execute()`、`executemany()` 和 `executescript()` 方法。（实际上，Connection 提供的这三个方法是快捷方法，会自动创建 Cursor 并返回该对象）。Cursor还拥有`cursor\.fetchone()` 、`cursor\.fetchmany()` 、`cursor\.fetchall()` 方法，用于查询一条（**元组返回**）；多条（**列表返回**）以及所有尚未读取的记录。
 
@@ -6515,7 +7003,7 @@ WHERE id = 'B';
 | 隔离性 | Isolation | 控制并发事务之间的相互影响 |
 | 持久性 | Durability | 事务成功提交后，其结果应当能够持久保存 |
 
-![](../content/assets/notes/python程序设计与数据科学/image-123.png)
+![](../content/assets/notes/python程序设计与数据科学/image-126.png)
 
 **并发（Concurrency）**是指多个事务在时间上交叠执行。当多个事务同时访问或修改相同的数据时，如果缺乏适当的控制，就可能产生数据一致性问题（主要会出现以下问题）
 
@@ -6527,7 +7015,7 @@ SQL 标准定义了四种事务隔离级别，其中最严格的隔离要求是*
 
 SQLite 的WAL 模式具有【**单写多读，读写并发】**的特点，即允许多个读事务同时存在，但同一个数据库同一时刻只允许一个写事务。
 
-![](../content/assets/notes/python程序设计与数据科学/image-124.png)
+![](../content/assets/notes/python程序设计与数据科学/image-127.png)
 
 **SQLite 的事务开启方式：**
 
@@ -6550,10 +7038,22 @@ SQLite 的WAL 模式具有【**单写多读，读写并发】**的特点，即�
 
 【待补充】
 
-## 九、WEB与爬虫篇
+<!-- note-chapter:10 -->
 
-【待补充】
+## 十、WEB与爬虫篇
 
-## 十、项目架构篇
+### 9\.1 WEB与互联网基础
+
+### 9\.2 **HTTP请求与API**
+
+### 9\.3 静态网页解析与提取
+
+### **9\.4 动态网页解析与提取**
+
+### 9\.5 爬虫**进阶**
+
+<!-- note-chapter:11 -->
+
+## 十一、项目架构篇
 
 【待补充】

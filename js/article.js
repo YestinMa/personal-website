@@ -326,6 +326,26 @@ document.addEventListener("DOMContentLoaded", initializeReadingFigures);
 
 // 小屏阅读正文时给文字让出右下角，滚回页首或页尾后恢复桌宠。
 const readingContent = document.querySelector(".article-notes-page .article-content");
+if (readingContent) {
+  // KaTeX 保留自己的内联排版；只有整个表达式比所在段落还宽时才启用局部滚动。
+  window.addEventListener("load", () => {
+    const formulas = [...readingContent.querySelectorAll(".katex")].filter(el => !el.closest(".katex-display"));
+    function fitFormulas() {
+      const widths = new Map();
+      const wide = formulas.map(el => {
+        const owner = el.closest("p,li,td,th,blockquote,.note-column,.article-content");
+        if (!widths.has(owner)) widths.set(owner, owner.clientWidth);
+        return Math.max(el.scrollWidth, el.getBoundingClientRect().width) > widths.get(owner) + 1;
+      });
+      formulas.forEach((el, i) => el.classList.toggle("wide-formula", wide[i]));
+    }
+    if (formulas.length) {
+      document.fonts.ready.then(fitFormulas);
+      new ResizeObserver(fitFormulas).observe(readingContent);
+      readingContent.addEventListener("toggle", fitFormulas, true);
+    }
+  }, {once:true});
+}
 if (readingContent && "IntersectionObserver" in window) {
   new IntersectionObserver(([entry]) => {
     document.body.classList.toggle("reading-body", entry.isIntersecting);

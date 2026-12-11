@@ -52,6 +52,9 @@ test('日志从功能提交起算，保留历史版本与特殊字符，重复�
     assert.equal(merged[0].message, 'feat: 合并功能');
     assert.equal(merged.find(({ message }) => message === 'feat: 分支功能').version, '1.2');
     assert.equal(new Set(merged.map(({ sha }) => sha)).size, 5);
+    writeFileSync(join(cwd, 'VERSION'), '1.4-formal\n', { encoding: 'utf8' });
+    commit('发布正式版本');
+    assert.equal(generateLogs(cwd).entries[0].version, '1.4-formal');
     writeFileSync(join(cwd, 'VERSION'), 'invalid\n', { encoding: 'utf8' });
     commit('无效版本');
     assert.throws(() => generateLogs(cwd), /无效版本号/);

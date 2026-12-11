@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const FRONTEND_DIR = path.resolve(SCRIPT_DIR, "..");
 const REPO_ROOT = path.resolve(FRONTEND_DIR, "..");
-const CONTENT_RENDER_VERSION = "12";
+const CONTENT_RENDER_VERSION = "13";
 
 const NOTION_API_BASE = "https://api.notion.com/v1";
 const NOTION_VERSION = "2022-06-28";
@@ -99,7 +99,10 @@ async function notionRequest(token, apiPath, init = {}) {
       }
     } catch (error) {
       const transient = ["ECONNRESET", "ETIMEDOUT", "UND_ERR_SOCKET", "UND_ERR_CONNECT_TIMEOUT"].includes(error.cause?.code);
-      if (attempt === 4 || (!transient && error.name !== "TimeoutError")) throw error;
+      if (attempt === 4 || (!transient && error.name !== "TimeoutError")) {
+        const reason = error.cause?.code || error.message;
+        throw new Error(`Notion API ${method} ${url.pathname}：${reason}（已尝试 ${attempt} 次）`, { cause: error });
+      }
     }
     const retryAfter = Number(response?.headers.get("Retry-After")) || 0;
     await new Promise((resolve) => setTimeout(resolve, Math.max(1000 * attempt, 1000 * retryAfter)));
@@ -356,6 +359,7 @@ function getExtensionFromContentType(contentType) {
 }
 
 async function downloadFile(url) {
+  const host = new URL(url).hostname;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
@@ -371,7 +375,10 @@ async function downloadFile(url) {
       };
     } catch (error) {
       const transient = ["ECONNRESET", "ETIMEDOUT", "UND_ERR_SOCKET", "UND_ERR_CONNECT_TIMEOUT"].includes(error.cause?.code);
-      if (attempt === 3 || (!transient && error.name !== "TimeoutError" && !error.retryable)) throw error;
+      if (attempt === 3 || (!transient && error.name !== "TimeoutError" && !error.retryable)) {
+        const reason = error.cause?.code || error.message;
+        throw new Error(`图片下载 ${host}：${reason}（已尝试 ${attempt} 次）`, { cause: error });
+      }
       await new Promise((resolve) => setTimeout(resolve, attempt * 750));
     }
   }
@@ -400,7 +407,7 @@ async function localizeImage(image, context) {
     return `${context.assetHrefBase}/${fileName}`;
   } catch (error) {
     if (context.strictImages) {
-      throw new Error("Notion 图片本地化失败；发布产物不能引用会过期的签名 URL。", { cause: error });
+      throw new Error(`Notion 图片本地化失败：${error.message}`, { cause: error });
     }
     console.warn(`Unable to localize Notion image, falling back to signed URL: ${error.message}`);
     return sourceUrl;
@@ -430,6 +437,8 @@ async function renderBlocks(token, blocks, context, depth = 0) {
         break;
       case "paragraph":
         lines.push(`${indent}${getBlockText(block, "paragraph")}`, "");
+        // 段落可包含示例代码或列表，离线 Markdown 也要保留这些子块。
+        if (children.length) lines.push((await renderBlocks(token, children, context, depth)).trimEnd(), "");
         break;
       case "bulleted_list_item":
         lines.push(`${indent}- ${getBlockText(block, "bulleted_list_item")}`);
@@ -444,6 +453,20 @@ async function renderBlocks(token, blocks, context, depth = 0) {
           const nested = await renderBlocks(token, children, context, depth + 1);
           lines.push(nested.trimEnd());
         }
+        break;
+      case "to_do":
+        lines.push(`${indent}- ${block.to_do.checked ? "☑" : "☐"} ${getBlockText(block, "to_do")}`);
+        if (children.length) lines.push((await renderBlocks(token, children, context, depth + 1)).trimEnd());
+        break;
+      case "callout":
+      case "toggle":
+        // 纯 Markdown 副本保留提示文字与折叠标题；原生 HTML 负责交互和布局。
+        lines.push(`${indent}${getBlockText(block, block.type)}`, "");
+        if (children.length) lines.push((await renderBlocks(token, children, context, depth)).trimEnd(), "");
+        break;
+      case "column":
+      case "column_list":
+        if (children.length) lines.push((await renderBlocks(token, children, context, depth)).trimEnd(), "");
         break;
       case "quote":
         lines.push(`${indent}> ${getBlockText(block, "quote")}`, "");
@@ -493,6 +516,10 @@ async function renderBlocks(token, blocks, context, depth = 0) {
         }
         break;
     }
+    // 可折叠标题的子树也可能含公式、图片或更深的列表，沿用正文的递归转换。
+    if (children.length && /^heading_[1-4]$/.test(block.type)) {
+      lines.push((await renderBlocks(token, children, context, depth)).trimEnd(), "");
+    }
   }
 
   const joined = lines.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd();
@@ -507,6 +534,7 @@ function toFrontmatter(meta) {
     lastEditedTime: meta.lastEditedTime,
     renderVersion: CONTENT_RENDER_VERSION,
     layoutRevision: meta.layoutRevision || "",
+    ...(meta.chapterRevision ? { chapterRevision: meta.chapterRevision } : {}),
     category: meta.category || meta.kind,
     tags: meta.tags,
     status: meta.status,
@@ -593,7 +621,7 @@ function isDisplayMathLine(line) {
   return /^\$\$[\s\S]*\$\$$/.test(line.trim());
 }
 
-function markdownToHtml(markdown) {
+function markdownToHtml(markdown, chapterMarkers = false) {
   const lines = markdown.replace(/\r\n/g, "\n").split("\n");
   const html = [];
   const usedHeadingIds = new Set();
@@ -721,6 +749,14 @@ function markdownToHtml(markdown) {
     }
     flushTable();
 
+    if (chapterMarkers && /^<!-- note-chapter:[1-9]\d* -->$/.test(line)) {
+      flushParagraph();
+      flushList();
+      flushQuote();
+      html.push(line);
+      continue;
+    }
+
     if (line.startsWith("```")) {
       flushParagraph();
       flushList();
@@ -827,7 +863,9 @@ function markdownToHtml(markdown) {
 }
 
 function buildArticleHtml(meta, markdownBody, nativeBody) {
-  const articleHtml = nativeBody ?? markdownToHtml(markdownBody);
+  const body = nativeBody ?? markdownToHtml(markdownBody);
+  // 只压缩完全空白的原生段落；含文字及换行的段落保持原样，也兼容旧排版快照。
+  const articleHtml = meta.kind === "notes" ? body.replaceAll("<p><br></p>", '<p class="note-spacer"><br></p>') : body;
   const hasCode = articleHtml.includes("<pre><code");
   const hasMermaid = articleHtml.includes('class="mermaid"');
   const hasMath = nativeBody ? nativeBody.includes("data-tex=") || containsMath(markdownBody) : containsMath(markdownBody);
@@ -859,6 +897,7 @@ function buildArticleHtml(meta, markdownBody, nativeBody) {
   <title>${title} — Yuyao Ma</title>
   <link rel="stylesheet" href="../css/style.css?v=2.2.3">
 ${mathStylesheet}
+${isNote ? '  <link rel="stylesheet" href="../css/note-typography.css?v=1">' : ""}
 </head>
 <body class="article-page${isNote ? " article-notes-page" : ""}">
   <header class="site-header">
@@ -909,7 +948,7 @@ ${mathStylesheet}
 
   <script src="../js/site-navigation.js?v=1"></script>
   <script src="../js/main.js?v=2.3.2"></script>
-  <script src="../js/article.js?v=2.5.3"></script>
+  <script src="../js/article.js?v=2.5.4"></script>
 ${
     hasCode
       ? `<script defer data-manual src="../js/vendor/prism-1.30.0/prism-core.min.js"></script>
@@ -978,6 +1017,7 @@ async function indexExistingContent(rootDir) {
           status: parseFrontmatter(content)?.status || "",
           htmlPath: path.join(REPO_ROOT, kind, `${entry.name.replace(/\.md$/, "")}.html`),
           layoutRevision: parseFrontmatter(content)?.layoutRevision || "",
+          chapterRevision: parseFrontmatter(content)?.chapterRevision || "",
           lastEditedTime: lastEditedTimeMatch ? lastEditedTimeMatch[1] : "",
           renderVersion: renderVersionMatch ? renderVersionMatch[1] : "",
         });
@@ -989,15 +1029,26 @@ async function indexExistingContent(rootDir) {
 }
 
 // 同层章标题切分为真正的静态文件；正文、公式和图片不会跨章进入 DOM。
-export async function writeArticlePages(file,meta,md,nativeBody){
+export async function writeArticlePages(file,meta,md,nativeBody,chapterOffsets){
   const stem=path.basename(file,".html"), dir=path.dirname(file);
-  const html=nativeBody ?? markdownToHtml(md);
+  let html=nativeBody ?? markdownToHtml(md, Boolean(meta.chapterRevision));
+  if (nativeBody == null && meta.chapterRevision) {
+    // Markdown 手工改过也按子页界限重建；代码围栏内的示例在上一步已转义。
+    chapterOffsets = [];
+    let removed = 0;
+    html = html.replace(/<!-- note-chapter:\d+ -->\n?/g, (marker, index) => {
+      chapterOffsets.push(index - removed);
+      removed += marker.length;
+      return "";
+    });
+  }
   const headings=[...html.matchAll(/<h([1-4])(?: [^>]*)?>([\s\S]*?)<\/h\1>/g)];
   const level=Math.min(...headings.map(h=>Number(h[1])));
-  const chapters=meta.kind==="notes"?headings.filter(h=>Number(h[1])===level):[];
+  const boundaries = chapterOffsets && new Set(chapterOffsets);
+  const chapters=meta.kind==="notes"?headings.filter(h=>boundaries ? boundaries.has(h.index) : Number(h[1])===level):[];
   const files=new Set();
   const name=i=>stem+(i?".chapter-"+(i+1):"")+".html";
-  if(chapters.length<2)await fs.writeFile(file,buildArticleHtml(meta,md,nativeBody),"utf8");
+  if(chapters.length<2)await fs.writeFile(file,buildArticleHtml(meta,md,nativeBody ?? (meta.chapterRevision ? html : undefined)),"utf8");
   else{
     const labels=chapters.map(h=>h[2].replace(/<[^>]*>/g,""));
     const used=new Set(), routes=[];
@@ -1035,6 +1086,101 @@ async function cleanChapterFiles(file,keep=new Set()){
   for(const f of files)if(f.startsWith(prefix)&&/^\d+\.html$/.test(f.slice(prefix.length))&&!keep.has(f))await fs.unlink(path.join(dir,f));
 }
 
+export async function replacePageAssets(assetDir, build) {
+  const parent = path.dirname(path.resolve(assetDir));
+  await fs.mkdir(parent, { recursive: true });
+  const staging = await fs.mkdtemp(path.join(parent, ".sync-assets-"));
+  const next = path.join(staging, "next");
+  const previous = path.join(staging, "previous");
+  let keepBackup = false;
+
+  try {
+    // 拉取页面和图片时只写暂存目录；网络中断不影响旧页面的图片。
+    await fs.mkdir(next);
+    const result = await build(next);
+    try {
+      await fs.rename(assetDir, previous);
+      keepBackup = true;
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+    try {
+      await fs.rename(next, assetDir);
+      keepBackup = false;
+    } catch (error) {
+      if (keepBackup) {
+        try {
+          await fs.rename(previous, assetDir);
+          keepBackup = false;
+        } catch (restoreError) {
+          throw new Error(`无法恢复原图片目录；旧图片保存在 ${previous}：${restoreError.message}`, { cause: error });
+        }
+      }
+      throw error;
+    }
+    return result;
+  } finally {
+    if (!keepBackup && path.dirname(staging) === parent) {
+      await fs.rm(staging, { recursive: true, force: true });
+    }
+  }
+}
+
+async function readImageWidths(id) {
+  const filename = path.join(REPO_ROOT, "notion-layout", id.replace(/-/g, "") + ".json");
+  try { return JSON.parse(await fs.readFile(filename, "utf8")); }
+  catch (error) { if (error.code !== "ENOENT") throw error; return {}; }
+}
+
+export function chapterRevision(pages) {
+  // 顺序、改名和子页编辑都会影响同一门课，即使父记录的编辑时间不变。
+  return pages.length ? JSON.stringify(pages.map(p => [p.id, p.child_page.title, p.edited, p.status])) : "";
+}
+
+export function chapterStatus(icon) {
+  // 章节进度不参与发布筛选；新建子页未标记时也不会被视为已完成。
+  return icon?.type === "emoji" && icon.emoji === "🟢" ? "Ready"
+    : icon?.type === "emoji" && icon.emoji === "🟡" ? "Draft" : "Not ready";
+}
+
+export async function renderNoteChildren(blocks, loadChildren, render, parentTitle) {
+  const groups = [];
+  const intro = [];
+  for (const block of blocks) {
+    if (block.type === "child_page") {
+      groups.push({ title: block.child_page.title, rows: await loadChildren(block.id) });
+    } else {
+      // 父页导言留在第一章前，夹在两个子页之间的说明保留原阅读位置。
+      (groups.at(-1)?.rows || intro).push(block);
+    }
+  }
+  const levels = groups.flatMap(g => g.rows.filter(b => /^heading_[1-4]$/.test(b.type)).map(b => Number(b.type.at(-1))));
+  const level = levels.length ? Math.max(1, Math.min(...levels) - 1) : 2;
+  const chapterOffsets = [];
+  const fragments = [];
+  let nativeBody = "";
+  async function append(rows) {
+    if (!rows.length) return;
+    fragments.push((await render(rows)).trimEnd());
+    nativeBody += nativeHtml(rows);
+  }
+  await append(intro);
+  for (const [i, { title, rows }] of groups.entries()) {
+    const first = rows[0];
+    const hasTitle = /^heading_[1-4]$/.test(first?.type) && richTextToPlainText(first[first.type].rich_text) === title;
+    if (groups.length > 1 || title !== parentTitle || hasTitle) {
+      chapterOffsets.push(nativeBody.length);
+      fragments.push(`<!-- note-chapter:${i+1} -->`);
+      if (!hasTitle) {
+        const type = "heading_" + level;
+        rows.unshift({ type, [type]: { rich_text: [{type: "text", plain_text: title, annotations: {}, text: {content: title}}] } });
+      }
+    }
+    await append(rows);
+  }
+  return { markdownBody: fragments.join("\n\n") + "\n", nativeBody, chapterOffsets };
+}
+
 async function syncPage(token, page, ancestors, defaultStatus, isContainer, existingById, contentRoot, { strictImages = false } = {}) {
   if (isContainer) {
     return { status: "skipped", reason: "container", meta: { notionPageId: page.id } };
@@ -1050,6 +1196,8 @@ async function syncPage(token, page, ancestors, defaultStatus, isContainer, exis
   if (!isPublishedStatus(meta.status)) {
     if (existing) {
       await fs.rm(existing.path, { force: true });
+      // 排版快照也含正文，撤下文章时不能继续留在公开目录。
+      await fs.rm(existing.path + ".layout.json", { force: true });
       if (existing.htmlPath) {
         await cleanChapterFiles(existing.htmlPath);
       await fs.rm(existing.htmlPath, { force: true });
@@ -1065,10 +1213,17 @@ async function syncPage(token, page, ancestors, defaultStatus, isContainer, exis
   const htmlTargetPath = getHtmlOutputPath(meta);
 
   // 导出包只提供布局；正文仍由现有 Notion 同步流程生成。
-  const layoutPath = path.join(REPO_ROOT, "notion-layout", page.id.replace(/-/g, "") + ".json");
-  let widths = {};
-  try { widths = JSON.parse(await fs.readFile(layoutPath, "utf8")); }
-  catch (error) { if (error.code !== "ENOENT") throw error; }
+  const widths = await readImageWidths(page.id);
+  // 只有数据库笔记把直接子页解释为章节，普通页面树、博客继续沿用原规则。
+  const rootBlocks = meta.kind === "notes" && page.parent?.type === "database_id" ? await listBlockChildren(token, page.id) : null;
+  const children = rootBlocks?.filter(b => b.type === "child_page") || [];
+  for (const child of children) {
+    const childPage = await retrievePage(token, child.id);
+    child.edited = childPage.last_edited_time;
+    child.status = chapterStatus(childPage.icon);
+    Object.assign(widths, await readImageWidths(child.id));
+  }
+  meta.chapterRevision = chapterRevision(children);
   meta.layoutRevision = Object.entries(widths).map(([id,w]) => id + ":" + w).join(",");
   const htmlAlreadyExists = await fs
     .access(htmlTargetPath)
@@ -1078,6 +1233,7 @@ async function syncPage(token, page, ancestors, defaultStatus, isContainer, exis
   if (
     existing &&
     existing.layoutRevision === meta.layoutRevision &&
+    existing.chapterRevision === meta.chapterRevision &&
     existing.lastEditedTime === meta.lastEditedTime &&
     existing.status === meta.status &&
     existing.path === targetPath &&
@@ -1087,22 +1243,24 @@ async function syncPage(token, page, ancestors, defaultStatus, isContainer, exis
     return { status: "skipped", reason: "unchanged", meta };
   }
 
-  const blocks = await listBlockChildren(token, page.id);
-  const assetDir = getAssetOutputDir(meta);
-  await fs.rm(assetDir, { recursive: true, force: true });
+  const blocks = rootBlocks || await listBlockChildren(token, page.id);
   let imageIndex = 0;
-  const markdownBody = await renderBlocks(token, blocks, {
-    widths,
-    strictImages,
-    assetDir,
-    assetHrefBase: getAssetHrefBase(meta),
-    nextImageIndex: () => {
-      imageIndex += 1;
-      return imageIndex;
-    },
+  const { markdownBody, nativeBody, chapterOffsets } = await replacePageAssets(getAssetOutputDir(meta), async (assetDir) => {
+    const context = {
+      widths,
+      strictImages: strictImages || children.length > 0,
+      assetDir,
+      assetHrefBase: getAssetHrefBase(meta),
+      nextImageIndex: () => {
+        imageIndex += 1;
+        return imageIndex;
+      },
+    };
+    if (children.length) return renderNoteChildren(blocks, id => listBlockChildren(token, id), rows => renderBlocks(token, rows, context), meta.title);
+    const markdownBody = await renderBlocks(token, blocks, context);
+    return { markdownBody, nativeBody: meta.kind === "notes" ? nativeHtml(blocks) : undefined };
   });
   const fileContent = `${toFrontmatter(meta)}${markdownBody}`;
-  const nativeBody = meta.kind === "notes" ? nativeHtml(blocks) : undefined;
 
 
   await fs.mkdir(targetDir, { recursive: true });
@@ -1116,9 +1274,9 @@ async function syncPage(token, page, ancestors, defaultStatus, isContainer, exis
       await fs.rm(existing.htmlPath, { force: true });
   }
 
-  if (nativeBody !== undefined) await fs.writeFile(targetPath + ".layout.json", JSON.stringify({markdownBody, nativeBody}), "utf8");
+  if (nativeBody !== undefined) await fs.writeFile(targetPath + ".layout.json", JSON.stringify({markdownBody, nativeBody, chapterOffsets}), "utf8");
   await fs.writeFile(targetPath, fileContent, "utf8");
-  await writeArticlePages(htmlTargetPath, meta, markdownBody, nativeBody);
+  await writeArticlePages(htmlTargetPath, meta, markdownBody, nativeBody, chapterOffsets);
   return { status: existing ? "updated" : "created", reason: "synced", meta, path: targetPath };
 }
 
@@ -1177,6 +1335,8 @@ async function collectContentEntries(contentRoot, kind) {
       status: meta.status || "",
       notionPageId: meta.notionPageId || "",
       href: `${kind}/${meta.slug || entry.name.replace(/\.md$/, "")}.html`,
+      ...(kind === "notes" && meta.chapterRevision ? { chapters: JSON.parse(meta.chapterRevision)
+        .map(([,title,,status]) => ({title, status:status || "Not ready"})) } : {}),
       kind,
     });
   }
@@ -1216,7 +1376,8 @@ async function renderExistingContent(contentRoot) {
 
       const markdownBody = rawContent.slice(frontmatterMatch[0].length);
       const nextMeta = { ...meta, kind, slug: meta.slug || entry.name.replace(/\.md$/, "") };
-      const nextContent = rawContent.replace(/^renderVersion:\s*"[^"]*"/m, `renderVersion: "${CONTENT_RENDER_VERSION}"`);
+      // 离线重建复用已有原生 HTML，不能把旧块快照标记为已由新版转换器生成。
+      const nextContent = kind === "notes" ? rawContent : rawContent.replace(/^renderVersion:\s*"[^"]*"/m, `renderVersion: "${CONTENT_RENDER_VERSION}"`);
       const htmlPath = path.join(REPO_ROOT, kind, `${nextMeta.slug}.html`);
 
       // Draft 仅保留 Markdown 源文件，不进入公开页面或内容索引。
@@ -1227,14 +1388,14 @@ async function renderExistingContent(contentRoot) {
       }
 
       await fs.mkdir(path.dirname(htmlPath), { recursive: true });
-      await fs.writeFile(markdownPath, nextContent, "utf8");
+      if (nextContent !== rawContent) await fs.writeFile(markdownPath, nextContent, "utf8");
       // 仅当正文与同步快照一致时复用原生排版；手工编辑的 Markdown 按原合同重建。
-      let nativeBody;
+      let nativeBody, chapterOffsets;
       try {
         const snapshot = JSON.parse(await fs.readFile(markdownPath + ".layout.json", "utf8"));
-        if (snapshot.markdownBody.trim() === markdownBody.trim()) nativeBody = snapshot.nativeBody;
+        if (snapshot.markdownBody.trim() === markdownBody.trim()) ({nativeBody, chapterOffsets} = snapshot);
       } catch (error) { if (error.code !== "ENOENT") throw error; }
-      await writeArticlePages(htmlPath, nextMeta, markdownBody, nativeBody);
+      await writeArticlePages(htmlPath, nextMeta, markdownBody, nativeBody, chapterOffsets);
       rendered += 1;
     }
   }
@@ -1303,5 +1464,10 @@ async function main() {
 
 export { buildArticleHtml, getConfig, listBlockChildren, loadEnvFile, markdownToHtml, parsePageMeta, retrievePage, writeContentIndex };
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  await main();
+  try {
+    await main();
+  } catch (error) {
+    console.error(`[Notion Sync] ${error.message.replace(/\s*\r?\n\s*/g, " ")}`);
+    process.exitCode = 1;
+  }
 }

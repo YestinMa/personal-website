@@ -3,7 +3,35 @@ import { mkdtemp, mkdir, readFile, readdir, rm, rmdir, unlink, writeFile } from 
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { buildArticleHtml, markdownToHtml, writeArticlePages, writeContentIndex } from "./sync-notion.js";
+import { buildArticleHtml, chapterRevision, chapterStatus, listBlockChildren, markdownToHtml, renderNoteChildren, replacePageAssets, writeArticlePages, writeContentIndex } from "./sync-notion.js";
+
+test("同步中途断线时保留全部旧图片，成功重试后才替换", async (t) => {
+  const root = await mkdtemp(path.join(tmpdir(), "notion-assets-test-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const assets = path.join(root, "assets");
+  await mkdir(assets);
+  await writeFile(path.join(assets, "image-01.png"), "旧图一", "utf8");
+  await writeFile(path.join(assets, "image-02.png"), "旧图二", "utf8");
+
+  t.mock.method(globalThis, "fetch", async () => {
+    throw new TypeError("fetch failed", { cause: { code: "ECONNRESET" } });
+  });
+  await assert.rejects(replacePageAssets(assets, async (staging) => {
+    await writeFile(path.join(staging, "image-01.png"), "新图", "utf8");
+    await listBlockChildren("test", "test-block");
+  }), /Notion API GET \/v1\/blocks\/test-block\/children：ECONNRESET（已尝试 4 次）/);
+
+  assert.deepEqual(await readdir(root), ["assets"]);
+  assert.equal(await readFile(path.join(assets, "image-01.png"), "utf8"), "旧图一");
+  assert.equal(await readFile(path.join(assets, "image-02.png"), "utf8"), "旧图二");
+
+  await replacePageAssets(assets, async (staging) => {
+    await writeFile(path.join(staging, "image-01.png"), "新图", "utf8");
+  });
+  assert.deepEqual(await readdir(root), ["assets"]);
+  assert.deepEqual(await readdir(assets), ["image-01.png"]);
+  assert.equal(await readFile(path.join(assets, "image-01.png"), "utf8"), "新图");
+});
 
 test("混合的二级列表仍位于父条目中，退出缩进后恢复原列表", () => {
   const html = markdownToHtml([
@@ -16,6 +44,47 @@ test("混合的二级列表仍位于父条目中，退出缩进后恢复原列�
   ].join("\n"));
   assert.match(html, /<li>父项\s*<ol>\s*<li>第一项\s*<\/li>\s*<li>第二项\s*<\/li><\/ol>\s*<\/li>\s*<li>另一项/);
   assert.match(html, /<\/ul>\s*<p>尾段<\/p>/);
+});
+
+test("子页单独编辑、改名、增删和调序均刷新课程", () => {
+  const page = id => ({id, child_page:{title:id}, edited:"1"});
+  const pages = ["a","b","c"].map(page);
+  for (const changed of [
+    [pages[0], {...pages[1], edited:"2"}, pages[2]],
+    [pages[0], {...pages[1], status:"Ready"}, pages[2]],
+    [pages[0], {...pages[1], child_page:{title:"改名"}}, pages[2]],
+    [pages[0], pages[2], pages[1]], pages.slice(0,2), [...pages,page("d")],
+  ]) assert.notEqual(chapterRevision(changed), chapterRevision(pages));
+});
+
+test("子页图标决定进度，未标记的章节不是已完成", () => {
+  assert.deepEqual(["🟢","🟡","⚪","📖"].map(emoji=>chapterStatus({type:"emoji",emoji})), ["Ready","Draft","Not ready","Not ready"]);
+  assert.equal(chapterStatus(null),"Not ready");
+});
+
+test("原生正文与手工编辑的 Markdown 都按子页顺序分页", async t => {
+  const dir = await mkdtemp(path.join(tmpdir(), "note-pages-"));
+  t.after(() => rm(dir, {recursive:true, force:true}));
+  const block = (type, text) => ({type, [type]:{rich_text:[{type:"text",plain_text:text,annotations:{}}]}});
+  const child = (id, title) => ({id, type:"child_page", child_page:{title}});
+  const source = [block("paragraph","导言"), child("a","甲"),child("b","新章"),child("c","乙")];
+  const rows = {a:[block("heading_1","甲"),block("heading_1","章内标题")], b:[], c:[block("paragraph","原正文")]};
+  const markdown = blocks => blocks.map(b => (b.type.startsWith("heading_") ? "#".repeat(Number(b.type.at(-1)))+" " : "")+b[b.type].rich_text[0].plain_text).join("\n\n");
+  const result = await renderNoteChildren(source, id => structuredClone(rows[id]), markdown, "课程");
+  const file = path.join(dir,"course.html"), meta = {title:"课程",kind:"notes",chapterRevision:"test"};
+  await writeArticlePages(file,meta,result.markdownBody,result.nativeBody,result.chapterOffsets);
+  for (let mode=0; mode<2; mode++) {
+    if (mode) await writeArticlePages(file,meta,result.markdownBody.replace("原正文","新正文"));
+    const first = await readFile(file,"utf8"), last = await readFile(path.join(dir,"course.chapter-3.html"),"utf8");
+    assert.match(first,/导言<\/p>/);
+    assert.match(first,/href="course.chapter-2.html">新章<\/a>.*href="course.chapter-3.html">乙<\/a>/);
+    assert.match(first,/章内标题<\/h1>/);
+    assert.equal((first.match(/>甲<\/h1>/g)||[]).length,1);
+    assert.match(last,mode ? /新正文/ : /原正文/);
+    assert.doesNotMatch(first,/note-chapter:/);
+    assert.equal((await readdir(dir)).length,3);
+  }
+  await assert.rejects(renderNoteChildren(source,async()=>{throw Error("无法读取子页")},markdown,"课程"),/无法读取子页/);
 });
 
 test("宽松列表中的缩进子项、备注及另起编号保留位置", () => {
