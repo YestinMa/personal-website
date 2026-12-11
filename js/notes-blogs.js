@@ -3,7 +3,7 @@ function formatDate(value) {
   return String(value).slice(0, 10).replaceAll("-", ".");
 }
 
-function chapterGrid(chapters = []) {
+function chapterGrid(noteHref, chapters = []) {
   const grid = document.createElement("span");
   grid.className = "chapter-grid";
   if (!chapters.length) {
@@ -13,9 +13,10 @@ function chapterGrid(chapters = []) {
   grid.setAttribute("role", "group");
   grid.setAttribute("aria-label", "章节进度");
   const tip = document.getElementById("chapter-tip");
-  for (const chapter of chapters) {
-    const cell = document.createElement("button");
-    cell.type = "button";
+  for (const [index, chapter] of chapters.entries()) {
+    const cell = document.createElement("a");
+    // 第一章沿用课程入口，其余章节使用静态分页的章号。
+    cell.href = index === 0 ? noteHref : noteHref.replace(/\.html$/, `.chapter-${index + 1}.html`);
     cell.className = "chapter-cell";
     const status = ["Ready", "Draft"].includes(chapter.status) ? chapter.status : "Not ready";
     cell.dataset.state = status;
@@ -36,7 +37,6 @@ function chapterGrid(chapters = []) {
     cell.addEventListener("pointerleave", hide);
     cell.addEventListener("focus", show);
     cell.addEventListener("blur", hide);
-    cell.addEventListener("click", show);
     cell.addEventListener("keydown", event => { if (event.key === "Escape") hide(); });
     grid.append(cell);
   }
@@ -68,7 +68,7 @@ function renderList(listId, items) {
       row.style.animationDelay = link.style.animationDelay;
       link.className = "note-title";
       link.append(title);
-      row.append(link, chapterGrid(item.chapters), tag, arrow);
+      row.append(link, chapterGrid(item.href, item.chapters), tag, arrow);
       return row;
     }
     link.append(title, tag, arrow);
