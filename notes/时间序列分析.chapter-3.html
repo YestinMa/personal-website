@@ -33,7 +33,7 @@
     <article class="article-main">
       <div class="article-mobile-nav">
         <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
-        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="时间序列分析.html">Lecture 1 平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">Lecture 2 渐近理论</a></li><li><a href="时间序列分析.chapter-3.html" aria-current="page">Lecture 3 GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">Lecture 4 GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">Lecture 5 单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">Lecture 6 向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">Lecture 7 协整</a></li><li><a href="时间序列分析.chapter-8.html">Lecture 8 因子模型</a></li><li><a href="时间序列分析.chapter-9.html">Lecture 9 动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">Lecture 10 ARCH 与 GARCH</a></li></ol></details>
+        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="时间序列分析.html">一、平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">二、渐近理论</a></li><li><a href="时间序列分析.chapter-3.html" aria-current="page">三、GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">四、GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">五、单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">六、向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">七、协整</a></li><li><a href="时间序列分析.chapter-8.html">八、因子模型</a></li><li><a href="时间序列分析.chapter-9.html">九、动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">十、ARCH 与 GARCH</a></li></ol></details>
       </div>
       <nav class="article-breadcrumb" aria-label="面包屑导航">
         <a href="../notes-blogs.html">Notes &amp; Blogs</a>
@@ -44,7 +44,7 @@
       <div class="article-meta">
         <span>笔记</span><span>2025-09-01</span><span>study</span>
       </div>
-      <div class="article-content"><h2>Lecture 3 GMM 估计</h2><h3>3.1 矩条件与识别</h3><p>广义矩估计（Generalized Method of Moments, GMM）用总体矩条件识别未知参数。设观测为 <span data-tex="inline">z_i</span>，参数 <span data-tex="inline">\theta_0\in\mathbb{R}^p</span>，矩函数 <span data-tex="inline">m(z_i,\theta)\in\mathbb{R}^r</span>，真实参数满足 <span data-tex="inline">\mathbb{E}[m(z_i,\theta_0)]=0</span>。 识别要求该方程在参数空间中只有唯一解。通常需要 <span data-tex="inline">r\geq p</span>：</p><ul><li><span data-tex="inline">r=p</span>：恰好识别；</li><li><span data-tex="inline">r&gt;p</span>：过度识别，额外矩条件可用于提高效率和检验模型。</li></ul><p>样本矩为 <span data-tex="inline">\overline{m}_n(\theta)=n^{-1}\sum_{i=1}^{n}m(z_i,\theta)</span>。恰好识别时可以直接求解 <span data-tex="inline">\overline{m}_n(\widehat{\theta})=0</span>；过度识别时一般无法让全部样本矩同时等于零，需要最小化加权距离。</p><h3>3.2 GMM 估计量</h3><p>给定对称正定权重矩阵 <span data-tex="inline">W_n</span>，GMM 估计量定义为</p><div class="math-block" data-tex="display">\widehat{\theta}
+      <div class="article-content"><h2>三、GMM 估计</h2><h3>3.1 矩条件与识别</h3><p>广义矩估计（Generalized Method of Moments, GMM）用总体矩条件识别未知参数。设观测为 <span data-tex="inline">z_i</span>，参数 <span data-tex="inline">\theta_0\in\mathbb{R}^p</span>，矩函数 <span data-tex="inline">m(z_i,\theta)\in\mathbb{R}^r</span>，真实参数满足 <span data-tex="inline">\mathbb{E}[m(z_i,\theta_0)]=0</span>。 识别要求该方程在参数空间中只有唯一解。通常需要 <span data-tex="inline">r\geq p</span>：</p><ul><li><span data-tex="inline">r=p</span>：恰好识别；</li><li><span data-tex="inline">r&gt;p</span>：过度识别，额外矩条件可用于提高效率和检验模型。</li></ul><p>样本矩为 <span data-tex="inline">\overline{m}_n(\theta)=n^{-1}\sum_{i=1}^{n}m(z_i,\theta)</span>。恰好识别时可以直接求解 <span data-tex="inline">\overline{m}_n(\widehat{\theta})=0</span>；过度识别时一般无法让全部样本矩同时等于零，需要最小化加权距离。</p><h3>3.2 GMM 估计量</h3><p>给定对称正定权重矩阵 <span data-tex="inline">W_n</span>，GMM 估计量定义为</p><div class="math-block" data-tex="display">\widehat{\theta}
 =
 \arg\min_{\theta\in\Theta}
 Q_n(\theta),
@@ -102,11 +102,11 @@ W^{(1)}
 \overline{m}(\theta)^\top
 \widehat{\Omega}^{-1}
 \overline{m}(\theta).</div><p>两步估计已达到一阶渐近效率。</p><p>迭代 GMM 在每轮估计后重新计算权重矩阵，直到参数收敛。连续更新估计（CUE）则让权重矩阵随候选参数同时变化：<span data-tex="inline">\widehat{\theta}_{CUE}=\arg\min_\theta\overline{m}(\theta)^\top\widehat{\Omega}(\theta)^{-1}\overline{m}(\theta)</span>。它们与两步 GMM 一阶渐近等价，但有限样本表现和数值稳定性可能不同。</p><h3>3.6 GMM实施与诊断</h3><p>实际应用中应依次检查：</p><ol><li>矩条件是否来自清晰的理论限制；</li><li>参数是否被唯一识别，Jacobian <span data-tex="inline">G</span> 是否满列秩；</li><li>权重矩阵是否正定且数值稳定；</li><li>时间序列矩条件是否需要 HAC 协方差；</li><li>过度识别限制是否与数据相容；</li><li>结果是否对工具变量、带宽和初始值敏感。</li></ol></div>
-    <nav class="chapter-pagination" aria-label="相邻章节"><a href="时间序列分析.chapter-2.html">← Lecture 2 渐近理论</a> <a href="时间序列分析.chapter-4.html">Lecture 4 GMM 检验 →</a></nav></article>
+    <nav class="chapter-pagination" aria-label="相邻章节"><a href="时间序列分析.chapter-2.html">← 二、渐近理论</a> <a href="时间序列分析.chapter-4.html">四、GMM 检验 →</a></nav></article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">
       <h2>Chapters</h2>
-      <ol data-chapter-links><li><a href="时间序列分析.html">Lecture 1 平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">Lecture 2 渐近理论</a></li><li><a href="时间序列分析.chapter-3.html" aria-current="page">Lecture 3 GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">Lecture 4 GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">Lecture 5 单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">Lecture 6 向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">Lecture 7 协整</a></li><li><a href="时间序列分析.chapter-8.html">Lecture 8 因子模型</a></li><li><a href="时间序列分析.chapter-9.html">Lecture 9 动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">Lecture 10 ARCH 与 GARCH</a></li></ol>
+      <ol data-chapter-links><li><a href="时间序列分析.html">一、平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">二、渐近理论</a></li><li><a href="时间序列分析.chapter-3.html" aria-current="page">三、GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">四、GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">五、单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">六、向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">七、协整</a></li><li><a href="时间序列分析.chapter-8.html">八、因子模型</a></li><li><a href="时间序列分析.chapter-9.html">九、动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">十、ARCH 与 GARCH</a></li></ol>
     </aside>
   </main>
 

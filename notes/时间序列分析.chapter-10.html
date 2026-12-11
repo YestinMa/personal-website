@@ -33,7 +33,7 @@
     <article class="article-main">
       <div class="article-mobile-nav">
         <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
-        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="时间序列分析.html">Lecture 1 平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">Lecture 2 渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">Lecture 3 GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">Lecture 4 GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">Lecture 5 单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">Lecture 6 向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">Lecture 7 协整</a></li><li><a href="时间序列分析.chapter-8.html">Lecture 8 因子模型</a></li><li><a href="时间序列分析.chapter-9.html">Lecture 9 动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html" aria-current="page">Lecture 10 ARCH 与 GARCH</a></li></ol></details>
+        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="时间序列分析.html">一、平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">二、渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">三、GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">四、GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">五、单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">六、向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">七、协整</a></li><li><a href="时间序列分析.chapter-8.html">八、因子模型</a></li><li><a href="时间序列分析.chapter-9.html">九、动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html" aria-current="page">十、ARCH 与 GARCH</a></li></ol></details>
       </div>
       <nav class="article-breadcrumb" aria-label="面包屑导航">
         <a href="../notes-blogs.html">Notes &amp; Blogs</a>
@@ -44,7 +44,7 @@
       <div class="article-meta">
         <span>笔记</span><span>2025-09-01</span><span>study</span>
       </div>
-      <div class="article-content"><h2>Lecture 10 ARCH 与 GARCH</h2><h3>波动聚集、条件方差与 ARCH</h3><p>金融收益常出现大波动成簇、小波动成簇，即 <strong>volatility clustering</strong>。令均值方程创新为 uₜ：</p><div class="math-block" data-tex="display">u_t=\sqrt{h_t}\varepsilon_t,
+      <div class="article-content"><h2>十、ARCH 与 GARCH</h2><h3>波动聚集、条件方差与 ARCH</h3><p>金融收益常出现大波动成簇、小波动成簇，即 <strong>volatility clustering</strong>。令均值方程创新为 uₜ：</p><div class="math-block" data-tex="display">u_t=\sqrt{h_t}\varepsilon_t,
 \qquad
 h_t=\operatorname{Var}(u_t\mid\mathcal F_{t-1}).</div><p>ARCH(q) 直接用过去平方冲击刻画条件方差：</p><div class="math-block" data-tex="display">h_t
 =
@@ -83,11 +83,11 @@ h_t=\operatorname{Var}(u_t\mid\mathcal F_{t-1}).</div><p>ARCH(q) 直接用过去
 a z_{t-1}z_{t-1}^\top
 +
 bQ_{t-1},</div><p>最后把 Qₜ 标准化为相关矩阵 Rₜ。DCC 用较少参数描述随时间变化的多资产相关性。</p><blockquote>来源：Lecture 10 GARCH.pdf（Xu Zheng）。</blockquote></div>
-    <nav class="chapter-pagination" aria-label="相邻章节"><a href="时间序列分析.chapter-9.html">← Lecture 9 动态因子模型</a> </nav></article>
+    <nav class="chapter-pagination" aria-label="相邻章节"><a href="时间序列分析.chapter-9.html">← 九、动态因子模型</a> </nav></article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">
       <h2>Chapters</h2>
-      <ol data-chapter-links><li><a href="时间序列分析.html">Lecture 1 平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">Lecture 2 渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">Lecture 3 GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">Lecture 4 GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">Lecture 5 单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">Lecture 6 向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">Lecture 7 协整</a></li><li><a href="时间序列分析.chapter-8.html">Lecture 8 因子模型</a></li><li><a href="时间序列分析.chapter-9.html">Lecture 9 动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html" aria-current="page">Lecture 10 ARCH 与 GARCH</a></li></ol>
+      <ol data-chapter-links><li><a href="时间序列分析.html">一、平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">二、渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">三、GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">四、GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">五、单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">六、向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">七、协整</a></li><li><a href="时间序列分析.chapter-8.html">八、因子模型</a></li><li><a href="时间序列分析.chapter-9.html">九、动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html" aria-current="page">十、ARCH 与 GARCH</a></li></ol>
     </aside>
   </main>
 
