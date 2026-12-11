@@ -33,7 +33,7 @@
     <article class="article-main">
       <div class="article-mobile-nav">
         <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
-        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="时间序列分析.html">Lecture 1 平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">Lecture 2 渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">Lecture 3 GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">Lecture 4 GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">Lecture 5 单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html" aria-current="page">Lecture 6 向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">Lecture 7 协整</a></li><li><a href="时间序列分析.chapter-8.html">Lecture 8 因子模型</a></li><li><a href="时间序列分析.chapter-9.html">Lecture 9 动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">Lecture 10 ARCH 与 GARCH</a></li></ol></details>
+        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="时间序列分析.html">一、平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">二、渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">三、GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">四、GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">五、单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html" aria-current="page">六、向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">七、协整</a></li><li><a href="时间序列分析.chapter-8.html">八、因子模型</a></li><li><a href="时间序列分析.chapter-9.html">九、动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">十、ARCH 与 GARCH</a></li></ol></details>
       </div>
       <nav class="article-breadcrumb" aria-label="面包屑导航">
         <a href="../notes-blogs.html">Notes &amp; Blogs</a>
@@ -44,7 +44,7 @@
       <div class="article-meta">
         <span>笔记</span><span>2025-09-01</span><span>study</span>
       </div>
-      <div class="article-content"><h2>Lecture 6 向量自回归（VAR）</h2><h3>6.1 VAR 模型</h3><p>向量自回归（Vector Autoregression, VAR）把多个时间序列共同建模。令</p><p><span data-tex="inline">Y_t=(Y_{1t},\ldots,Y_{Kt})^\top</span>，VAR(p) 为</p><div class="math-block" data-tex="display">Y_t
+      <div class="article-content"><h2>六、向量自回归（VAR）</h2><h3>6.1 VAR 模型</h3><p>向量自回归（Vector Autoregression, VAR）把多个时间序列共同建模。令</p><p><span data-tex="inline">Y_t=(Y_{1t},\ldots,Y_{Kt})^\top</span>，VAR(p) 为</p><div class="math-block" data-tex="display">Y_t
 =
 c+A_1Y_{t-1}+\cdots+A_pY_{t-p}+u_t,
 \qquad
@@ -84,11 +84,11 @@ A_1\Psi_{j-1}+\cdots+A_p\Psi_{j-p},</div><p>并约定 <span data-tex="inline">\P
 }{
 \sum_{j=0}^{h-1}\sum_{\ell=1}^{K}\Theta_j(a,\ell)^2
 }.</div><p>脉冲响应描述冲击的动态路径，方差分解描述不同冲击对预测不确定性的相对贡献。二者都依赖结构识别。</p><h3>Granger 因果关系</h3><p>如果在控制 <span data-tex="inline">Y_t</span> 自身过去以及系统中其他信息后，<span data-tex="inline">X_t</span> 的过去仍能改善对 <span data-tex="inline">Y_t</span> 的预测，则称 X Granger 导致 Y。在 VAR 中，检验“X 不 Granger 导致 Y”等价于检验 Y 方程中所有 X 的滞后系数联合为零。可使用 F、Wald、LR 或 LM 检验。Granger 因果是预测先后关系，不等同于结构因果。遗漏变量、共同冲击、数据频率和信息集都会影响结论。两变量之间可能单向因果、双向因果，也可能相互都不 Granger 导致。</p></div>
-    <nav class="chapter-pagination" aria-label="相邻章节"><a href="时间序列分析.chapter-5.html">← Lecture 5 单位根与非平稳性</a> <a href="时间序列分析.chapter-7.html">Lecture 7 协整 →</a></nav></article>
+    <nav class="chapter-pagination" aria-label="相邻章节"><a href="时间序列分析.chapter-5.html">← 五、单位根与非平稳性</a> <a href="时间序列分析.chapter-7.html">七、协整 →</a></nav></article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">
       <h2>Chapters</h2>
-      <ol data-chapter-links><li><a href="时间序列分析.html">Lecture 1 平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">Lecture 2 渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">Lecture 3 GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">Lecture 4 GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">Lecture 5 单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html" aria-current="page">Lecture 6 向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">Lecture 7 协整</a></li><li><a href="时间序列分析.chapter-8.html">Lecture 8 因子模型</a></li><li><a href="时间序列分析.chapter-9.html">Lecture 9 动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">Lecture 10 ARCH 与 GARCH</a></li></ol>
+      <ol data-chapter-links><li><a href="时间序列分析.html">一、平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">二、渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">三、GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html">四、GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">五、单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html" aria-current="page">六、向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">七、协整</a></li><li><a href="时间序列分析.chapter-8.html">八、因子模型</a></li><li><a href="时间序列分析.chapter-9.html">九、动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">十、ARCH 与 GARCH</a></li></ol>
     </aside>
   </main>
 

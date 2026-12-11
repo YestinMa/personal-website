@@ -33,7 +33,7 @@
     <article class="article-main">
       <div class="article-mobile-nav">
         <details><summary>All Notes</summary><ol class="article-nav" data-note-list></ol></details>
-        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="时间序列分析.html">Lecture 1 平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">Lecture 2 渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">Lecture 3 GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html" aria-current="page">Lecture 4 GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">Lecture 5 单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">Lecture 6 向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">Lecture 7 协整</a></li><li><a href="时间序列分析.chapter-8.html">Lecture 8 因子模型</a></li><li><a href="时间序列分析.chapter-9.html">Lecture 9 动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">Lecture 10 ARCH 与 GARCH</a></li></ol></details>
+        <details><summary>Chapters</summary><ol class="article-nav" data-chapter-links><li><a href="时间序列分析.html">一、平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">二、渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">三、GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html" aria-current="page">四、GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">五、单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">六、向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">七、协整</a></li><li><a href="时间序列分析.chapter-8.html">八、因子模型</a></li><li><a href="时间序列分析.chapter-9.html">九、动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">十、ARCH 与 GARCH</a></li></ol></details>
       </div>
       <nav class="article-breadcrumb" aria-label="面包屑导航">
         <a href="../notes-blogs.html">Notes &amp; Blogs</a>
@@ -44,7 +44,7 @@
       <div class="article-meta">
         <span>笔记</span><span>2025-09-01</span><span>study</span>
       </div>
-      <div class="article-content"><h2>Lecture 4 GMM 检验</h2><h3>4.1 GMM 假设检验框架</h3><p>设参数 <span data-tex="inline">\theta\in\mathbb{R}^p</span>，要检验 k 个非线性限制 <span data-tex="inline">H_0:h(\theta_0)=0</span>，其中 <span data-tex="inline">h:\mathbb{R}^p\to\mathbb{R}^k</span>，Jacobian</p><p><span data-tex="inline">H(\theta)=\partial h(\theta)/\partial\theta^\top</span> 在原假设下满行秩。GMM 中的 Wald、似然比型和 LM 检验与极值估计中的三大检验相对应。在常规条件和正确设定下，它们渐近等价，并收敛到 <span data-tex="inline">\chi_k^2</span>。</p><p>参数限制检验 VS 矩条件检验</p><h3>4.2 极值估计中的三大检验</h3><p>设无约束估计量为 <span data-tex="inline">\widehat{\theta}</span>，受限估计量为 <span data-tex="inline">\widetilde{\theta}=\arg\min_{\theta:h(\theta)=0}Q_n(\theta)</span>。</p><ul><li><strong>Wald 检验</strong></li></ul><p>若 <span data-tex="inline">\sqrt{n}(\widehat{\theta}-\theta_0)\xrightarrow{d}\mathcal{N}(0,V)</span>，Wald 统计量为</p><div class="math-block" data-tex="display">W
+      <div class="article-content"><h2>四、GMM 检验</h2><h3>4.1 GMM 假设检验框架</h3><p>设参数 <span data-tex="inline">\theta\in\mathbb{R}^p</span>，要检验 k 个非线性限制 <span data-tex="inline">H_0:h(\theta_0)=0</span>，其中 <span data-tex="inline">h:\mathbb{R}^p\to\mathbb{R}^k</span>，Jacobian</p><p><span data-tex="inline">H(\theta)=\partial h(\theta)/\partial\theta^\top</span> 在原假设下满行秩。GMM 中的 Wald、似然比型和 LM 检验与极值估计中的三大检验相对应。在常规条件和正确设定下，它们渐近等价，并收敛到 <span data-tex="inline">\chi_k^2</span>。</p><p>参数限制检验 VS 矩条件检验</p><h3>4.2 极值估计中的三大检验</h3><p>设无约束估计量为 <span data-tex="inline">\widehat{\theta}</span>，受限估计量为 <span data-tex="inline">\widetilde{\theta}=\arg\min_{\theta:h(\theta)=0}Q_n(\theta)</span>。</p><ul><li><strong>Wald 检验</strong></li></ul><p>若 <span data-tex="inline">\sqrt{n}(\widehat{\theta}-\theta_0)\xrightarrow{d}\mathcal{N}(0,V)</span>，Wald 统计量为</p><div class="math-block" data-tex="display">W
 =
 n\,h(\widehat{\theta})^\top
 \left[
@@ -64,11 +64,11 @@ n\,
 \overline{m}(\widehat{\theta})^\top
 \widehat{\Omega}^{-1}
 \overline{m}(\widehat{\theta}).</div><p>在原假设“全部矩条件均正确”下，<span data-tex="inline">J\xrightarrow{d}\chi_{r-p}^2</span>。拒绝原假设表示至少一个矩条件与数据不相容，但不能直接指出是哪一个条件错误。J 检验同时依赖结构模型、工具变量外生性和协方差估计，因此“不拒绝”也不代表模型一定正确。</p><ul><li>差分Hansen检验：比较加入某组矩条件前后的 J 统计量，检验这组新增矩条件是否有效。</li></ul><h3>4.3 检验的实施原则</h3><ul><li>先明确原假设对应参数限制还是矩条件有效性；</li><li>参数限制可在 Wald、LR 型和 LM 中选择；</li><li>工具变量或模型整体有效性使用 Hansen J 或差分 J；</li><li>时间序列矩条件必须使用 HAC 协方差；</li><li>弱识别、协方差矩阵病态和大量工具变量会扭曲卡方近似；</li><li>拒绝综合设定检验后，应通过分组矩条件和经济逻辑定位问题。</li></ul></div>
-    <nav class="chapter-pagination" aria-label="相邻章节"><a href="时间序列分析.chapter-3.html">← Lecture 3 GMM 估计</a> <a href="时间序列分析.chapter-5.html">Lecture 5 单位根与非平稳性 →</a></nav></article>
+    <nav class="chapter-pagination" aria-label="相邻章节"><a href="时间序列分析.chapter-3.html">← 三、GMM 估计</a> <a href="时间序列分析.chapter-5.html">五、单位根与非平稳性 →</a></nav></article>
 
     <aside class="article-nav article-side-nav article-outline" aria-label="Chapters">
       <h2>Chapters</h2>
-      <ol data-chapter-links><li><a href="时间序列分析.html">Lecture 1 平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">Lecture 2 渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">Lecture 3 GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html" aria-current="page">Lecture 4 GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">Lecture 5 单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">Lecture 6 向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">Lecture 7 协整</a></li><li><a href="时间序列分析.chapter-8.html">Lecture 8 因子模型</a></li><li><a href="时间序列分析.chapter-9.html">Lecture 9 动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">Lecture 10 ARCH 与 GARCH</a></li></ol>
+      <ol data-chapter-links><li><a href="时间序列分析.html">一、平稳性与 ARMA 模型</a></li><li><a href="时间序列分析.chapter-2.html">二、渐近理论</a></li><li><a href="时间序列分析.chapter-3.html">三、GMM 估计</a></li><li><a href="时间序列分析.chapter-4.html" aria-current="page">四、GMM 检验</a></li><li><a href="时间序列分析.chapter-5.html">五、单位根与非平稳性</a></li><li><a href="时间序列分析.chapter-6.html">六、向量自回归（VAR）</a></li><li><a href="时间序列分析.chapter-7.html">七、协整</a></li><li><a href="时间序列分析.chapter-8.html">八、因子模型</a></li><li><a href="时间序列分析.chapter-9.html">九、动态因子模型</a></li><li><a href="时间序列分析.chapter-10.html">十、ARCH 与 GARCH</a></li></ol>
     </aside>
   </main>
 

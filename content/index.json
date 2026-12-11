@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T05:35:00.563Z",
+  "generatedAt": "2026-12-11T05:53:35.282Z",
   "blog": [],
   "notes": [
     {
@@ -127,43 +127,43 @@
       "href": "notes/时间序列分析.html",
       "chapters": [
         {
-          "title": "Lecture 1 平稳性与 ARMA 模型",
+          "title": "一、平稳性与 ARMA 模型",
           "status": "Ready"
         },
         {
-          "title": "Lecture 2 渐近理论",
+          "title": "二、渐近理论",
           "status": "Ready"
         },
         {
-          "title": "Lecture 3 GMM 估计",
+          "title": "三、GMM 估计",
           "status": "Ready"
         },
         {
-          "title": "Lecture 4 GMM 检验",
+          "title": "四、GMM 检验",
           "status": "Ready"
         },
         {
-          "title": "Lecture 5 单位根与非平稳性",
+          "title": "五、单位根与非平稳性",
           "status": "Ready"
         },
         {
-          "title": "Lecture 6 向量自回归（VAR）",
+          "title": "六、向量自回归（VAR）",
           "status": "Ready"
         },
         {
-          "title": "Lecture 7 协整",
+          "title": "七、协整",
           "status": "Ready"
         },
         {
-          "title": "Lecture 8 因子模型",
+          "title": "八、因子模型",
           "status": "Ready"
         },
         {
-          "title": "Lecture 9 动态因子模型",
+          "title": "九、动态因子模型",
           "status": "Ready"
         },
         {
-          "title": "Lecture 10 ARCH 与 GARCH",
+          "title": "十、ARCH 与 GARCH",
           "status": "Ready"
         }
       ],
@@ -173,7 +173,7 @@
       "title": "机器学习的数学原理",
       "slug": "机器学习的数学原理",
       "date": "2025-08-31",
-      "lastEditedTime": "2026-12-11T05:26:00.000Z",
+      "lastEditedTime": "2026-12-11T05:51:00.000Z",
       "category": "study",
       "tags": [
         "study",
@@ -202,6 +202,30 @@
         {
           "title": "五、支持向量机",
           "status": "Ready"
+        },
+        {
+          "title": "六、指数族模型",
+          "status": "Not ready"
+        },
+        {
+          "title": "七、期望最大算法与高斯混合模型",
+          "status": "Not ready"
+        },
+        {
+          "title": "八、概率图模型",
+          "status": "Not ready"
+        },
+        {
+          "title": "九、变分推断",
+          "status": "Not ready"
+        },
+        {
+          "title": "十、马尔科夫链蒙特卡洛",
+          "status": "Not ready"
+        },
+        {
+          "title": "隐马尔科夫模型",
+          "status": "Not ready"
         }
       ],
       "kind": "notes"
