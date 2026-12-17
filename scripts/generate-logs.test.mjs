@@ -42,6 +42,14 @@ test('日志从功能提交起算，保留历史版本与特殊字符，重复�
     const pushed = generateLogs(cwd, pushes);
     assert.ok(pushed.entries.every(({ pushedAt }) => pushedAt === '2026-10-28T02:30:45.000Z'));
     assert.deepEqual(generateLogs(cwd, [...pushes].reverse()), pushed);
+    // 两条历史记录来自同一次推送；新增提交仍应取首次工作流时间。
+    const original = '2026-10-27T08:15:23.123Z';
+    const history = Object.fromEntries(data.entries.slice(1).map(({ sha }) => [sha, original]));
+    const times = (runs) => generateLogs(cwd, runs, history).entries.map(({ pushedAt }) => pushedAt);
+    assert.deepEqual(times([]), [null, original, original]);
+    assert.deepEqual(times(pushes), [pushes[1].pushedAt, original, original]);
+    assert.deepEqual(times([...pushes].reverse()), times(pushes));
+    assert.throws(() => generateLogs(cwd, pushes, { [head]: 'invalid' }), /历史推送时间无效/);
     git('checkout', 'old-branch');
     writeFileSync(join(cwd, 'branch.txt'), 'branch', { encoding: 'utf8' });
     commit('feat: 分支功能');

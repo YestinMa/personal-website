@@ -1,9 +1,11 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+const historicalPushTimes = JSON.parse(readFileSync(new URL('./historical-push-times.json', import.meta.url), 'utf8'));
 
 function git(cwd, ...args) {
   return execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).trim();
@@ -34,7 +36,7 @@ export async function fetchPushRuns(repository, token, request = fetch) {
   return pushes;
 }
 
-export function generateLogs(cwd = repoRoot, pushes = []) {
+export function generateLogs(cwd = repoRoot, pushes = [], history = historicalPushTimes) {
   if (git(cwd, 'rev-parse', '--is-shallow-repository') === 'true') {
     throw new Error('生成完整日志需要完整 Git 历史，请使用 fetch-depth: 0。');
   }
@@ -48,7 +50,16 @@ export function generateLogs(cwd = repoRoot, pushes = []) {
   // 排除起点以前已可达的历史，保留之后合入主线的分支提交；拓扑顺序确保新提交在前。
   const range = boundary === 0 ? ['HEAD'] : ['HEAD', `^${commits[boundary - 1]}`];
   const shas = git(cwd, 'rev-list', '--topo-order', ...range).split('\n').filter(Boolean);
+  // 历史重写后，旧工作流只关联原 SHA。先锁定已核验的首次推送时间，避免重发覆盖。
   const pushTimes = new Map();
+  for (const sha of shas) {
+    if (!Object.hasOwn(history, sha)) continue;
+    const time = history[sha];
+    if (!Number.isFinite(Date.parse(time)) || new Date(time).toISOString() !== time) {
+      throw new Error(`历史推送时间无效：${sha}`);
+    }
+    pushTimes.set(sha, time);
+  }
   const targetShas = new Set(shas);
   // 一次推送可包含多个提交；按首次触发时间归属，重跑或后续推送不覆盖原时间。
   for (const push of [...pushes].sort((a, b) => a.pushedAt.localeCompare(b.pushedAt))) {
