@@ -5,7 +5,7 @@ date: "2024-11-10"
 lastEditedTime: "2026-12-11T05:22:00.000Z"
 renderVersion: "13"
 layoutRevision: ""
-chapterRevision: "[[\"433db726-82a8-81de-ad41-dc20baff4a21\",\"一、程序设计基础篇\",\"2026-12-11T05:21:00.000Z\",\"Ready\"],[\"433db726-82a8-8138-9058-eae8fa4004ac\",\"二、数据结构篇\",\"2026-12-11T05:22:00.000Z\",\"Ready\"],[\"433db726-82a8-81b1-959c-d5d6fd2ea19a\",\"三、算法篇\",\"2026-12-11T05:22:00.000Z\",\"Ready\"],[\"433db726-82a8-811e-99a4-d106f26db5ef\",\"四、数据分析篇（上）\",\"2026-12-11T05:22:00.000Z\",\"Draft\"],[\"433db726-82a8-81c9-8be9-f55996b58d6a\",\"五、数据分析篇（下）\",\"2026-12-11T05:22:00.000Z\",\"Draft\"],[\"433db726-82a8-81f1-8d24-c2e8a81edb81\",\"六、数值计算与统计推断\",\"2026-12-11T05:22:00.000Z\",\"Draft\"],[\"433db726-82a8-81d2-918f-dbeb5c015afd\",\"七、机器学习篇\",\"2026-12-11T05:22:00.000Z\",\"Draft\"],[\"433db726-82a8-8111-bf7b-d651469474c0\",\"八、深度学习篇\",\"2026-12-11T05:22:00.000Z\",\"Draft\"],[\"433db726-82a8-8124-a69e-db3020fb5533\",\"九、数据库篇\",\"2026-12-11T05:22:00.000Z\",\"Draft\"],[\"433db726-82a8-811c-bd10-ecd744c6cae7\",\"十、WEB与爬虫篇\",\"2026-12-11T03:32:00.000Z\",\"Not ready\"],[\"433db726-82a8-81b1-84c8-ec51fc735e43\",\"十一、项目架构篇\",\"2026-12-11T03:32:00.000Z\",\"Not ready\"]]"
+chapterRevision: "[[\"433db726-82a8-81de-ad41-dc20baff4a21\",\"一、程序设计基础篇\",\"2026-12-11T05:21:00.000Z\",\"Ready\"],[\"433db726-82a8-8138-9058-eae8fa4004ac\",\"二、数据结构篇\",\"2026-12-11T05:22:00.000Z\",\"Ready\"],[\"433db726-82a8-81b1-959c-d5d6fd2ea19a\",\"三、算法篇\",\"2026-12-11T05:22:00.000Z\",\"Ready\"],[\"433db726-82a8-811e-99a4-d106f26db5ef\",\"四、数据分析篇（上）\",\"2026-12-18T05:44:00.000Z\",\"Draft\"],[\"433db726-82a8-81c9-8be9-f55996b58d6a\",\"五、数据分析篇（下）\",\"2026-12-11T05:22:00.000Z\",\"Draft\"],[\"433db726-82a8-81f1-8d24-c2e8a81edb81\",\"六、数值计算与统计推断\",\"2026-12-11T05:22:00.000Z\",\"Draft\"],[\"433db726-82a8-81d2-918f-dbeb5c015afd\",\"七、机器学习篇\",\"2026-12-11T05:22:00.000Z\",\"Draft\"],[\"433db726-82a8-8111-bf7b-d651469474c0\",\"八、深度学习篇\",\"2026-12-11T05:22:00.000Z\",\"Draft\"],[\"433db726-82a8-8124-a69e-db3020fb5533\",\"九、数据库篇\",\"2026-12-11T05:22:00.000Z\",\"Draft\"],[\"433db726-82a8-811c-bd10-ecd744c6cae7\",\"十、WEB与爬虫篇\",\"2026-12-11T03:32:00.000Z\",\"Not ready\"],[\"433db726-82a8-81b1-84c8-ec51fc735e43\",\"十一、项目架构篇\",\"2026-12-11T03:32:00.000Z\",\"Not ready\"]]"
 category: "study"
 tags: ["coding","study"]
 status: "Published"
@@ -3316,104 +3316,178 @@ def prim(graph, start):
 
 ## 四、数据分析篇（上）
 
-### 4\.1 NumPy库、数组与向量化计算
+### 4\.1 NumPy 库、数组与向量化计算
 
-#### （1）多维数组对象ndarray
+NumPy（Numerical Python）是 Python 科学计算的基础库，提供多维数组对象 `ndarray`、向量化运算、广播、数值统计和随机数生成等功能。
 
-**① ndarray的生成**
+本节重点关注四个概念：**形状（shape）、轴（axis）、数据类型（dtype）和内存（memory）**。学习数组操作时，应关注输入与输出的形状、运算沿哪个轴执行、数据类型是否合适，以及结果是否与原数组共享内存、操作是否会修改原数组。本节统一使用 `import numpy as np` 导入 NumPy。
 
-可以使用`np\.array()` 生成。
+学习 NumPy 有两个主要目的：
+
+- **提高代码运行效率。** 处理大量数值数据时，可以用向量化运算代替显式的 Python `for` 循环，利用 NumPy 的底层优化。pandas 的许多批量运算也利用了这些优化。
+- **为学习深度学习打基础。** PyTorch 中的张量（Tensor）与 NumPy 的 `ndarray` 有许多相似之处，也支持 GPU 加速和自动微分。索引、切片、广播和维度变换等知识都可以迁移到张量运算中。
+#### （1）多维数组对象 ndarray
+
+**① ndarray 的生成与基本属性**
+
+`ndarray`（N\-dimensional array）是 NumPy 的核心数据结构。同一个数组具有统一的 `dtype`，普通数值数组因此能够以较紧凑的方式存储和计算数据。
 
 ```python
-data1 = [1,2,3,4]
+data1 = [1, 2, 3, 4]
 arr1 = np.array(data1)
-#>>array([5, 6, 7, 8])
+# array([1, 2, 3, 4])
 
-data2 = [[1,2,3,4],[5,6,7,8]]
+data2 = [[1, 2, 3, 4], [5, 6, 7, 8]]
 arr2 = np.array(data2)
-#>>array([[1, 2, 3, 4],
+# array([[1, 2, 3, 4],
 #        [5, 6, 7, 8]])
 ```
 
-- `arr\.ndim` 用于检查数组的维度
-- `arr\.shape` 用于表征每一维度的数量
-- `arr\.dtype` 用于检查**数组中元素的类型**（**数据中的元素都是同类型的**）
-- 给定长度和形状后，zeros可以一次性创造全0数组，ones可以一次性创造全1数组。
+- `arr\.ndim` 表示数组的维数，即轴的个数。
+- `arr\.shape` 是由各轴长度组成的元组。
+- `arr\.dtype` 描述数组元素的数据类型。
+**以下为一些快捷创建数组的方式（注意创建和转换的区别）：**
+
+| 创建函数 | 作用 |
+| --- | --- |
+| `np\.array(obj, dtype=None)` | 从列表、元组或其他数组等**创建**数组 |
+| `np\.asarray(obj, dtype=None)` | **转换**为数组，尽可能避免复制 |
+| `np\.zeros(shape)` | 创建全 0 数组 |
+| `np\.ones(shape)` | 创建全 1 数组 |
+| `np\.full(shape, fill\_value)` | 创建指定值填充的数组 |
+| `np\.empty(shape)` | 创建未初始化的数组，使用前应赋值 |
+| `np\.zeros\_like(arr)`、`np\.ones\_like(arr)` | 默认创建与原数组形状和数据类型相同的全 0 或全 1 数组 |
+| `np\.empty\_like(arr)`、`np\.full\_like(arr, value)` | 默认沿用原数组的形状和数据类型，分别创建未初始化的数组和填充指定值的数组 |
+| `np\.arange(start, stop, step)` | 按步长生成等差数列，通常不包含终点 |
+| `np\.linspace(start, stop, num)` | 按指定数量生成等距数值，默认包含终点 |
+| `np\.eye(N)`、`np\.identity(n)` | 创建单位矩阵（`eye` 也支持非方阵及偏移对角线） |
+
 ```python
 arr_zeros = np.zeros(10)
-arr_ones = np.ones((2,3)) #如果需要指定形状，则要传入一个shape元组
-arr_ones2 = np.zeros_like(arr2) #创建一个形状和arr2相同的全0数组
+arr_ones = np.ones((2, 3))
+arr_zeros2 = np.zeros_like(arr2)
+
+np.arange(0, 10, 2)     # array([0, 2, 4, 6, 8])
+np.linspace(0, 1, 5)    # array([0.  , 0.25, 0.5 , 0.75, 1.  ])
+np.full((2, 3), 7)      # 2 × 3 的全 7 数组
+np.eye(3)               # 3 × 3 的单位矩阵
 ```
 
-- `np\.arange` 是Python内建函数range的数组版
+- `np\.arange()` 类似于 Python 内置的 `range()`，但返回的是数组。
 
-**② ndarray的数据类型**
+**② ndarray 的数据类型**
 
-- dtype 是 NumPy 中用来**描述数组中元素类型的对象**，表示数据的类型（data type）。当你创建NumPy数组时，**dtype决定了数组中每个元素的存储类型，以及它们在内存中的表示方式**。
-- dtype类型为数据类型 跟一个**表示元素位数的数字**，例如int32。
-- 当需要在内存或硬盘上做深入的存取操作时，才需要了解dtype。
+`dtype` 是描述数组元素数据类型的对象，决定每个元素在内存中的表示方式。
 
-**③ dtype的类型转化**
+- 常见数值类型名称中的数字表示每个元素占用的位数。例如，`int32` 表示 32 位有符号整数。
+- 选择 `dtype` 时，需要考虑数值范围、精度和存储空间。
 
-`arr\.astype()` 方法（astype方法**总会生成一个新的数组**）
+**③ 数据类型转换**
+
+`arr\.astype(dtype)` 用于转换数组的数据类型，默认创建新数组；当指定 `copy=False` 且原数组满足转换要求时，可以直接返回原数组。
 
 ```python
-arr_string = np.array([3.7,-1.2,5.6,4.7],dtype = str)
-#在生成数组的时候，用dtype=进行指定（这里书上给的是dtype = np.string，区别在哪里？）
+arr_string = np.array([3.7, -1.2, 5.6, 4.7], dtype=str)
 arr_float = arr_string.astype(float)
+# array([ 3.7, -1.2,  5.6,  4.7])
+
+arr_float.astype(int)
+# array([ 3, -1,  5,  4])
 ```
 
-**④ numpy数组算数（向量化）**
+**④ NumPy 数组的算术运算（向量化）**
 
-- 向量化指可以**批量对数组进行操作**，而不用使用for循环
-- 支持**加减乘除幂**等标量计算
-- 同尺寸的数组进行比较，会产生一个布尔值数组
-- 不同shape的数组计算：广播特性（略）
-#### numpy索引与切片
+- 向量化运算可以批量处理数组元素，无需显式编写 `for` 循环。
+- 数组与标量之间可以逐元素进行加、减、乘、除和乘方等运算。
+- 形状相同或可广播的数值数组逐元素比较时，会得到布尔数组。
 
-- 一维索引较为简单，与前面的基本相似
-- 区别于列表切片，数组的切片是原数组的**视图**，意味着数据并**不是被复制了**，任何对于视图的修改都会反映到原数组上
+**⑤ 广播（broadcasting）**
+
+广播（Broadcasting）是 NumPy 中的一种数组运算机制，它允许**形状不同但满足一定兼容条件的数组进行逐元素运算**。举个例子：
+
+```python
+a = np.array([[1, 2, 3],
+              [4, 5, 6]])
+
+b = np.array([10, 20, 30])
+
+a + b
+# array([[11, 22, 33],
+#        [14, 25, 36]])
+# 运算时，b 按形状 (2, 3) 参与广播，原数组的形状仍为 (3,)。
+```
+
+![](../content/assets/notes/python程序设计与数据科学/image-65.png)
+
+广播规则：NumPy 从数组 `shape` 的**最右侧维度开始，逐维向左比较**。两个维度兼容，需要满足以下任意一个条件：
+
+- **两个维度的长度相等。**
+- **其中一个维度的长度为 1。**
+如果两个数组的维度数量不同，则在维度较少的数组的 `shape` 左侧补 1，再进行比较。
+
+```plain text
+数组 A：       (8, 1, 6, 1)
+数组 B：          (7, 1, 5)
+左侧补 1 后：  (1, 7, 1, 5)
+                ↓  ↓  ↓  ↓
+广播结果：     (8, 7, 6, 5)
+```
+
+#### （2）数组索引与切片
+
+**① 一维数组的索引与切片**
+
+一维数组的索引、切片与 Python 列表类似；区别在于：基本切片返回**数组视图（View）**，通常共享原数组的数据内存。
+
 ```python
 arr_or = np.arange(10)
 arr_slice = arr_or[5:8]
 arr_slice[:] = arr_slice**2
 arr_or
-#>>array([ 0,  1,  2,  3,  4, 25, 36, 49,  8,  9])
-#这里可以看到：对切片的修改影响的原数组！
+# array([ 0,  1,  2,  3,  4, 25, 36, 49,  8,  9])
+# 修改切片视图也会改变原数组。
 ```
 
-- 切片操作
-```python
-arr2d = np.array([[1,2,3],
-                 [4,5,6],
-                 [7,8,9]])
+**② 二维数组的索引与切片**
 
-arr2d[1,:2] #返回第二行的前两列，是一个一维数组，np.shape() = (2,)
-arr2d[1:2,:2]
-#返回了一个二维数组, np.shape() = (1,2)
+```python
+arr2d = np.array([[1, 2, 3],
+                  [4, 5, 6],
+                  [7, 8, 9]])
+
+arr2d[1, :2]    # array([4, 5])，shape 为 (2,)
+arr2d[1:2, :2]  # array([[4, 5]])，shape 为 (1, 2)
+arr2d[:, 1]     # array([2, 5, 8])
+arr2d[::-1, :]  # 反转行的顺序
 ```
 
-#### 布尔索引
+- 省略号 `\.\.\.` 可以代替若干未显式指定的完整切片。例如，对三维数组 `arr\[\.\.\., 0\]` 等价于 `arr\[:, :, 0\]`。
+
+**③ 布尔索引**
+
+布尔索引根据布尔数组筛选数据，常用于条件过滤。
 
 ```python
-names = np.array(['Bob','Joe','Alice','Bob','Will','Joe','Joe'])
-names == 'Bob' #生成一个布尔值数组
-data[names == 'Bob'] #可以将这个数组作为索引传入，筛选出满足条件的行
+names = np.array(['Bob', 'Joe', 'Alice', 'Bob', 'Will', 'Joe', 'Joe'])
+data = np.arange(14).reshape(7, 2)
+names == 'Bob'        # 生成布尔数组
+data[names == 'Bob']  # 筛选姓名为 Bob 的行
 ```
 
-- 当布尔值数组的长度不正确时，该方法不会报错，因此要小心。
-- 用~可以对索引条件取反,用&和\|表示且与或，注意不是**not,and,or**\.
+- 用一维布尔数组筛选行时，其长度应与数据的行数一致。长度不匹配通常会引发 `IndexError`。
+- 对布尔数组，用 `~` 取反，用 `&` 和 `\|` 分别表示逐元素的“与”和“或”，不能用 Python 的 `not`、`and`、`or` 代替。
 ```python
-condition = name == 'Alice'
+condition = names == 'Alice'
 data[~condition]
 ```
+- 布尔索引读取数据时返回**副本**，修改副本不会影响原数组。直接对布尔索引或基本切片赋值则会修改原数组。
 
-- 使用布尔值索引选择数据时，总是生成数据的**拷贝**,即不改变原数组。（对数组的切片进行赋值时，会改变原数组）
-#### 神奇索引
+**④ 花式索引（Fancy Indexing）**
 
-- 在索引中传入的不再是一个整数或者整数范围，而是一个列表或者数组
+花式索引可以使用整数列表或整数数组来指定多个位置。下面的行索引和列索引按位置配对：
+
 ```python
-arr3 = np.arange(32).reshape((8,4))
+arr3 = np.arange(32).reshape(8, 4)
 # array([[ 0,  1,  2,  3],
 #        [ 4,  5,  6,  7],
 #        [ 8,  9, 10, 11],
@@ -3423,31 +3497,121 @@ arr3 = np.arange(32).reshape((8,4))
 #        [24, 25, 26, 27],
 #        [28, 29, 30, 31]])
 
-arr3[[1,5,7,2],[0,3,1,2]] #神奇索引
+arr3[[1, 5, 7, 2], [0, 3, 1, 2]]  # 按行、列索引配对取值
 # array([ 4, 23, 29, 10])
 ```
 
-#### 数组转置与换轴
+#### （3）数组形状变换与轴操作
 
-- 二维数组可用 `A\.T` 或 `A\.transpose()` 转置；`\.T` 是属性，不带括号。
-- 计算矩阵的内积`np\.dot()`
-二维数组 \(A\) 与其转置的矩阵乘积是 \(AA^{\mathsf T}\)，可写为 `A @ A\.T` 或 `np\.dot(A, A\.T)`。
+**① 形状变换与升降维**
 
-- 对于更高维度的数组，transpose方法可以接收**包含轴编号的元组**，用于置换轴
+| 函数或方法 | 作用 |
+| --- | --- |
+| `arr\.reshape(shape)` | 保持元素总数不变，重新组织数组形状 |
+| `arr\.flatten()` | 展平为一维数组，返回拷贝 |
+| `arr\.ravel()` | 展平为连续的一维数组，尽可能返回视图 |
+| `np\.squeeze(arr, axis=None)` | 移除长度为 1 的轴 |
+| `np\.expand\_dims(arr, axis)` | 在指定位置插入长度为 1 的轴 |
+| `np\.newaxis` | 在索引过程中插入新轴，等价于 `None` |
+
 ```python
-arr4 = np.arange(24).reshape((2,3,4))
-arr_transpose = arr4.transpose((1,0,2)) #将第一个轴和第二个轴进行置换
-arr_transpose.shape  # (3, 2, 4)
+arr = np.arange(24)
+arr.reshape(4, -1).shape     # (4, 6)
+arr.reshape(-1, 3).shape     # (8, 3)
+arr.reshape(2, -1, 3).shape  # (2, 4, 3)
 ```
 
-- 转置是换轴的一个特例，换轴还有通用方法`swapaxes()`
-#### 通用函数：快速逐元素数组函数
+- `reshape()` 中可以指定一个 `\-1`，由 NumPy 根据元素总数推断该轴的长度。它尽可能返回视图，必要时复制数据。
+```python
+arr = np.array([1, 2, 3])
+arr.shape                      # (3,)
+arr[:, np.newaxis].shape       # (3, 1)
+arr[np.newaxis, :].shape       # (1, 3)
+np.expand_dims(arr, axis=1).shape  # (3, 1)
+np.squeeze(arr[:, None], axis=1).shape  # (3,)
+```
 
-通用函数ufunc
+- 一维数组 `(N,)` 没有行向量、列向量之分，不能单靠 `\.T` 将它转换成列向量；需要显式增加一个轴。
 
-#### 一元通用函数
+**② 转置与换轴**
 
-- 一元通用函数**只需要一个输入数组**。它对每个元素进行操作，并返回一个新的数组。
+二维数组可用 `A\.T` 或 `A\.transpose()` 转置；`\.T` 是属性，不带括号。
+
+```python
+A = np.array([[1, 2, 3], [4, 5, 6]])
+A.T
+# array([[1, 4],
+#        [2, 5],
+#        [3, 6]])
+```
+
+- 二维数组 \(A\) 与其转置的矩阵乘积是 \(AA^{\mathsf T}\)，可写为 `A @ A\.T` 或 `np\.dot(A, A\.T)`。
+- 对于高维数组，`transpose()` 可以接收轴编号组成的元组，指定新的轴顺序。
+```python
+arr4 = np.arange(24).reshape(2, 3, 4)
+arr_transpose = arr4.transpose((1, 0, 2))  # 交换第 0 轴和第 1 轴
+arr_transpose.shape  # (3, 2, 4)
+```
+- `swapaxes()` 用于交换两个指定的轴。
+
+#### （4）数组拼接与拆分
+
+**① 拼接与堆叠**
+
+| 函数 | 作用 |
+| --- | --- |
+| `np\.concatenate(arrays, axis=0)` | 沿已有轴拼接；其他轴长度必须一致 |
+| `np\.stack(arrays, axis=0)` | 新建一个轴并堆叠数组；输入形状必须一致 |
+| `np\.vstack(arrays)` | 沿行方向堆叠，对一维输入先视为行向量 |
+| `np\.hstack(arrays)` | 二维及以上沿第 1 轴拼接；一维沿第 0 轴拼接 |
+| `np\.column\_stack(arrays)` | 将一维数组视为列向量后拼接 |
+
+```python
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+
+np.concatenate((a, b))
+# array([1, 2, 3, 4, 5, 6])，shape: (6,)
+
+np.stack((a, b), axis=0)
+# array([[1, 2, 3],
+#        [4, 5, 6]])，shape: (2, 3)
+
+np.stack((a, b), axis=1)
+# array([[1, 4],
+#        [2, 5],
+#        [3, 6]])，shape: (3, 2)
+```
+
+**② 拆分与重复**
+
+| 函数 | 作用 |
+| --- | --- |
+| `np\.split(arr, indices\_or\_sections, axis=0)` | 按指定切分点或等分数量拆分数组 |
+| `np\.array\_split(arr, indices\_or\_sections, axis=0)` | 按份数拆分时，即使不能整除，也可分成长度相差至多 1 的各份 |
+| `np\.hsplit()`、`np\.vsplit()` | 分别进行水平、垂直拆分 |
+| `np\.repeat(arr, repeats, axis=None)` | 重复各个元素 |
+| `np\.tile(arr, reps)` | 按指定次数重复整个数组或子数组 |
+
+```python
+arr = np.arange(6)
+np.split(arr, 3)        # [array([0, 1]), array([2, 3]), array([4, 5])]
+np.split(arr, [2, 5])   # [array([0, 1]), array([2, 3, 4]), array([5])]
+np.array_split(arr, 4)  # [array([0, 1]), array([2, 3]), array([4]), array([5])]
+
+np.repeat([1, 2, 3], 2)  # array([1, 1, 2, 2, 3, 3])
+np.tile([1, 2, 3], 2)    # array([1, 2, 3, 1, 2, 3])
+```
+
+#### （5）通用函数与逐元素运算
+
+通用函数（简称 **ufunc**）是 NumPy 中一种对数组进行高效逐元素运算的函数对象，支持广播、类型转换以及多种向量化运算。通用函数通常在底层使用 C 等编译语言实现循环，无需显式编写 Python 循环，因此在处理大规模数值数组时具有较高的运算效率。
+
+- 根据输入参数的数量，常见通用函数可以分为**一元通用函数**和**二元通用函数**。
+- 通用函数是 `numpy\.ufunc` 类的实例。
+**① 一元通用函数**
+
+- 一元通用函数接收一个输入，通常对数组中的每个元素分别运算。
 | 函数 | 作用 |
 | --- | --- |
 | `abs`、`fabs` | 逐元素取绝对值。 |
@@ -3462,37 +3626,80 @@ arr_transpose.shape  # (3, 2, 4)
 | `cos`、`sin`、`tan` | 余弦、正弦和正切。 |
 | `isnan` | 返回布尔数组，标记哪些元素为 NaN。 |
 
-#### 二元通用函数
+**② 二元通用函数**
 
 | 函数 | 作用 |
 | --- | --- |
 | `add`、`subtract`、`multiply`、`divide`、`power` | 逐元素加、减、乘、除、乘方。 |
 | `floor\_divide` | 整除，商向下取整。 |
 | `mod` | 取余数。 |
+| `maximum`、`minimum` | 逐元素取两个输入中的较大值、较小值。 |
 
-maximum、minimum<br\>
+#### （6）数组的副本、视图与内存机制
 
-最大值、最小值
+有些数组操作会创建视图，另一些则会创建副本。视图将数据的实际存储与组织方式分开，减少了内存分配和数据复制，是 NumPy 高效处理数组的原因之一。
 
-#### 使用数组进行面向数组编程
+- 视图（View）：不同数组对象共享底层数据，但形状、步长（stride）等元信息可以不同。
+- 副本（Copy）：拥有独立的数据缓冲区；普通数值元素的修改不影响原数组。
+![](../content/assets/notes/python程序设计与数据科学/image-66.png)
 
-#### where方法
+![](../content/assets/notes/python程序设计与数据科学/image-67.png)
 
-- `np\.where`方法是**三元表达式**的向量化版本
+假设在内存中连续存储了 6 个 `int32` 类型的整数，则底层数据缓冲区共占用 24 字节。NumPy 数组通过 `dtype`、`shape`、`strides` 等元信息描述数据的解释、组织与访问方式。其中，`strides`（步长）表示沿各个轴移动一个元素时，需要在内存中跨越的字节数。通过调整数组的形状、步长及数据访问的起始地址，NumPy 可以在不移动或复制底层数据的情况下改变数据的逻辑组织方式，并创建相应的视图。这也是基本切片、转置、部分 `reshape` 操作以及广播机制能够高效实现的重要原因。
+
+以量化研究为例，对大型因子矩阵频繁进行切片、转置或滚动窗口计算时，如果每次都复制数据，时间和内存开销都会很大。若要保留不受后续修改影响的中间结果，则应主动创建副本。
+
+#### （7）条件选择：np\.where()
+
+`np\.where()` 是 NumPy 中用于**根据条件选择数组元素**的函数。
+
 ```python
-#要求：当cond中为True时，取xarr对应值，反之则取yarr对应值
-xarr = np.array([1.1,1.2,1.3,1.4,1.5])
-yarr = np.array([2.1,2.2,2.3,2.4,2.5])
+# cond_arr 为 True 时取 xarr 的对应值，否则取 yarr 的对应值。
+xarr = np.array([1.1, 1.2, 1.3, 1.4, 1.5])
+yarr = np.array([2.1, 2.2, 2.3, 2.4, 2.5])
 cond_arr = np.array([True, False, False, True, False])
 
-result = [(x if c else y) for x, y, c in zip(xarr, yarr, cond_arr)]  #用列表推导式去生成
+result = [x if c else y for x, y, c in zip(xarr, yarr, cond_arr)]  # 列表推导式
 
-#可以简化为：
-np.where(cond_arr, xarr, yarr)
+# 用 np.where() 实现相同的选择，结果为数组。
+result = np.where(cond_arr, xarr, yarr)
 ```
 
-- np\.where的第二个和第三个参数不一定是数组，也可以是标量，例如：`np\.where(arr, 2, \-2)`
-#### 数学和统计方法
+![](../content/assets/notes/python程序设计与数据科学/image-68.png)
+
+- 三参数形式的 `np\.where()` 类似于向量化的条件表达式，但**不会短路求值**。例如，`np\.where(arr \!= 0, 1 / arr, 0)` 会先计算整个 `1 / arr`，可能触发除零警告。
+- `np\.where()` 的三个参数不必具有相同的形状，只需要满足广播规则。因此，`x` 和 `y` 也可以是标量。
+```python
+arr = np.array([-3, -1, 0, 1, 3])
+
+# 将正数替换为 2，其余替换为 -2
+np.where(arr > 0, 2, -2)
+# array([-2, -2, -2, 2, 2])
+
+# 将负数替换为 0，其余保留原值
+np.where(arr < 0, 0, arr)
+# array([0, 0, 0, 1, 3])
+```
+- 当仅传入 `condition` 时，`np\.where()` 返回满足条件的元素的索引，结果为一个由索引数组组成的元组。
+```python
+arr = np.array([[1, 5, 3],
+                [4, 2, 6]])
+
+np.where(arr > 3)
+# (array([0, 1, 1]), array([1, 0, 2]))  # 分别为行索引和列索引
+
+np.argwhere(arr > 3)
+# array([[0, 1],
+#        [1, 0],
+#        [1, 2]])
+
+# np.where(condition) 按轴组织索引，适合直接用于高级索引。
+# np.argwhere(condition) 按元素组织坐标，便于查看和处理。
+# 只需要元素本身时，可直接使用 arr[arr > 3]。
+```
+- 多分支条件可以用嵌套的 `np\.where()` 或 `np\.select()` 表达。
+
+#### （8）数学和统计方法
 
 | 方法 | 作用 |
 | --- | --- |
@@ -3505,96 +3712,158 @@ np.where(cond_arr, xarr, yarr)
 | `cumprod` | 依次累乘各元素，返回每一步的积。 |
 
 - `mean()` 和 `sum()` 默认对整个数组求均值或总和，也可以用 `axis` 指定归约的轴。例如，二维数组按 `axis=0` 归约会得到每一列的结果。
-- 布尔数组的 `sum()` 统计真值个数。例如，`(arr8 \> 9)\.sum()` 统计数组中有多少个元素大于 9。
+- 布尔数组的 `sum()` 统计真值个数。例如，`(arr2d \> 5)\.sum()` 统计数组中有多少个元素大于 5。
 - `any()` 检查是否至少有一个真值；`all()` 检查是否全为真值。
-#### sort方法
+- `keepdims=True` 将被归约的轴保留为长度 1，便于将统计结果与原数组继续进行广播运算。
+> 
+记忆技巧：设成绩表的每一行代表一名学生，每一列代表一门课程。`arr\.sum(axis=0)` 沿行的方向累加，得到每门课的全班总分；`arr\.sum(axis=1)` 沿列的方向累加，得到每名学生的各科总分。
 
-- 和列表相似，Numpy可以使用sort进行排序
-- 可以指定axis
-- 举例，如何从一个数组中选出前5%分位数？
+#### （98）排序、搜索与集合运算
+
+**① 排序与部分排序**
+
+| 函数或方法 | 作用 |
+| --- | --- |
+| `np\.sort(arr, axis=\-1)` | 返回排序后的副本 |
+| `arr\.sort(axis=\-1)` | 原地排序 |
+| `np\.argsort(arr, axis=\-1)` | 返回使数组有序的索引 |
+| `np\.partition(arr, kth)` | 局部划分，使指定位置元素处于排序后应处的位置，两侧无需有序 |
+| `np\.argpartition(arr, kth)` | 返回局部划分对应的索引 |
+
 ```python
-large_arr = np.random.randn(1000)
-large_arr_sorted = np.sort(large_arr)
-large_arr_sorted[int(0.05*len(large_arr))]
+arr = np.array([30, 10, 50, 20, 40])
+
+idx = np.argsort(arr)
+# array([1, 3, 0, 4, 2])
+
+arr[idx]
+# array([10, 20, 30, 40, 50])
 ```
 
-#### unique方法，以及其他的集合逻辑
+对于大型数组，如果只需要最大或最小的几个元素，且不要求这些元素内部有序，使用 `np\.partition()` 或 `np\.argpartition()` 通常比完整排序更快。对长度为 \(n\) 的一维数组，默认算法在单个位置划分的时间复杂度为 \(O(n)\)。例如：
 
-`np\.unique()` 返回的是数组中唯一值排序后形成的数组
-
-- 其他的集合操作，见P115
-#### 使用数组进行文件输入与输出
-
-- `np\.save(), np\.load()` 方法
-- `np\.savez()` 方法
 ```python
-np.savez('array_archive.npz', a=arr6, b=arr7, c=arr8)
-archive = np.load('array_archive.npz') #这里archive是字典形式
-archive['a'] #从字典中取出key为a的array
+stocks = np.array(["A", "B", "C", "D", "E"])
+scores = np.array([0.35, 0.82, 0.46, 0.91, 0.23])
+
+# 要求获取因子得分最高的两只股票，不要求内部有序
+stocks[np.argpartition(scores, -2)[-2:]]
 ```
 
-- 用`np\.savez\_compressed()` 将数据存入已经压缩的文件。
-#### 线性代数
-
-见【第五章：科学计算与统计建模】
-
-#### 伪随机数生成
+**② 分位数与搜索**
 
 ```python
-#两种生成（0,1）之间正态分布数据的方式
+large_arr = np.random.default_rng(42).standard_normal(1000)
+np.quantile(large_arr, 0.05)   # 5% 分位数
+np.percentile(large_arr, 5)    # 等价写法
+np.quantile(large_arr, 0.95)   # 95% 分位数，即最高 5% 的分界值
+```
+
+`np\.searchsorted()` 用于在已升序排列的数组中查找插入位置，保持数组的有序性。
+
+```python
+arr = np.array([10, 20, 20, 30])
+np.searchsorted(arr, 20, side='left')   # 1
+np.searchsorted(arr, 20, side='right')  # 3
+```
+
+**③ 集合运算**
+
+| 函数 | 作用 |
+| --- | --- |
+| `np\.unique()` | 获取不重复元素，默认排序 |
+| `np\.isin()` | 逐元素判断是否属于给定集合，返回布尔数组 |
+| `np\.intersect1d()` | 求交集 |
+| `np\.union1d()` | 求并集 |
+| `np\.setdiff1d()` | 求差集 |
+
+```python
+arr = np.array([1, 2, 2, 3, 3, 3])
+np.unique(arr, return_counts=True)
+# (array([1, 2, 3]), array([1, 2, 3]))
+
+arr[np.isin(arr, [1, 3])]
+# array([1, 3, 3, 3])
+```
+
+#### （910）使用数组进行文件输入与输出
+
+- `np\.save()` 将单个数组保存为 `\.npy` 文件，`np\.load()` 可读取该文件。
+- `np\.savez()` 将多个数组保存到一个未压缩的 `\.npz` 文件中。
+- `np\.savez\_compressed()` 将多个数组保存到一个压缩的 `\.npz` 文件中。
+```python
+np.savez('array_archive.npz', a=arr1, b=arr2, c=arr3)
+with np.load('array_archive.npz') as archive:
+    a = archive['a']  # 按键名读取数组
+```
+
+#### （1011）线性代数
+
+矩阵转置与矩阵乘法示例见本节（3）“转置与换轴”。
+
+#### （112）伪随机数生成
+
+```python
+# 两种生成标准正态分布样本的方法（均值为 0，标准差为 1）
 from random import normalvariate
-samples = [normalvariate(0,1) for _ in range(N)]
-samples_2 = np.random.normal(size = N)
+N = 1000
+samples = [normalvariate(0, 1) for _ in range(N)]
+samples_2 = np.random.normal(size=N)
 ```
 
-- np\.random介绍
+**① np\.random 的常用函数**
+
 ```python
-np.random.seed(42)  # 设置种子,以确保结果可重复
-random_numbers = np.random.rand(5) # 生成5个在[0, 1)之间的随机数
-random_integers = np.random.randint(low=1, high=10, size=5)  # 生成5个在[1, 10)之间的随机整数
-normal_samples = np.random.randn(5)  # 生成5个标准正态分布随机数
+np.random.seed(42)  # 固定种子，使后续随机序列可复现
+random_numbers = np.random.rand(5)  # 生成 5 个 在 [0, 1) 之间的随机数
+random_integers = np.random.randint(low=1, high=10, size=5)  # 生成 5 个 在 [1, 10) 之间的随机整数
+normal_samples = np.random.randn(5)  # 生成 5 个 标准正态分布随机数
 normal_samples_with_params = np.random.normal(loc=0, scale=1, size=5)  # 指定均值和标准差
-choices = np.random.choice(['apple', 'banana', 'cherry'], size=3)  # 从水果中随机选择3个
+choices = np.random.choice(['apple', 'banana', 'cherry'], size=3)  # 从水果中随机选择 3 个
 np.random.shuffle(arr)  # 原地打乱 arr 的顺序
 
-#其他分布：如poisson分布，二项分布等。
+# 其他分布包括泊松分布、二项分布等。
 ```
 
-- `rand(n)` 生成 n 个随机数；`randint(b)` 生成区间 `\[0, b)` 内的一个随机整数。
-#### 一个示例：随机游走
+- `rand(n)` 生成 n 个在 `\[0, 1)` 上均匀分布的随机数；`randint(b)` 生成区间 `\[0, b)` 内的一个随机整数。
+- 现代 NumPy 推荐通过 `np\.random\.default\_rng()` 创建独立的 `Generator` 对象。
+**② 随机游走示例**
 
 ```python
 import random
-position = 0 #设置初始位置为0
-walk = [] #承接每次游走后的position
+import matplotlib.pyplot as plt
+position = 0  # 初始位置
+walk = []  # 记录每一步结束后的位置
 steps = 1000
 for i in range(steps):
-    step = 1 if random.randint(0,1) else -1 #返回的1和0可以被看做是布尔值
+    step = 1 if random.randint(0, 1) else -1  # 等概率向前或向后移动一步
     position += step
     walk.append(position)
 plt.plot(walk)
 ```
 
 ```python
-#用numpy去实现
+# 用 NumPy 实现单次随机游走
 ran = np.random.randint(0, 2, 1000)
-steps = np.where(ran >0,1,-1)
+steps = np.where(ran > 0, 1, -1)
 walk = np.cumsum(steps)
 ```
 
 ```python
-#一次性模拟多个随机游走
+# 同时模拟多条随机游走路径
 nwalks = 5000
 nsteps = 1000
-draws = np.random.randint(0,2,size=(nwalks,nsteps))
+draws = np.random.randint(0, 2, size=(nwalks, nsteps))
 steps = np.where(draws > 0, 1, -1)
-walks = steps.cumsum(1)
+walks = steps.cumsum(axis=1)
 
-# 只对实际触及 ±30 的路径求第一次；数组第 0 列对应第一步。
+# 求所有路径中最早触及 ±30 的步数。排除未触及的路径，第 0 列对应第 1 步。
 crossed = np.abs(walks) >= 30
 hit = crossed.any(axis=1)
 first_crossing_step = int(crossed[hit].argmax(axis=1).min() + 1) if hit.any() else None
 ```
+
+---
 
 ### 4\.2 Pandas库
 
@@ -3659,7 +3928,7 @@ frame['eastern'] = frame.state == 'Ohio'
 frame['area'] = pd.Series([2,2,2], index = [1,2,3])
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-65.png)
+![](../content/assets/notes/python程序设计与数据科学/image-69.png)
 
 - del方法用于移除之前的列
 #### Index(索引对象)
@@ -3710,7 +3979,7 @@ obj3[index] = 2
 
 - 对于DataFrame来说:
 - 为了更加精确处理pandas的索引，有两个方法被推出了：loc（标签索引）和iloc（整数索引）
-![](../content/assets/notes/python程序设计与数据科学/image-66.png)
+![](../content/assets/notes/python程序设计与数据科学/image-70.png)
 
 ```python
 #1.一种便利情况，用于选择单列或者列序列
@@ -3777,7 +4046,7 @@ np.random.shuffle(or_list) #这里复习一下np.random.shuffle方法，它只�
 frame2 = pd.DataFrame(np.random.normal(0,2,12).reshape(3,4), index = or_list, columns = ['d','c','b','a'])
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-67.png)
+![](../content/assets/notes/python程序设计与数据科学/image-71.png)
 
 ```python
 frame2.sort_index(axis = 1, inplace = True)
@@ -3925,7 +4194,7 @@ result = {
 frame_json = pd.DataFrame(result['students'], columns = ['name','age','courses'])
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-68.png)
+![](../content/assets/notes/python程序设计与数据科学/image-72.png)
 
 - 用`json\.load()` 和`json\.dump()` 实现**python对象**与**json对象**的相互转换。
 ```python
@@ -4103,9 +4372,9 @@ dummies = pd.get_dummies(df['key'], prefix='key')
 df_with_dummies = df.join(dummies)
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-69.png)
+![](../content/assets/notes/python程序设计与数据科学/image-73.png)
 
-![](../content/assets/notes/python程序设计与数据科学/image-70.png)
+![](../content/assets/notes/python程序设计与数据科学/image-74.png)
 
 #### 字符串操作
 
@@ -4141,25 +4410,25 @@ pieces = [x.strip() for x in val.split(',')]
 #### 正则表达式基础语法
 
 - ？表示前面的字符可出现0次或1次
-![](../content/assets/notes/python程序设计与数据科学/image-71.png)
-
-- \\\*表示前面的字符可出现0次或多次
-![](../content/assets/notes/python程序设计与数据科学/image-72.png)
-
-- \+表示前面的字符要出现1次及以上
-![](../content/assets/notes/python程序设计与数据科学/image-73.png)
-
-- \{\}可以限定前面字符出现的数量范围
-![](../content/assets/notes/python程序设计与数据科学/image-74.png)
-
-- 重复匹配：例如匹配ab单元重复出现两次以上的模式
 ![](../content/assets/notes/python程序设计与数据科学/image-75.png)
 
-- 或表达式
+- \\\*表示前面的字符可出现0次或多次
 ![](../content/assets/notes/python程序设计与数据科学/image-76.png)
 
-- 字符类
+- \+表示前面的字符要出现1次及以上
 ![](../content/assets/notes/python程序设计与数据科学/image-77.png)
+
+- \{\}可以限定前面字符出现的数量范围
+![](../content/assets/notes/python程序设计与数据科学/image-78.png)
+
+- 重复匹配：例如匹配ab单元重复出现两次以上的模式
+![](../content/assets/notes/python程序设计与数据科学/image-79.png)
+
+- 或表达式
+![](../content/assets/notes/python程序设计与数据科学/image-80.png)
+
+- 字符类
+![](../content/assets/notes/python程序设计与数据科学/image-81.png)
 
 - `\[a\-z\]` 匹配 ASCII 小写字母，`\[A\-Z\]` 匹配 ASCII 大写字母，`\[0\-9\]` 匹配 ASCII 数字。
 - `\.` 默认匹配换行符以外的任意字符。
@@ -4192,9 +4461,9 @@ print(match2.group(2)) #7890
 - 贪婪匹配（Greedy Matching）在满足正则表达式的前提下，自动匹配最长的字符串
 - 懒惰匹配~匹配最短的
 - 例子1
-![](../content/assets/notes/python程序设计与数据科学/image-78.png)
+![](../content/assets/notes/python程序设计与数据科学/image-82.png)
 
-![](../content/assets/notes/python程序设计与数据科学/image-79.png)
+![](../content/assets/notes/python程序设计与数据科学/image-83.png)
 
 贪婪匹配
 
@@ -4381,7 +4650,7 @@ plt.plot(data, 'bo--', label='Default')
 plt.plot(data, 'g-', drawstyle='steps-post', label='steps-post') #后跳步方式
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-80.png)
+![](../content/assets/notes/python程序设计与数据科学/image-84.png)
 
 #### 刻度与标签
 
@@ -4422,7 +4691,7 @@ axes.plot(np.arange(0,1000,10),np.random.normal(0,1,100), label='two')
 axes.plot(np.arange(0,1000,100),np.random.normal(0,1,10), label='three')
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-81.png)
+![](../content/assets/notes/python程序设计与数据科学/image-85.png)
 
 #### 创建图例
 
@@ -4493,7 +4762,7 @@ plt.bar(df_sum.index, df_sum)
 df_sum.plot.bar()
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-82.png)
+![](../content/assets/notes/python程序设计与数据科学/image-86.png)
 
 #### 堆叠柱状图
 
@@ -4512,7 +4781,7 @@ ax.bar(cat, g3, color='orange', bottom=[i+j for i,j in zip(g1,g2)], label='C') #
 plt.legend(loc='best')
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-83.png)
+![](../content/assets/notes/python程序设计与数据科学/image-87.png)
 
 #### 交叉柱状图
 
@@ -4754,7 +5023,7 @@ monthly = ts.resample("ME").mean()  # 时间戳按月末分组
 monthly.index = monthly.index.to_period("M")  # 结果索引改为月频 PeriodIndex
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-84.png)
+![](../content/assets/notes/python程序设计与数据科学/image-88.png)
 
 #### 降采样与聚合
 
@@ -4762,7 +5031,7 @@ monthly.index = monthly.index.to_period("M")  # 结果索引改为月频 PeriodI
 - label指定了重采样后的时间戳采用哪一侧的
   - 可以使用`offset` 对结果索引做位移操作（注意不是loffset）
 - 例如：1min\-\-5min的降采样：
-![](../content/assets/notes/python程序设计与数据科学/image-85.png)
+![](../content/assets/notes/python程序设计与数据科学/image-89.png)
 
 #### 升采样与插值
 
@@ -4795,9 +5064,9 @@ aapl_std250 =close_px_all.AAPL.rolling(250, min_periods=10).std() # 计算滚动
 # min_periods指定了最小的计算标准，如果不满足，则返回NaN
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-86.png)
+![](../content/assets/notes/python程序设计与数据科学/image-90.png)
 
-![](../content/assets/notes/python程序设计与数据科学/image-87.png)
+![](../content/assets/notes/python程序设计与数据科学/image-91.png)
 
 #### 指数加权移动平均法 EWM
 
@@ -4822,7 +5091,7 @@ ax.plot(ewma30,'g--', label='EWMA30')
 plt.legend(loc='best')
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-88.png)
+![](../content/assets/notes/python程序设计与数据科学/image-92.png)
 
 #### 二元移动窗口函数——协方差与相关系数计算
 
@@ -4887,7 +5156,7 @@ frame.index.names = ['state','color']
 # 传入多层索引要使用**分层列表**的结构
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-89.png)
+![](../content/assets/notes/python程序设计与数据科学/image-93.png)
 
 单独创建MultiIndex并复用
 
@@ -4898,7 +5167,7 @@ columns2 = ['aa','bb','cc']
 pd.MultiIndex.from_arrays([columns1, columns2])
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-90.png)
+![](../content/assets/notes/python程序设计与数据科学/image-94.png)
 
 #### （2）数据集合并
 
@@ -4917,7 +5186,7 @@ result = pd.merge(df1, df2, on='key')
 
 - on参数用于指定连接键
 - how参数用于指定连接方式
-![](../content/assets/notes/python程序设计与数据科学/image-91.png)
+![](../content/assets/notes/python程序设计与数据科学/image-95.png)
 
 - 如果左表和右表的**key列列名不同**，可以这样操作：
 ```python
@@ -4940,9 +5209,9 @@ res = pd.concat([s1,s2,s3], axis=0)
 res2 = pd.concat([s1,s2,s3], axis=1)
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-92.png)
+![](../content/assets/notes/python程序设计与数据科学/image-96.png)
 
-![](../content/assets/notes/python程序设计与数据科学/image-93.png)
+![](../content/assets/notes/python程序设计与数据科学/image-97.png)
 
 - 当**拼接的方向存在重复索引**时，可以指定join=或join\_axes=指定参与的索引
 - 可以指定 `keys` 来区分参与连接的片段。
@@ -4956,9 +5225,9 @@ res = pd.concat({'A':s1,
                  'C':s3},
                  axis=1)
 ```
-![](../content/assets/notes/python程序设计与数据科学/image-94.png)
+![](../content/assets/notes/python程序设计与数据科学/image-98.png)
 
-![](../content/assets/notes/python程序设计与数据科学/image-95.png)
+![](../content/assets/notes/python程序设计与数据科学/image-99.png)
 
 - `ignore\_index = True`用于不保留连接轴上的索引，产生一组新的索引
 **② combine\_first方法**
@@ -4979,7 +5248,7 @@ res = pd.concat({'A':s1,
 
 分组运算（GroupBy）是指按照指定字段将数据划分为若干组，分别对各组进行计算，再将结果合并的过程，又称 Split\-Apply\-Combine。
 
-![](../content/assets/notes/python程序设计与数据科学/image-96.png)
+![](../content/assets/notes/python程序设计与数据科学/image-100.png)
 
 基本语法：`df\.groupby(by, as\_index=True, sort=True, dropna=True)`
 
@@ -4994,7 +5263,7 @@ res = pd.concat({'A':s1,
 
 分组运算主要包括三类：**聚合（Aggregation）、转换（Transformation）和过滤（Filtration）。**
 
-![](../content/assets/notes/python程序设计与数据科学/image-97.png)
+![](../content/assets/notes/python程序设计与数据科学/image-101.png)
 
 **① 聚合运算 Aggregation**
 
@@ -5145,7 +5414,7 @@ pchip(3)
 # CubicSpline对象也可以调用其导数、定积分：cs(3, nu=1)、cs.integrate(2, 5)
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-98.png)
+![](../content/assets/notes/python程序设计与数据科学/image-102.png)
 
 **样条插值的过冲（Overshoot）**：插值曲线在两个相邻节点之间超出了节点值所限定的范围，产生了额外的峰值或谷值。这是因为：样条插值要满足一阶、二阶导数连续，曲线可能在节点之间继续沿原有趋势运动，随后再折返回来，从而产生过冲。
 
@@ -5288,7 +5557,7 @@ mu, sigma = result.x
 
 假设检验是指根据样本数据，利用统计量及其抽样分布，判断是否存在足够的统计证据拒绝某个总体假设的方法。Python 中的假设检验主要通过 `scipy\.stats` 实现，部分高级统计检验则由 `statsmodels` 提供。
 
-![](../content/assets/notes/python程序设计与数据科学/image-99.png)
+![](../content/assets/notes/python程序设计与数据科学/image-103.png)
 
 【待补充】
 
@@ -5368,7 +5637,7 @@ result = sm.OLS(y, X).fit(
 OLS、WLS、GLS 均属于线性回归模型的估计方法，其区别主要在于对误差协方差结构的处理。 设： \(y=X\beta+\varepsilon,\qquad
 \operatorname{Var}(\varepsilon\mid X)=\Omega\)，三种线性回归模型的协方差结构如下：
 
-![](../content/assets/notes/python程序设计与数据科学/image-100.png)
+![](../content/assets/notes/python程序设计与数据科学/image-104.png)
 
 ### 6\.5 时间序列模型
 
@@ -5468,7 +5737,7 @@ $$\begin{aligned}
 
 多维矩阵 \- 多维张量
 
-![](../content/assets/notes/python程序设计与数据科学/image-101.png)
+![](../content/assets/notes/python程序设计与数据科学/image-105.png)
 
 **张量初始化**
 
@@ -5884,7 +6153,7 @@ $$\operatorname{ReLU}(x)=\max(0,x)$$
 - 负半轴导数为 0；如果一个单元对训练样本长期处于负半轴，它可能失活。一次出现负输入并不意味着永久失活。
 - ReLU 的正半轴不饱和，可以缓解部分梯度衰减，但不能保证深层网络不出现梯度消失。
 - 其他变体：Leaky ReLU\\ELU（不让负区间直接归零）
-![](../content/assets/notes/python程序设计与数据科学/image-102.png)
+![](../content/assets/notes/python程序设计与数据科学/image-106.png)
 
 #### 损失函数
 
@@ -5928,7 +6197,7 @@ for label_class, plot_row in enumerate(ax):
         plot_cell.imshow(x)
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-103.png)
+![](../content/assets/notes/python程序设计与数据科学/image-107.png)
 
 **3\. 创建数据集并定义数据获取函数**
 
@@ -6040,9 +6309,9 @@ Loss
 
 Accuracy
 
-![](../content/assets/notes/python程序设计与数据科学/image-104.png)
+![](../content/assets/notes/python程序设计与数据科学/image-108.png)
 
-![](../content/assets/notes/python程序设计与数据科学/image-105.png)
+![](../content/assets/notes/python程序设计与数据科学/image-109.png)
 
 #### 学习率
 
@@ -6074,7 +6343,7 @@ RNN 的隐藏状态依赖当前输入和上一个时间步的隐藏状态。普�
 
 $$h_t=f(W_x x_t+W_h h_{t-1}+b).$$
 
-![](../content/assets/notes/python程序设计与数据科学/image-106.png)
+![](../content/assets/notes/python程序设计与数据科学/image-110.png)
 
 - RNN的训练过程跟普通的神经网络一样，也是采用反向传播梯度下降算法，只不过在计算隐层的时候需要引入之前的数据。
 - 由于时序上的层级结构，使得RNN在输入输出关系上具备了更大的灵活性，能够解决不同的问题。结构可以为：
@@ -6086,30 +6355,30 @@ $$h_t=f(W_x x_t+W_h h_{t-1}+b).$$
 
 LSTM 在 RNN 的基础上引入门控与细胞状态。细胞状态提供了一条可以跨越多个时间步的梯度路径，有助于缓解梯度消失，但不能保证梯度始终不衰减。
 
-![](../content/assets/notes/python程序设计与数据科学/image-107.png)
+![](../content/assets/notes/python程序设计与数据科学/image-111.png)
 
 - 输入门（Input Gate）：决定当前输入的信息是否更新到记忆单元中。输入门包含两个部分：一个是 Sigmoid 激活函数，决定哪些信息要更新；另一个是 tanh 激活函数，生成新的候选值（可能被加入到记忆单元中）。
-![](../content/assets/notes/python程序设计与数据科学/image-108.png)
+![](../content/assets/notes/python程序设计与数据科学/image-112.png)
 
 \(i_t\) 控制新信息写入多少，\(\tilde c_t\) 是候选细胞状态。令 \(u_t=[h_{t-1};x_t]\) 为前一隐藏状态和当前输入的拼接：
 
 $$i_t=\sigma(W_i u_t+b_i),\qquad \tilde c_t=\tanh(W_c u_t+b_c).$$
 
 - 遗忘门 \(f_t=\sigma(W_f u_t+b_f)\) 决定旧状态各分量保留的比例。分量越接近 0，遗忘越多。
-![](../content/assets/notes/python程序设计与数据科学/image-109.png)
+![](../content/assets/notes/python程序设计与数据科学/image-113.png)
 
 - 细胞状态更新：旧状态经遗忘门保留一部分，再加入输入门允许写入的候选信息。
 $$c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t.$$
 
-![](../content/assets/notes/python程序设计与数据科学/image-110.png)
+![](../content/assets/notes/python程序设计与数据科学/image-114.png)
 
 输出门决定细胞状态中有多少信息作为当前隐藏状态输出：
 
 $$o_t=\sigma(W_o u_t+b_o),\qquad h_t=o_t\odot\tanh(c_t).$$
 
-![](../content/assets/notes/python程序设计与数据科学/image-111.png)
+![](../content/assets/notes/python程序设计与数据科学/image-115.png)
 
-![](../content/assets/notes/python程序设计与数据科学/image-112.png)
+![](../content/assets/notes/python程序设计与数据科学/image-116.png)
 
 ### 7\.4 图神经网络
 
@@ -6117,7 +6386,7 @@ $$o_t=\sigma(W_o u_t+b_o),\qquad h_t=o_t\odot\tanh(c_t).$$
 
 在图神经网络中，常见的表示方法有邻接矩阵、度矩阵、拉普拉斯矩阵等。
 
-![](../content/assets/notes/python程序设计与数据科学/image-113.png)
+![](../content/assets/notes/python程序设计与数据科学/image-117.png)
 
 #### 图神经网络 GNN
 
@@ -6151,12 +6420,12 @@ $$o_t=\sigma(W_o u_t+b_o),\qquad h_t=o_t\odot\tanh(c_t).$$
 两种注意力架构：
 
 - 加性注意力（Additive Attention）
-![](../content/assets/notes/python程序设计与数据科学/image-114.png)
+![](../content/assets/notes/python程序设计与数据科学/image-118.png)
 
 - 缩放点积注意力（Transformer）
-![](../content/assets/notes/python程序设计与数据科学/image-115.png)
+![](../content/assets/notes/python程序设计与数据科学/image-119.png)
 
-![](../content/assets/notes/python程序设计与数据科学/image-116.png)
+![](../content/assets/notes/python程序设计与数据科学/image-120.png)
 
 用Pytorch实现加性注意力
 
@@ -6189,7 +6458,7 @@ class Attention(nn.Module):
         return att_weights
 ```
 
-![](../content/assets/notes/python程序设计与数据科学/image-117.png)
+![](../content/assets/notes/python程序设计与数据科学/image-121.png)
 
 #### 自注意力机制
 
@@ -6197,9 +6466,9 @@ class Attention(nn.Module):
 
 让 decoder 在生成每个词时，都能自动挑选 encoder 输出里哪些信息更重要。
 
-![](../content/assets/notes/python程序设计与数据科学/image-118.png)
+![](../content/assets/notes/python程序设计与数据科学/image-122.png)
 
-![](../content/assets/notes/python程序设计与数据科学/image-119.png)
+![](../content/assets/notes/python程序设计与数据科学/image-123.png)
 
 以下以计算第一个位置的输出 \(b^{(1)}\) 为例。
 
@@ -6254,7 +6523,7 @@ Python 程序中的变量、列表、字典和 DataFrame 通常存在于内存�
 - **键**用于标识元组，以及建立不同关系之间的联系。
   - **主键（Primary Key）：**表中用于唯一标识每一条记录的一个或多个字段。主键的值必须唯一且不能为空（`NULL`），一张表只能定义一个主键，但该主键可以由多个字段共同组成。
   - **外键（Foreign Key）：**表中用于引用本表或其他表中主键（或其他满足唯一性要求的字段）的一个或多个字段，用于建立表之间的联系，并保证数据的参照完整性。
-![](../content/assets/notes/python程序设计与数据科学/image-120.png)
+![](../content/assets/notes/python程序设计与数据科学/image-124.png)
 
 （2）关系代数
 
@@ -6287,7 +6556,7 @@ Python 程序中的变量、列表、字典和 DataFrame 通常存在于内存�
 
   **列式存储**（DuckDB、ClickHouse）
 
-  ![](../content/assets/notes/python程序设计与数据科学/image-121.png)
+  ![](../content/assets/notes/python程序设计与数据科学/image-125.png)
 
   （列式存储可以减少不必要的字段读取，通常更容易进行数据压缩。）
 （4）OLTP 与 OLAP
@@ -6588,7 +6857,7 @@ ER 模型（Entity\-Relationship Model，实体—联系模型）是一种用于
 
 我们可以用Mermaid的`erDiagram`声明ER图：
 
-![](../content/assets/notes/python程序设计与数据科学/image-122.png)
+![](../content/assets/notes/python程序设计与数据科学/image-126.png)
 
 | **联系含义** | **左侧** | **右侧** |
 | --- | --- | --- |
@@ -6597,7 +6866,7 @@ ER 模型（Entity\-Relationship Model，实体—联系模型）是一种用于
 | 一个或多个 | `\}\\|` | `\\|\{` |
 | 零个或多个 | `\}o` | `o\{` |
 
-![](../content/assets/notes/python程序设计与数据科学/image-123.png)
+![](../content/assets/notes/python程序设计与数据科学/image-127.png)
 
 完整代码：
 
@@ -6898,7 +7167,7 @@ PRAGMA index_xinfo(index_name); -- 详细信息
 
 **视图（View）是由 SQL 查询语句定义的一张虚拟表。**它只保存查询定义，不存储数据。可以将视图理解为一个具有名称、能够重复调用的 SQL 查询。
 
-![](../content/assets/notes/python程序设计与数据科学/image-124.png)
+![](../content/assets/notes/python程序设计与数据科学/image-128.png)
 
 语法：
 
@@ -6952,7 +7221,7 @@ conn.close()
 
 其中，最核心的两个对象就是：**Connection** 和 **Cursor**
 
-![](../content/assets/notes/python程序设计与数据科学/image-125.png)
+![](../content/assets/notes/python程序设计与数据科学/image-129.png)
 
 `sqlite3\.connect()` 返回一个 `sqlite3\.Connection` 对象，用于管理 Python 程序与 SQLite 数据库之间的连接。Connection可以创建多个Cursor，Cursor和Connection都具有 `execute()`、`executemany()` 和 `executescript()` 方法。（实际上，Connection 提供的这三个方法是快捷方法，会自动创建 Cursor 并返回该对象）。Cursor还拥有`cursor\.fetchone()` 、`cursor\.fetchmany()` 、`cursor\.fetchall()` 方法，用于查询一条（**元组返回**）；多条（**列表返回**）以及所有尚未读取的记录。
 
@@ -7003,7 +7272,7 @@ WHERE id = 'B';
 | 隔离性 | Isolation | 控制并发事务之间的相互影响 |
 | 持久性 | Durability | 事务成功提交后，其结果应当能够持久保存 |
 
-![](../content/assets/notes/python程序设计与数据科学/image-126.png)
+![](../content/assets/notes/python程序设计与数据科学/image-130.png)
 
 **并发（Concurrency）**是指多个事务在时间上交叠执行。当多个事务同时访问或修改相同的数据时，如果缺乏适当的控制，就可能产生数据一致性问题（主要会出现以下问题）
 
@@ -7015,7 +7284,7 @@ SQL 标准定义了四种事务隔离级别，其中最严格的隔离要求是*
 
 SQLite 的WAL 模式具有【**单写多读，读写并发】**的特点，即允许多个读事务同时存在，但同一个数据库同一时刻只允许一个写事务。
 
-![](../content/assets/notes/python程序设计与数据科学/image-127.png)
+![](../content/assets/notes/python程序设计与数据科学/image-131.png)
 
 **SQLite 的事务开启方式：**
 

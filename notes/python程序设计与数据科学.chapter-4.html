@@ -46,32 +46,54 @@
         <span>笔记</span><span>2024-11-10</span><span>study</span>
         <span class="article-tags"><span>coding</span></span>
       </div>
-      <div class="article-content"><h2>四、数据分析篇（上）</h2><h3>4.1 NumPy库、数组与向量化计算</h3><h4>（1）多维数组对象ndarray</h4><p><strong>① ndarray的生成</strong></p><p>可以使用<code>np.array()</code> 生成。</p><pre><code class="language-python">data1 = [1,2,3,4]
+      <div class="article-content"><h2>四、数据分析篇（上）</h2><h3>4.1 NumPy 库、数组与向量化计算</h3><p>NumPy（Numerical Python）是 Python 科学计算的基础库，提供多维数组对象 <code>ndarray</code>、向量化运算、广播、数值统计和随机数生成等功能。</p><p>本节重点关注四个概念：<strong>形状（shape）、轴（axis）、数据类型（dtype）和内存（memory）</strong>。学习数组操作时，应关注输入与输出的形状、运算沿哪个轴执行、数据类型是否合适，以及结果是否与原数组共享内存、操作是否会修改原数组。本节统一使用 <code>import numpy as np</code> 导入 NumPy。</p><p>学习 NumPy 有两个主要目的：</p><ul><li><strong>提高代码运行效率。</strong> 处理大量数值数据时，可以用向量化运算代替显式的 Python <code>for</code> 循环，利用 NumPy 的底层优化。pandas 的许多批量运算也利用了这些优化。</li><li><strong>为学习深度学习打基础。</strong> PyTorch 中的张量（Tensor）与 NumPy 的 <code>ndarray</code> 有许多相似之处，也支持 GPU 加速和自动微分。索引、切片、广播和维度变换等知识都可以迁移到张量运算中。</li></ul><h4>（1）多维数组对象 ndarray</h4><p><strong>① ndarray 的生成与基本属性</strong></p><p><code>ndarray</code>（N-dimensional array）是 NumPy 的核心数据结构。同一个数组具有统一的 <code>dtype</code>，普通数值数组因此能够以较紧凑的方式存储和计算数据。</p><pre><code class="language-python">data1 = [1, 2, 3, 4]
 arr1 = np.array(data1)
-#&gt;&gt;array([5, 6, 7, 8])
+# array([1, 2, 3, 4])
 
-data2 = [[1,2,3,4],[5,6,7,8]]
+data2 = [[1, 2, 3, 4], [5, 6, 7, 8]]
 arr2 = np.array(data2)
-#&gt;&gt;array([[1, 2, 3, 4],
-#        [5, 6, 7, 8]])</code></pre><ul><li><code>arr.ndim</code> 用于检查数组的维度</li><li><code>arr.shape</code> 用于表征每一维度的数量</li><li><code>arr.dtype</code> 用于检查<strong>数组中元素的类型</strong>（<strong>数据中的元素都是同类型的</strong>）</li><li>给定长度和形状后，zeros可以一次性创造全0数组，ones可以一次性创造全1数组。</li></ul><pre><code class="language-python">arr_zeros = np.zeros(10)
-arr_ones = np.ones((2,3)) #如果需要指定形状，则要传入一个shape元组
-arr_ones2 = np.zeros_like(arr2) #创建一个形状和arr2相同的全0数组</code></pre><ul><li><code>np.arange</code> 是Python内建函数range的数组版</li></ul><p class="note-spacer"><br></p><p><strong>② ndarray的数据类型</strong></p><ul><li>dtype 是 NumPy 中用来<strong>描述数组中元素类型的对象</strong>，表示数据的类型（data type）。当你创建NumPy数组时，<strong>dtype决定了数组中每个元素的存储类型，以及它们在内存中的表示方式</strong>。</li><li>dtype类型为数据类型 跟一个<strong>表示元素位数的数字</strong>，例如int32。</li><li>当需要在内存或硬盘上做深入的存取操作时，才需要了解dtype。</li></ul><p class="note-spacer"><br></p><p><strong>③ dtype的类型转化</strong></p><p><code>arr.astype()</code> 方法（astype方法<strong>总会生成一个新的数组</strong>）</p><pre><code class="language-python">arr_string = np.array([3.7,-1.2,5.6,4.7],dtype = str)
-#在生成数组的时候，用dtype=进行指定（这里书上给的是dtype = np.string，区别在哪里？）
-arr_float = arr_string.astype(float)</code></pre><p class="note-spacer"><br></p><p><strong>④ numpy数组算数（向量化）</strong></p><ul><li>向量化指可以<strong>批量对数组进行操作</strong>，而不用使用for循环</li><li>支持<strong>加减乘除幂</strong>等标量计算</li><li>同尺寸的数组进行比较，会产生一个布尔值数组</li><li>不同shape的数组计算：广播特性（略）</li></ul><h4>numpy索引与切片</h4><ul><li>一维索引较为简单，与前面的基本相似</li><li>区别于列表切片，数组的切片是原数组的<strong>视图</strong>，意味着数据并<strong>不是被复制了</strong>，任何对于视图的修改都会反映到原数组上</li></ul><pre><code class="language-python">arr_or = np.arange(10)
+# array([[1, 2, 3, 4],
+#        [5, 6, 7, 8]])</code></pre><ul><li><code>arr.ndim</code> 表示数组的维数，即轴的个数。</li><li><code>arr.shape</code> 是由各轴长度组成的元组。</li><li><code>arr.dtype</code> 描述数组元素的数据类型。</li></ul><p><strong>以下为一些快捷创建数组的方式（注意创建和转换的区别）：</strong></p><div class="note-table"><table><tr><th scope="col">创建函数</th><th scope="col">作用</th></tr><tr><td><code>np.array(obj, dtype=None)</code></td><td>从列表、元组或其他数组等<strong>创建</strong>数组</td></tr><tr><td><code>np.asarray(obj, dtype=None)</code></td><td><strong>转换</strong>为数组，尽可能避免复制</td></tr><tr><td><code>np.zeros(shape)</code></td><td>创建全 0 数组</td></tr><tr><td><code>np.ones(shape)</code></td><td>创建全 1 数组</td></tr><tr><td><code>np.full(shape, fill_value)</code></td><td>创建指定值填充的数组</td></tr><tr><td><code>np.empty(shape)</code></td><td>创建未初始化的数组，使用前应赋值</td></tr><tr><td><code>np.zeros_like(arr)</code>、<code>np.ones_like(arr)</code></td><td>默认创建与原数组形状和数据类型相同的全 0 或全 1 数组</td></tr><tr><td><code>np.empty_like(arr)</code>、<code>np.full_like(arr, value)</code></td><td>默认沿用原数组的形状和数据类型，分别创建未初始化的数组和填充指定值的数组</td></tr><tr><td><code>np.arange(start, stop, step)</code></td><td>按步长生成等差数列，通常不包含终点</td></tr><tr><td><code>np.linspace(start, stop, num)</code></td><td>按指定数量生成等距数值，默认包含终点</td></tr><tr><td><code>np.eye(N)</code>、<code>np.identity(n)</code></td><td>创建单位矩阵（<code>eye</code> 也支持非方阵及偏移对角线）</td></tr></table></div><pre><code class="language-python">arr_zeros = np.zeros(10)
+arr_ones = np.ones((2, 3))
+arr_zeros2 = np.zeros_like(arr2)
+
+np.arange(0, 10, 2)     # array([0, 2, 4, 6, 8])
+np.linspace(0, 1, 5)    # array([0.  , 0.25, 0.5 , 0.75, 1.  ])
+np.full((2, 3), 7)      # 2 × 3 的全 7 数组
+np.eye(3)               # 3 × 3 的单位矩阵</code></pre><ul><li><code>np.arange()</code> 类似于 Python 内置的 <code>range()</code>，但返回的是数组。</li></ul><p class="note-spacer"><br></p><p><strong>② ndarray 的数据类型</strong></p><p><code>dtype</code> 是描述数组元素数据类型的对象，决定每个元素在内存中的表示方式。</p><ul><li>常见数值类型名称中的数字表示每个元素占用的位数。例如，<code>int32</code> 表示 32 位有符号整数。</li><li>选择 <code>dtype</code> 时，需要考虑数值范围、精度和存储空间。</li></ul><p class="note-spacer"><br></p><p><strong>③ 数据类型转换</strong></p><p><code>arr.astype(dtype)</code> 用于转换数组的数据类型，默认创建新数组；当指定 <code>copy=False</code> 且原数组满足转换要求时，可以直接返回原数组。</p><pre><code class="language-python">arr_string = np.array([3.7, -1.2, 5.6, 4.7], dtype=str)
+arr_float = arr_string.astype(float)
+# array([ 3.7, -1.2,  5.6,  4.7])
+
+arr_float.astype(int)
+# array([ 3, -1,  5,  4])</code></pre><p class="note-spacer"><br></p><p><strong>④ NumPy 数组的算术运算（向量化）</strong></p><ul><li>向量化运算可以批量处理数组元素，无需显式编写 <code>for</code> 循环。</li><li>数组与标量之间可以逐元素进行加、减、乘、除和乘方等运算。</li><li>形状相同或可广播的数值数组逐元素比较时，会得到布尔数组。</li></ul><p class="note-spacer"><br></p><p><strong>⑤ 广播（broadcasting）</strong></p><p>广播（Broadcasting）是 NumPy 中的一种数组运算机制，它允许<strong>形状不同但满足一定兼容条件的数组进行逐元素运算</strong>。举个例子：</p><pre><code class="language-python">a = np.array([[1, 2, 3],
+              [4, 5, 6]])
+
+b = np.array([10, 20, 30])
+
+a + b
+# array([[11, 22, 33],
+#        [14, 25, 36]])
+# 运算时，b 按形状 (2, 3) 参与广播，原数组的形状仍为 (3,)。</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-65.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 2150px, 126.7467248908297svh)"><img width="2150" height="916" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-65.png" alt=""></a></figure><p>广播规则：NumPy 从数组 <code>shape</code> 的<strong>最右侧维度开始，逐维向左比较</strong>。两个维度兼容，需要满足以下任意一个条件：</p><ul><li><strong>两个维度的长度相等。</strong></li><li><strong>其中一个维度的长度为 1。</strong></li></ul><p>如果两个数组的维度数量不同，则在维度较少的数组的 <code>shape</code> 左侧补 1，再进行比较。</p><pre><code class="language-plain text">数组 A：       (8, 1, 6, 1)
+数组 B：          (7, 1, 5)
+左侧补 1 后：  (1, 7, 1, 5)
+                ↓  ↓  ↓  ↓
+广播结果：     (8, 7, 6, 5)</code></pre><p class="note-spacer"><br></p><h4>（2）数组索引与切片</h4><p><strong>① 一维数组的索引与切片</strong></p><p>一维数组的索引、切片与 Python 列表类似；区别在于：基本切片返回<strong>数组视图（View）</strong>，通常共享原数组的数据内存。</p><pre><code class="language-python">arr_or = np.arange(10)
 arr_slice = arr_or[5:8]
 arr_slice[:] = arr_slice**2
 arr_or
-#&gt;&gt;array([ 0,  1,  2,  3,  4, 25, 36, 49,  8,  9])
-#这里可以看到：对切片的修改影响的原数组！</code></pre><ul><li>切片操作</li></ul><pre><code class="language-python">arr2d = np.array([[1,2,3],
-                 [4,5,6],
-                 [7,8,9]])
+# array([ 0,  1,  2,  3,  4, 25, 36, 49,  8,  9])
+# 修改切片视图也会改变原数组。</code></pre><p class="note-spacer"><br></p><p><strong>② 二维数组的索引与切片</strong></p><pre><code class="language-python">arr2d = np.array([[1, 2, 3],
+                  [4, 5, 6],
+                  [7, 8, 9]])
 
-arr2d[1,:2] #返回第二行的前两列，是一个一维数组，np.shape() = (2,)
-arr2d[1:2,:2]
-#返回了一个二维数组, np.shape() = (1,2)</code></pre><h4>布尔索引</h4><pre><code class="language-python">names = np.array([&#39;Bob&#39;,&#39;Joe&#39;,&#39;Alice&#39;,&#39;Bob&#39;,&#39;Will&#39;,&#39;Joe&#39;,&#39;Joe&#39;])
-names == &#39;Bob&#39; #生成一个布尔值数组
-data[names == &#39;Bob&#39;] #可以将这个数组作为索引传入，筛选出满足条件的行</code></pre><ul><li>当布尔值数组的长度不正确时，该方法不会报错，因此要小心。</li><li>用~可以对索引条件取反,用&amp;和|表示且与或，注意不是<strong>not,and,or</strong>.</li></ul><pre><code class="language-python">condition = name == &#39;Alice&#39;
-data[~condition]</code></pre><ul><li>使用布尔值索引选择数据时，总是生成数据的<strong>拷贝</strong>,即不改变原数组。（对数组的切片进行赋值时，会改变原数组）</li></ul><h4>神奇索引</h4><ul><li>在索引中传入的不再是一个整数或者整数范围，而是一个列表或者数组</li></ul><pre><code class="language-python">arr3 = np.arange(32).reshape((8,4))
+arr2d[1, :2]    # array([4, 5])，shape 为 (2,)
+arr2d[1:2, :2]  # array([[4, 5]])，shape 为 (1, 2)
+arr2d[:, 1]     # array([2, 5, 8])
+arr2d[::-1, :]  # 反转行的顺序</code></pre><ul><li>省略号 <code>...</code> 可以代替若干未显式指定的完整切片。例如，对三维数组 <code>arr[..., 0]</code> 等价于 <code>arr[:, :, 0]</code>。</li></ul><p class="note-spacer"><br></p><p><strong>③ 布尔索引</strong></p><p>布尔索引根据布尔数组筛选数据，常用于条件过滤。</p><pre><code class="language-python">names = np.array([&#39;Bob&#39;, &#39;Joe&#39;, &#39;Alice&#39;, &#39;Bob&#39;, &#39;Will&#39;, &#39;Joe&#39;, &#39;Joe&#39;])
+data = np.arange(14).reshape(7, 2)
+names == &#39;Bob&#39;        # 生成布尔数组
+data[names == &#39;Bob&#39;]  # 筛选姓名为 Bob 的行</code></pre><ul><li>用一维布尔数组筛选行时，其长度应与数据的行数一致。长度不匹配通常会引发 <code>IndexError</code>。</li><li>对布尔数组，用 <code>~</code> 取反，用 <code>&amp;</code> 和 <code>|</code> 分别表示逐元素的“与”和“或”，不能用 Python 的 <code>not</code>、<code>and</code>、<code>or</code> 代替。<pre><code class="language-python">condition = names == &#39;Alice&#39;
+data[~condition]</code></pre></li><li>布尔索引读取数据时返回<strong>副本</strong>，修改副本不会影响原数组。直接对布尔索引或基本切片赋值则会修改原数组。</li></ul><p class="note-spacer"><br></p><p><strong>④ 花式索引（Fancy Indexing）</strong></p><p>花式索引可以使用整数列表或整数数组来指定多个位置。下面的行索引和列索引按位置配对：</p><pre><code class="language-python">arr3 = np.arange(32).reshape(8, 4)
 # array([[ 0,  1,  2,  3],
 #        [ 4,  5,  6,  7],
 #        [ 8,  9, 10, 11],
@@ -81,54 +103,126 @@ data[~condition]</code></pre><ul><li>使用布尔值索引选择数据时，总�
 #        [24, 25, 26, 27],
 #        [28, 29, 30, 31]])
 
-arr3[[1,5,7,2],[0,3,1,2]] #神奇索引
-# array([ 4, 23, 29, 10])</code></pre><h4>数组转置与换轴</h4><ul><li>二维数组可用 <code>A.T</code> 或 <code>A.transpose()</code> 转置；<code>.T</code> 是属性，不带括号。</li><li>计算矩阵的内积<code>np.dot()</code></li></ul><p>二维数组 <span data-tex="inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span> 与其转置的矩阵乘积是 <span data-tex="inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msup><mi>A</mi><mi mathvariant="sans-serif">T</mi></msup></mrow><annotation encoding="application/x-tex">AA^{\mathsf T}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8491em;"></span><span class="mord mathnormal">A</span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathsf mtight">T</span></span></span></span></span></span></span></span></span></span></span></span></span>，可写为 <code>A @ A.T</code> 或 <code>np.dot(A, A.T)</code>。</p><ul><li>对于更高维度的数组，transpose方法可以接收<strong>包含轴编号的元组</strong>，用于置换轴</li></ul><pre><code class="language-python">arr4 = np.arange(24).reshape((2,3,4))
-arr_transpose = arr4.transpose((1,0,2)) #将第一个轴和第二个轴进行置换
-arr_transpose.shape  # (3, 2, 4)</code></pre><ul><li>转置是换轴的一个特例，换轴还有通用方法<code>swapaxes()</code></li></ul><h4>通用函数：快速逐元素数组函数</h4><p>通用函数ufunc</p><h4>一元通用函数</h4><ul><li>一元通用函数<strong>只需要一个输入数组</strong>。它对每个元素进行操作，并返回一个新的数组。</li></ul><div class="note-table"><table><tr><th scope="col">函数</th><th scope="col">作用</th></tr><tr><td><code>abs</code>、<code>fabs</code></td><td>逐元素取绝对值。</td></tr><tr><td><code>sqrt</code></td><td>平方根。</td></tr><tr><td><code>square</code></td><td>平方。</td></tr><tr><td><code>exp</code></td><td>自然指数。</td></tr><tr><td><code>log</code>、<code>log10</code>、<code>log2</code></td><td>分别取自然对数、常用对数、以 2 为底的对数。</td></tr><tr><td><code>log1p</code></td><td>计算 log(1 + x)。</td></tr><tr><td><code>sign</code></td><td>返回元素的符号。</td></tr><tr><td><code>ceil</code>、<code>floor</code></td><td>分别向上、向下取整。</td></tr><tr><td><code>rint</code></td><td>取最近的整数；正好居中时取偶数。</td></tr><tr><td><code>cos</code>、<code>sin</code>、<code>tan</code></td><td>余弦、正弦和正切。</td></tr><tr><td><code>isnan</code></td><td>返回布尔数组，标记哪些元素为 NaN。</td></tr></table></div><h4>二元通用函数</h4><div class="note-table"><table><tr><th scope="col">函数</th><th scope="col">作用</th></tr><tr><td><code>add</code>、<code>subtract</code>、<code>multiply</code>、<code>divide</code>、<code>power</code></td><td>逐元素加、减、乘、除、乘方。</td></tr><tr><td><code>floor_divide</code></td><td>整除，商向下取整。</td></tr><tr><td><code>mod</code></td><td>取余数。</td></tr></table></div><p>maximum、minimum&lt;br&gt;</p><p>最大值、最小值</p><h4>使用数组进行面向数组编程</h4><h4>where方法</h4><ul><li><code>np.where</code>方法是<strong>三元表达式</strong>的向量化版本</li></ul><pre><code class="language-python">#要求：当cond中为True时，取xarr对应值，反之则取yarr对应值
-xarr = np.array([1.1,1.2,1.3,1.4,1.5])
-yarr = np.array([2.1,2.2,2.3,2.4,2.5])
+arr3[[1, 5, 7, 2], [0, 3, 1, 2]]  # 按行、列索引配对取值
+# array([ 4, 23, 29, 10])</code></pre><p class="note-spacer"><br></p><h4>（3）数组形状变换与轴操作</h4><p><strong>① 形状变换与升降维</strong></p><div class="note-table"><table><tr><th scope="col">函数或方法</th><th scope="col">作用</th></tr><tr><td><code>arr.reshape(shape)</code></td><td>保持元素总数不变，重新组织数组形状</td></tr><tr><td><code>arr.flatten()</code></td><td>展平为一维数组，返回拷贝</td></tr><tr><td><code>arr.ravel()</code></td><td>展平为连续的一维数组，尽可能返回视图</td></tr><tr><td><code>np.squeeze(arr, axis=None)</code></td><td>移除长度为 1 的轴</td></tr><tr><td><code>np.expand_dims(arr, axis)</code></td><td>在指定位置插入长度为 1 的轴</td></tr><tr><td><code>np.newaxis</code></td><td>在索引过程中插入新轴，等价于 <code>None</code></td></tr></table></div><pre><code class="language-python">arr = np.arange(24)
+arr.reshape(4, -1).shape     # (4, 6)
+arr.reshape(-1, 3).shape     # (8, 3)
+arr.reshape(2, -1, 3).shape  # (2, 4, 3)</code></pre><ul><li><code>reshape()</code> 中可以指定一个 <code>-1</code>，由 NumPy 根据元素总数推断该轴的长度。它尽可能返回视图，必要时复制数据。</li></ul><pre><code class="language-python">arr = np.array([1, 2, 3])
+arr.shape                      # (3,)
+arr[:, np.newaxis].shape       # (3, 1)
+arr[np.newaxis, :].shape       # (1, 3)
+np.expand_dims(arr, axis=1).shape  # (3, 1)
+np.squeeze(arr[:, None], axis=1).shape  # (3,)</code></pre><ul><li>一维数组 <code>(N,)</code> 没有行向量、列向量之分，不能单靠 <code>.T</code> 将它转换成列向量；需要显式增加一个轴。</li></ul><p class="note-spacer"><br></p><p><strong>② 转置与换轴</strong></p><p>二维数组可用 <code>A.T</code> 或 <code>A.transpose()</code> 转置；<code>.T</code> 是属性，不带括号。</p><pre><code class="language-python">A = np.array([[1, 2, 3], [4, 5, 6]])
+A.T
+# array([[1, 4],
+#        [2, 5],
+#        [3, 6]])</code></pre><ul><li>二维数组 <span data-tex="inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span> 与其转置的矩阵乘积是 <span data-tex="inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msup><mi>A</mi><mi mathvariant="sans-serif">T</mi></msup></mrow><annotation encoding="application/x-tex">AA^{\mathsf T}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8491em;"></span><span class="mord mathnormal">A</span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathsf mtight">T</span></span></span></span></span></span></span></span></span></span></span></span></span>，可写为 <code>A @ A.T</code> 或 <code>np.dot(A, A.T)</code>。</li><li>对于高维数组，<code>transpose()</code> 可以接收轴编号组成的元组，指定新的轴顺序。<pre><code class="language-python">arr4 = np.arange(24).reshape(2, 3, 4)
+arr_transpose = arr4.transpose((1, 0, 2))  # 交换第 0 轴和第 1 轴
+arr_transpose.shape  # (3, 2, 4)</code></pre></li><li><code>swapaxes()</code> 用于交换两个指定的轴。</li></ul><p class="note-spacer"><br></p><h4>（4）数组拼接与拆分</h4><p><strong>① 拼接与堆叠</strong></p><div class="note-table"><table><tr><th scope="col">函数</th><th scope="col">作用</th></tr><tr><td><code>np.concatenate(arrays, axis=0)</code></td><td>沿已有轴拼接；其他轴长度必须一致</td></tr><tr><td><code>np.stack(arrays, axis=0)</code></td><td>新建一个轴并堆叠数组；输入形状必须一致</td></tr><tr><td><code>np.vstack(arrays)</code></td><td>沿行方向堆叠，对一维输入先视为行向量</td></tr><tr><td><code>np.hstack(arrays)</code></td><td>二维及以上沿第 1 轴拼接；一维沿第 0 轴拼接</td></tr><tr><td><code>np.column_stack(arrays)</code></td><td>将一维数组视为列向量后拼接</td></tr></table></div><pre><code class="language-python">a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+
+np.concatenate((a, b))
+# array([1, 2, 3, 4, 5, 6])，shape: (6,)
+
+np.stack((a, b), axis=0)
+# array([[1, 2, 3],
+#        [4, 5, 6]])，shape: (2, 3)
+
+np.stack((a, b), axis=1)
+# array([[1, 4],
+#        [2, 5],
+#        [3, 6]])，shape: (3, 2)</code></pre><p class="note-spacer"><br></p><p><strong>② 拆分与重复</strong></p><div class="note-table"><table><tr><th scope="col">函数</th><th scope="col">作用</th></tr><tr><td><code>np.split(arr, indices_or_sections, axis=0)</code></td><td>按指定切分点或等分数量拆分数组</td></tr><tr><td><code>np.array_split(arr, indices_or_sections, axis=0)</code></td><td>按份数拆分时，即使不能整除，也可分成长度相差至多 1 的各份</td></tr><tr><td><code>np.hsplit()</code>、<code>np.vsplit()</code></td><td>分别进行水平、垂直拆分</td></tr><tr><td><code>np.repeat(arr, repeats, axis=None)</code></td><td>重复各个元素</td></tr><tr><td><code>np.tile(arr, reps)</code></td><td>按指定次数重复整个数组或子数组</td></tr></table></div><pre><code class="language-python">arr = np.arange(6)
+np.split(arr, 3)        # [array([0, 1]), array([2, 3]), array([4, 5])]
+np.split(arr, [2, 5])   # [array([0, 1]), array([2, 3, 4]), array([5])]
+np.array_split(arr, 4)  # [array([0, 1]), array([2, 3]), array([4]), array([5])]
+
+np.repeat([1, 2, 3], 2)  # array([1, 1, 2, 2, 3, 3])
+np.tile([1, 2, 3], 2)    # array([1, 2, 3, 1, 2, 3])</code></pre><p class="note-spacer"><br></p><h4>（5）通用函数与逐元素运算</h4><p>通用函数（简称 <strong>ufunc</strong>）是 NumPy 中一种对数组进行高效逐元素运算的函数对象，支持广播、类型转换以及多种向量化运算。通用函数通常在底层使用 C 等编译语言实现循环，无需显式编写 Python 循环，因此在处理大规模数值数组时具有较高的运算效率。</p><ul><li>根据输入参数的数量，常见通用函数可以分为<strong>一元通用函数</strong>和<strong>二元通用函数</strong>。</li><li>通用函数是 <code>numpy.ufunc</code> 类的实例。</li></ul><p><strong>① 一元通用函数</strong></p><ul><li>一元通用函数接收一个输入，通常对数组中的每个元素分别运算。</li></ul><div class="note-table"><table><tr><th scope="col">函数</th><th scope="col">作用</th></tr><tr><td><code>abs</code>、<code>fabs</code></td><td>逐元素取绝对值。</td></tr><tr><td><code>sqrt</code></td><td>平方根。</td></tr><tr><td><code>square</code></td><td>平方。</td></tr><tr><td><code>exp</code></td><td>自然指数。</td></tr><tr><td><code>log</code>、<code>log10</code>、<code>log2</code></td><td>分别取自然对数、常用对数、以 2 为底的对数。</td></tr><tr><td><code>log1p</code></td><td>计算 log(1 + x)。</td></tr><tr><td><code>sign</code></td><td>返回元素的符号。</td></tr><tr><td><code>ceil</code>、<code>floor</code></td><td>分别向上、向下取整。</td></tr><tr><td><code>rint</code></td><td>取最近的整数；正好居中时取偶数。</td></tr><tr><td><code>cos</code>、<code>sin</code>、<code>tan</code></td><td>余弦、正弦和正切。</td></tr><tr><td><code>isnan</code></td><td>返回布尔数组，标记哪些元素为 NaN。</td></tr></table></div><p><strong>② 二元通用函数</strong></p><div class="note-table"><table><tr><th scope="col">函数</th><th scope="col">作用</th></tr><tr><td><code>add</code>、<code>subtract</code>、<code>multiply</code>、<code>divide</code>、<code>power</code></td><td>逐元素加、减、乘、除、乘方。</td></tr><tr><td><code>floor_divide</code></td><td>整除，商向下取整。</td></tr><tr><td><code>mod</code></td><td>取余数。</td></tr><tr><td><code>maximum</code>、<code>minimum</code></td><td>逐元素取两个输入中的较大值、较小值。</td></tr></table></div><h4>（6）数组的副本、视图与内存机制</h4><p>有些数组操作会创建视图，另一些则会创建副本。视图将数据的实际存储与组织方式分开，减少了内存分配和数据复制，是 NumPy 高效处理数组的原因之一。</p><ul><li>视图（View）：不同数组对象共享底层数据，但形状、步长（stride）等元信息可以不同。</li><li>副本（Copy）：拥有独立的数据缓冲区；普通数值元素的修改不影响原数组。</li></ul><div class="note-columns"><div class="note-column" style="--column-weight:0.5"><figure><a href="../content/assets/notes/python程序设计与数据科学/image-66.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 1442px, 173.04svh)"><img width="1442" height="450" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-66.png" alt=""></a></figure></div><div class="note-column" style="--column-weight:0.5"><figure><a href="../content/assets/notes/python程序设计与数据科学/image-67.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 1456px, 182svh)"><img width="1456" height="432" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-67.png" alt=""></a></figure></div></div><p>假设在内存中连续存储了 6 个 <code>int32</code> 类型的整数，则底层数据缓冲区共占用 24 字节。NumPy 数组通过 <code>dtype</code>、<code>shape</code>、<code>strides</code> 等元信息描述数据的解释、组织与访问方式。其中，<code>strides</code>（步长）表示沿各个轴移动一个元素时，需要在内存中跨越的字节数。通过调整数组的形状、步长及数据访问的起始地址，NumPy 可以在不移动或复制底层数据的情况下改变数据的逻辑组织方式，并创建相应的视图。这也是基本切片、转置、部分 <code>reshape</code> 操作以及广播机制能够高效实现的重要原因。</p><p>以量化研究为例，对大型因子矩阵频繁进行切片、转置或滚动窗口计算时，如果每次都复制数据，时间和内存开销都会很大。若要保留不受后续修改影响的中间结果，则应主动创建副本。</p><p class="note-spacer"><br></p><h4>（7）条件选择：np.where()</h4><p><code>np.where()</code> 是 NumPy 中用于<strong>根据条件选择数组元素</strong>的函数。</p><pre><code class="language-python"># cond_arr 为 True 时取 xarr 的对应值，否则取 yarr 的对应值。
+xarr = np.array([1.1, 1.2, 1.3, 1.4, 1.5])
+yarr = np.array([2.1, 2.2, 2.3, 2.4, 2.5])
 cond_arr = np.array([True, False, False, True, False])
 
-result = [(x if c else y) for x, y, c in zip(xarr, yarr, cond_arr)]  #用列表推导式去生成
+result = [x if c else y for x, y, c in zip(xarr, yarr, cond_arr)]  # 列表推导式
 
-#可以简化为：
-np.where(cond_arr, xarr, yarr)</code></pre><ul><li>np.where的第二个和第三个参数不一定是数组，也可以是标量，例如：<code>np.where(arr, 2, -2)</code></li></ul><h4>数学和统计方法</h4><div class="note-table"><table><tr><th scope="col">方法</th><th scope="col">作用</th></tr><tr><td><code>sum</code></td><td>沿指定轴求和；空数组的总和为 0。</td></tr><tr><td><code>mean</code></td><td>算术平均值；空数组的均值为 NaN。</td></tr><tr><td><code>std</code>、<code>var</code></td><td>标准差、方差；可以调整自由度。</td></tr><tr><td><code>min</code>、<code>max</code></td><td>返回最小值、最大值。区别于逐元素比较的 minimum 和 maximum。</td></tr><tr><td><code>argmin</code>、<code>argmax</code></td><td>返回最小值、最大值所在的位置。</td></tr><tr><td><code>cumsum</code></td><td>依次累加各元素，返回每一步的和。</td></tr><tr><td><code>cumprod</code></td><td>依次累乘各元素，返回每一步的积。</td></tr></table></div><ul><li><code>mean()</code> 和 <code>sum()</code> 默认对整个数组求均值或总和，也可以用 <code>axis</code> 指定归约的轴。例如，二维数组按 <code>axis=0</code> 归约会得到每一列的结果。</li><li>布尔数组的 <code>sum()</code> 统计真值个数。例如，<code>(arr8 &gt; 9).sum()</code> 统计数组中有多少个元素大于 9。</li><li><code>any()</code> 检查是否至少有一个真值；<code>all()</code> 检查是否全为真值。</li></ul><h4>sort方法</h4><ul><li>和列表相似，Numpy可以使用sort进行排序</li><li>可以指定axis</li><li>举例，如何从一个数组中选出前5%分位数？</li></ul><pre><code class="language-python">large_arr = np.random.randn(1000)
-large_arr_sorted = np.sort(large_arr)
-large_arr_sorted[int(0.05*len(large_arr))]</code></pre><h4>unique方法，以及其他的集合逻辑</h4><p><code>np.unique()</code> 返回的是数组中唯一值排序后形成的数组</p><ul><li>其他的集合操作，见P115</li></ul><h4>使用数组进行文件输入与输出</h4><ul><li><code>np.save(), np.load()</code> 方法</li><li><code>np.savez()</code> 方法</li></ul><pre><code class="language-python">np.savez(&#39;array_archive.npz&#39;, a=arr6, b=arr7, c=arr8)
-archive = np.load(&#39;array_archive.npz&#39;) #这里archive是字典形式
-archive[&#39;a&#39;] #从字典中取出key为a的array</code></pre><ul><li>用<code>np.savez_compressed()</code> 将数据存入已经压缩的文件。</li></ul><h4>线性代数</h4><p>见【第五章：科学计算与统计建模】</p><h4>伪随机数生成</h4><pre><code class="language-python">#两种生成（0,1）之间正态分布数据的方式
+# 用 np.where() 实现相同的选择，结果为数组。
+result = np.where(cond_arr, xarr, yarr)</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-68.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 1510px, 97.30310262529832svh)"><img width="1510" height="838" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-68.png" alt=""></a></figure><ul><li>三参数形式的 <code>np.where()</code> 类似于向量化的条件表达式，但<strong>不会短路求值</strong>。例如，<code>np.where(arr != 0, 1 / arr, 0)</code> 会先计算整个 <code>1 / arr</code>，可能触发除零警告。</li><li><code>np.where()</code> 的三个参数不必具有相同的形状，只需要满足广播规则。因此，<code>x</code> 和 <code>y</code> 也可以是标量。<pre><code class="language-python">arr = np.array([-3, -1, 0, 1, 3])
+
+# 将正数替换为 2，其余替换为 -2
+np.where(arr &gt; 0, 2, -2)
+# array([-2, -2, -2, 2, 2])
+
+# 将负数替换为 0，其余保留原值
+np.where(arr &lt; 0, 0, arr)
+# array([0, 0, 0, 1, 3])</code></pre></li><li>当仅传入 <code>condition</code> 时，<code>np.where()</code> 返回满足条件的元素的索引，结果为一个由索引数组组成的元组。<pre><code class="language-python">arr = np.array([[1, 5, 3],
+                [4, 2, 6]])
+
+np.where(arr &gt; 3)
+# (array([0, 1, 1]), array([1, 0, 2]))  # 分别为行索引和列索引
+
+np.argwhere(arr &gt; 3)
+# array([[0, 1],
+#        [1, 0],
+#        [1, 2]])
+
+# np.where(condition) 按轴组织索引，适合直接用于高级索引。
+# np.argwhere(condition) 按元素组织坐标，便于查看和处理。
+# 只需要元素本身时，可直接使用 arr[arr &gt; 3]。</code></pre></li><li>多分支条件可以用嵌套的 <code>np.where()</code> 或 <code>np.select()</code> 表达。</li></ul><p class="note-spacer"><br></p><h4>（8）数学和统计方法</h4><div class="note-table"><table><tr><th scope="col">方法</th><th scope="col">作用</th></tr><tr><td><code>sum</code></td><td>沿指定轴求和；空数组的总和为 0。</td></tr><tr><td><code>mean</code></td><td>算术平均值；空数组的均值为 NaN。</td></tr><tr><td><code>std</code>、<code>var</code></td><td>标准差、方差；可以调整自由度。</td></tr><tr><td><code>min</code>、<code>max</code></td><td>返回最小值、最大值。区别于逐元素比较的 minimum 和 maximum。</td></tr><tr><td><code>argmin</code>、<code>argmax</code></td><td>返回最小值、最大值所在的位置。</td></tr><tr><td><code>cumsum</code></td><td>依次累加各元素，返回每一步的和。</td></tr><tr><td><code>cumprod</code></td><td>依次累乘各元素，返回每一步的积。</td></tr></table></div><ul><li><code>mean()</code> 和 <code>sum()</code> 默认对整个数组求均值或总和，也可以用 <code>axis</code> 指定归约的轴。例如，二维数组按 <code>axis=0</code> 归约会得到每一列的结果。</li><li>布尔数组的 <code>sum()</code> 统计真值个数。例如，<code>(arr2d &gt; 5).sum()</code> 统计数组中有多少个元素大于 5。</li><li><code>any()</code> 检查是否至少有一个真值；<code>all()</code> 检查是否全为真值。</li><li><code>keepdims=True</code> 将被归约的轴保留为长度 1，便于将统计结果与原数组继续进行广播运算。</li></ul><blockquote><br>记忆技巧：设成绩表的每一行代表一名学生，每一列代表一门课程。<code>arr.sum(axis=0)</code> 沿行的方向累加，得到每门课的全班总分；<code>arr.sum(axis=1)</code> 沿列的方向累加，得到每名学生的各科总分。</blockquote><p class="note-spacer"><br></p><h4>（98）排序、搜索与集合运算</h4><p><strong>① 排序与部分排序</strong></p><div class="note-table"><table><tr><th scope="col">函数或方法</th><th scope="col">作用</th></tr><tr><td><code>np.sort(arr, axis=-1)</code></td><td>返回排序后的副本</td></tr><tr><td><code>arr.sort(axis=-1)</code></td><td>原地排序</td></tr><tr><td><code>np.argsort(arr, axis=-1)</code></td><td>返回使数组有序的索引</td></tr><tr><td><code>np.partition(arr, kth)</code></td><td>局部划分，使指定位置元素处于排序后应处的位置，两侧无需有序</td></tr><tr><td><code>np.argpartition(arr, kth)</code></td><td>返回局部划分对应的索引</td></tr></table></div><pre><code class="language-python">arr = np.array([30, 10, 50, 20, 40])
+
+idx = np.argsort(arr)
+# array([1, 3, 0, 4, 2])
+
+arr[idx]
+# array([10, 20, 30, 40, 50])</code></pre><p>对于大型数组，如果只需要最大或最小的几个元素，且不要求这些元素内部有序，使用 <code>np.partition()</code> 或 <code>np.argpartition()</code> 通常比完整排序更快。对长度为 <span data-tex="inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span> 的一维数组，默认算法在单个位置划分的时间复杂度为 <span data-tex="inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span>。例如：</p><pre><code class="language-python">stocks = np.array([&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;, &quot;E&quot;])
+scores = np.array([0.35, 0.82, 0.46, 0.91, 0.23])
+
+# 要求获取因子得分最高的两只股票，不要求内部有序
+stocks[np.argpartition(scores, -2)[-2:]]</code></pre><p class="note-spacer"><br></p><p><strong>② 分位数与搜索</strong></p><pre><code class="language-python">large_arr = np.random.default_rng(42).standard_normal(1000)
+np.quantile(large_arr, 0.05)   # 5% 分位数
+np.percentile(large_arr, 5)    # 等价写法
+np.quantile(large_arr, 0.95)   # 95% 分位数，即最高 5% 的分界值</code></pre><p><code>np.searchsorted()</code> 用于在已升序排列的数组中查找插入位置，保持数组的有序性。</p><pre><code class="language-python">arr = np.array([10, 20, 20, 30])
+np.searchsorted(arr, 20, side=&#39;left&#39;)   # 1
+np.searchsorted(arr, 20, side=&#39;right&#39;)  # 3</code></pre><p class="note-spacer"><br></p><p><strong>③ 集合运算</strong></p><div class="note-table"><table><tr><th scope="col">函数</th><th scope="col">作用</th></tr><tr><td><code>np.unique()</code></td><td>获取不重复元素，默认排序</td></tr><tr><td><code>np.isin()</code></td><td>逐元素判断是否属于给定集合，返回布尔数组</td></tr><tr><td><code>np.intersect1d()</code></td><td>求交集</td></tr><tr><td><code>np.union1d()</code></td><td>求并集</td></tr><tr><td><code>np.setdiff1d()</code></td><td>求差集</td></tr></table></div><pre><code class="language-python">arr = np.array([1, 2, 2, 3, 3, 3])
+np.unique(arr, return_counts=True)
+# (array([1, 2, 3]), array([1, 2, 3]))
+
+arr[np.isin(arr, [1, 3])]
+# array([1, 3, 3, 3])</code></pre><p class="note-spacer"><br></p><h4>（910）使用数组进行文件输入与输出</h4><ul><li><code>np.save()</code> 将单个数组保存为 <code>.npy</code> 文件，<code>np.load()</code> 可读取该文件。</li><li><code>np.savez()</code> 将多个数组保存到一个未压缩的 <code>.npz</code> 文件中。</li><li><code>np.savez_compressed()</code> 将多个数组保存到一个压缩的 <code>.npz</code> 文件中。</li></ul><pre><code class="language-python">np.savez(&#39;array_archive.npz&#39;, a=arr1, b=arr2, c=arr3)
+with np.load(&#39;array_archive.npz&#39;) as archive:
+    a = archive[&#39;a&#39;]  # 按键名读取数组</code></pre><h4>（1011）线性代数</h4><p>矩阵转置与矩阵乘法示例见本节（3）“转置与换轴”。</p><p class="note-spacer"><br></p><h4>（112）伪随机数生成</h4><pre><code class="language-python"># 两种生成标准正态分布样本的方法（均值为 0，标准差为 1）
 from random import normalvariate
-samples = [normalvariate(0,1) for _ in range(N)]
-samples_2 = np.random.normal(size = N)</code></pre><ul><li>np.random介绍</li></ul><pre><code class="language-python">np.random.seed(42)  # 设置种子,以确保结果可重复
-random_numbers = np.random.rand(5) # 生成5个在[0, 1)之间的随机数
-random_integers = np.random.randint(low=1, high=10, size=5)  # 生成5个在[1, 10)之间的随机整数
-normal_samples = np.random.randn(5)  # 生成5个标准正态分布随机数
+N = 1000
+samples = [normalvariate(0, 1) for _ in range(N)]
+samples_2 = np.random.normal(size=N)</code></pre><p><strong>① np.random 的常用函数</strong></p><pre><code class="language-python">np.random.seed(42)  # 固定种子，使后续随机序列可复现
+random_numbers = np.random.rand(5)  # 生成 5 个 在 [0, 1) 之间的随机数
+random_integers = np.random.randint(low=1, high=10, size=5)  # 生成 5 个 在 [1, 10) 之间的随机整数
+normal_samples = np.random.randn(5)  # 生成 5 个 标准正态分布随机数
 normal_samples_with_params = np.random.normal(loc=0, scale=1, size=5)  # 指定均值和标准差
-choices = np.random.choice([&#39;apple&#39;, &#39;banana&#39;, &#39;cherry&#39;], size=3)  # 从水果中随机选择3个
+choices = np.random.choice([&#39;apple&#39;, &#39;banana&#39;, &#39;cherry&#39;], size=3)  # 从水果中随机选择 3 个
 np.random.shuffle(arr)  # 原地打乱 arr 的顺序
 
-#其他分布：如poisson分布，二项分布等。</code></pre><ul><li><code>rand(n)</code> 生成 n 个随机数；<code>randint(b)</code> 生成区间 <code>[0, b)</code> 内的一个随机整数。</li></ul><h4>一个示例：随机游走</h4><pre><code class="language-python">import random
-position = 0 #设置初始位置为0
-walk = [] #承接每次游走后的position
+# 其他分布包括泊松分布、二项分布等。</code></pre><ul><li><code>rand(n)</code> 生成 n 个在 <code>[0, 1)</code> 上均匀分布的随机数；<code>randint(b)</code> 生成区间 <code>[0, b)</code> 内的一个随机整数。</li><li>现代 NumPy 推荐通过 <code>np.random.default_rng()</code> 创建独立的 <code>Generator</code> 对象。</li></ul><p><strong>② 随机游走示例</strong></p><pre><code class="language-python">import random
+import matplotlib.pyplot as plt
+position = 0  # 初始位置
+walk = []  # 记录每一步结束后的位置
 steps = 1000
 for i in range(steps):
-    step = 1 if random.randint(0,1) else -1 #返回的1和0可以被看做是布尔值
+    step = 1 if random.randint(0, 1) else -1  # 等概率向前或向后移动一步
     position += step
     walk.append(position)
-plt.plot(walk)</code></pre><pre><code class="language-python">#用numpy去实现
+plt.plot(walk)</code></pre><pre><code class="language-python"># 用 NumPy 实现单次随机游走
 ran = np.random.randint(0, 2, 1000)
-steps = np.where(ran &gt;0,1,-1)
-walk = np.cumsum(steps)</code></pre><pre><code class="language-python">#一次性模拟多个随机游走
+steps = np.where(ran &gt; 0, 1, -1)
+walk = np.cumsum(steps)</code></pre><pre><code class="language-python"># 同时模拟多条随机游走路径
 nwalks = 5000
 nsteps = 1000
-draws = np.random.randint(0,2,size=(nwalks,nsteps))
+draws = np.random.randint(0, 2, size=(nwalks, nsteps))
 steps = np.where(draws &gt; 0, 1, -1)
-walks = steps.cumsum(1)
+walks = steps.cumsum(axis=1)
 
-# 只对实际触及 ±30 的路径求第一次；数组第 0 列对应第一步。
+# 求所有路径中最早触及 ±30 的步数。排除未触及的路径，第 0 列对应第 1 步。
 crossed = np.abs(walks) &gt;= 30
 hit = crossed.any(axis=1)
-first_crossing_step = int(crossed[hit].argmax(axis=1).min() + 1) if hit.any() else None</code></pre><h3>4.2 Pandas库</h3><h4>Series对象</h4><ul><li>Series是一种一维的数组型对象</li><li>基本操作</li></ul><pre><code class="language-python">obj2 = pd.Series([1,2,3,4], index=[&#39;a&#39;,&#39;b&#39;,&#39;c&#39;,&#39;d&#39;])
+first_crossing_step = int(crossed[hit].argmax(axis=1).min() + 1) if hit.any() else None</code></pre><hr><p class="note-spacer"><br></p><h3>4.2 Pandas库</h3><h4>Series对象</h4><ul><li>Series是一种一维的数组型对象</li><li>基本操作</li></ul><pre><code class="language-python">obj2 = pd.Series([1,2,3,4], index=[&#39;a&#39;,&#39;b&#39;,&#39;c&#39;,&#39;d&#39;])
 
 #思考一下，下面的结果会返回什么？
 obj2[[&#39;a&#39;,&#39;b&#39;,&#39;c&#39;]]
@@ -146,7 +240,7 @@ obj3.index.name = &#39;City&#39;</code></pre><ul><li>Series的索引可以通过
 }
 frame = pd.DataFrame(data)
 frame = pd.DataFrame(data, index = np.arange(1,7), columns = [&#39;year&#39;,&#39;state&#39;,&#39;pop&#39;,&#39;GDP&#39;]) #可以对index和columns做出指定</code></pre><ul><li><code>frame[column]</code> 对于任意列名均有效（例如增添新列）；而<code>frame.column</code> 只对已有的列名生效。</li></ul><pre><code class="language-python">frame[&#39;eastern&#39;] = frame.state == &#39;Ohio&#39;
-frame[&#39;area&#39;] = pd.Series([2,2,2], index = [1,2,3])</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-65.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 519px, 96.30927835051547svh)"><img width="519" height="291" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-65.png" alt=""></a></figure><ul><li>del方法用于移除之前的列</li></ul><h4>Index(索引对象)</h4><ul><li>pandas的索引对象用于储存<strong>轴标签和其他元对象</strong>（例如轴名称或标签）</li></ul><pre><code class="language-python">index = frame.index
+frame[&#39;area&#39;] = pd.Series([2,2,2], index = [1,2,3])</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-69.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 519px, 96.30927835051547svh)"><img width="519" height="291" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-69.png" alt=""></a></figure><ul><li>del方法用于移除之前的列</li></ul><h4>Index(索引对象)</h4><ul><li>pandas的索引对象用于储存<strong>轴标签和其他元对象</strong>（例如轴名称或标签）</li></ul><pre><code class="language-python">index = frame.index
 # Index([1, 2, 3, 4, 5, 6], dtype=&#39;int32&#39;)</code></pre><ul><li>索引对象不可修改，不变性使得在多种数据结构中分享索引对象更加安全</li></ul><pre><code class="language-python">labels = pd.Index(np.arange(3)) #创建索引对象
 obj2 = pd.Series([1.5,-2.5,0], index = labels)</code></pre><ul><li>在实际工作中，用户并不经常创建索引对象，但是一些操作会<strong>返回包含索引化的结果</strong>，所以理解索引如何工作还是很重要的。</li><li>索引有集合的性质，但是<strong>可重复</strong>，常见操作如下：(P135)</li></ul><h4>基本操作</h4><p><strong>1. 重建索引（reindex方法）</strong></p><pre><code class="language-python">obj = pd.Series([4.5,7.2,-5.3,3.6],index=[&#39;d&#39;,&#39;c&#39;,&#39;b&#39;,&#39;a&#39;])
 obj.reindex([&#39;a&#39;,&#39;b&#39;,&#39;c&#39;,&#39;d&#39;,&#39;e&#39;]) #复习的时候可以自己想一下结果</code></pre><ul><li>当有缺失值时，可以指定<code>fill_value =</code> ,也可以指定<code>method=&#39;ffill&#39;(</code>向前填充<code>)</code>和<code>&#39;bfill&#39;</code>向后填充</li></ul><p><strong>2. 轴向上删除条目（drop方法）</strong></p><pre><code class="language-python">data.drop([&#39;A&#39;,&#39;C&#39;], axis=1, inplace = True)
@@ -156,7 +250,7 @@ obj3[[&#39;a&#39;,&#39;b&#39;,&#39;c&#39;]]
 obj3[&#39;a&#39;:&#39;c&#39;] #注意这个范围左右都是封闭的
 obj3[obj3&lt;2]
 obj3[index] = 2
-## 数字索引还可以使用，但是在今后将不被支持</code></pre><ul><li>对于DataFrame来说:</li><li>为了更加精确处理pandas的索引，有两个方法被推出了：loc（标签索引）和iloc（整数索引）</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-66.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 521px, 143.5408163265306svh)"><img width="521" height="196" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-66.png" alt=""></a></figure><pre><code class="language-python">#1.一种便利情况，用于选择单列或者列序列
+## 数字索引还可以使用，但是在今后将不被支持</code></pre><ul><li>对于DataFrame来说:</li><li>为了更加精确处理pandas的索引，有两个方法被推出了：loc（标签索引）和iloc（整数索引）</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-70.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 521px, 143.5408163265306svh)"><img width="521" height="196" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-70.png" alt=""></a></figure><pre><code class="language-python">#1.一种便利情况，用于选择单列或者列序列
 data[[&#39;A&#39;,&#39;C&#39;]]
 
 #2.df.loc[val] 选择单行或多行
@@ -182,7 +276,7 @@ frame.apply(func2)
 frame.map(format) #对dataframe使用map方法
 frame[&#39;b&#39;].map(format) #对Series使用map方法</code></pre><p><strong>7. 排序和排名</strong></p><h4>sort_index方法</h4><pre><code class="language-python">or_list = list(range(1,4))
 np.random.shuffle(or_list) #这里复习一下np.random.shuffle方法，它只能将序列就地打乱，而不返回任何值
-frame2 = pd.DataFrame(np.random.normal(0,2,12).reshape(3,4), index = or_list, columns = [&#39;d&#39;,&#39;c&#39;,&#39;b&#39;,&#39;a&#39;])</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-67.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 516px, 175.24528301886792svh)"><img width="516" height="159" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-67.png" alt=""></a></figure><pre><code class="language-python">frame2.sort_index(axis = 1, inplace = True)
+frame2 = pd.DataFrame(np.random.normal(0,2,12).reshape(3,4), index = or_list, columns = [&#39;d&#39;,&#39;c&#39;,&#39;b&#39;,&#39;a&#39;])</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-71.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 516px, 175.24528301886792svh)"><img width="516" height="159" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-71.png" alt=""></a></figure><pre><code class="language-python">frame2.sort_index(axis = 1, inplace = True)
 frame2.sort_index(axis = 0, inplace = True)
 #这里一次只能sort_index一个轴</code></pre><ul><li>通过指定<code>ascending = False</code> 进行降序排序</li></ul><h4>sort_values方法</h4><ul><li>当对dataframe排序时，可以使用<strong>一列或者多列作为排序键</strong>，需要传入参数by</li></ul><pre><code class="language-python">frame3 = pd.DataFrame({&#39;b&#39;:[4,7,-3,2], &#39;a&#39;:[0,1,0,1]},index = np.arange(1,5))
 frame3.sort_values(by = &#39;b&#39;, ascending = False)
@@ -217,7 +311,7 @@ df4 = pd.read_csv(&#39;test_3.csv&#39;, skiprows = 3, sep = &#39;,&#39;, header 
       &quot;courses&quot;: [&quot;History&quot;, &quot;Literature&quot;]
     }
   ]
-}</code></pre><pre><code class="language-python">frame_json = pd.DataFrame(result[&#39;students&#39;], columns = [&#39;name&#39;,&#39;age&#39;,&#39;courses&#39;])</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-68.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 440px, 144.8780487804878svh)"><img width="440" height="164" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-68.png" alt=""></a></figure><ul><li>用<code>json.load()</code> 和<code>json.dump()</code> 实现<strong>python对象</strong>与<strong>json对象</strong>的相互转换。</li></ul><pre><code class="language-python">with open(&#39;data.json&#39;, &#39;r&#39;) as file:
+}</code></pre><pre><code class="language-python">frame_json = pd.DataFrame(result[&#39;students&#39;], columns = [&#39;name&#39;,&#39;age&#39;,&#39;courses&#39;])</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-72.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 440px, 144.8780487804878svh)"><img width="440" height="164" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-72.png" alt=""></a></figure><ul><li>用<code>json.load()</code> 和<code>json.dump()</code> 实现<strong>python对象</strong>与<strong>json对象</strong>的相互转换。</li></ul><pre><code class="language-python">with open(&#39;data.json&#39;, &#39;r&#39;) as file:
     data = json.load(file)
 print(data)  # 输出: {&#39;name&#39;: &#39;Alice&#39;, &#39;age&#39;: 25, &#39;courses&#39;: [&#39;Math&#39;, &#39;Science&#39;]}
 
@@ -258,9 +352,9 @@ data.sample(n=10, replace=True) #放回抽样</code></pre><h4>计算指标/虚�
 df = pd.DataFrame(dict_A)
 
 dummies = pd.get_dummies(df[&#39;key&#39;], prefix=&#39;key&#39;)
-df_with_dummies = df.join(dummies)</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-69.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 195px, 37.47330960854092svh)"><img width="195" height="281" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-69.png" alt=""></a></figure><figure><a href="../content/assets/notes/python程序设计与数据科学/image-70.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 442px, 83.74736842105263svh)"><img width="442" height="285" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-70.png" alt=""></a></figure><h4>字符串操作</h4><h4>原生字符串（raw string）</h4><ul><li>通过在字符串前面加r，使得反斜杠不会被当做Python的转义字符</li><li>下面两种路径都是正确的：<ul><li>r&#39;C:\xxx&#39;</li><li>&#39;C:\\xxx&#39;</li></ul></li></ul><h4>Python内建字符串处理方法</h4><ul><li><code>split()</code> 方法</li></ul><pre><code class="language-python">val = &#39;a,b,   guido&#39;
+df_with_dummies = df.join(dummies)</code></pre><figure><a href="../content/assets/notes/python程序设计与数据科学/image-73.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 195px, 37.47330960854092svh)"><img width="195" height="281" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-73.png" alt=""></a></figure><figure><a href="../content/assets/notes/python程序设计与数据科学/image-74.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 442px, 83.74736842105263svh)"><img width="442" height="285" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-74.png" alt=""></a></figure><h4>字符串操作</h4><h4>原生字符串（raw string）</h4><ul><li>通过在字符串前面加r，使得反斜杠不会被当做Python的转义字符</li><li>下面两种路径都是正确的：<ul><li>r&#39;C:\xxx&#39;</li><li>&#39;C:\\xxx&#39;</li></ul></li></ul><h4>Python内建字符串处理方法</h4><ul><li><code>split()</code> 方法</li></ul><pre><code class="language-python">val = &#39;a,b,   guido&#39;
 val.split() # 这种方法处理的一个问题在于：字符串中会存在空格（如何处理）
-pieces = [x.strip() for x in val.split(&#39;,&#39;)]</code></pre><ul><li><code>join()</code> 用指定分隔符连接字符串。拆分和拼接使用同一分隔符且未丢失信息时，可以还原原字符串。</li></ul><pre><code class="language-python">&#39;+&#39;.join(pieces)</code></pre><ul><li><code>replace()</code> 方法，用一种模式替代另一种模式（可以传入空字符）</li><li><code>count()</code> 方法，返回字符串出现的次数</li><li>定位子字符串：<code>in</code> , <code>find()</code> 和<code>index()</code><ul><li><code>str.find()</code> 找不到时返回 -1；<code>str.index()</code> 找不到时抛出 <code>ValueError</code>。</li></ul></li><li><code>startswith(), endswith()</code> 字面意思，返回布尔值</li><li><code>lower()</code>、<code>upper()</code>、<code>title()</code> 用于转换大小写。</li></ul><h4>正则表达式（REGEX）</h4><ul><li>测试网站: <a href="http://regex101.com/">regex101.com</a></li></ul><h4>正则表达式基础语法</h4><ul><li>？表示前面的字符可出现0次或1次</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-71.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 381px, 62.157099697885194svh)"><img width="381" height="331" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-71.png" alt=""></a></figure><ul><li>\*表示前面的字符可出现0次或多次</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-72.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 356px, 52.09756097560975svh)"><img width="356" height="369" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-72.png" alt=""></a></figure><ul><li>+表示前面的字符要出现1次及以上</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-73.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 290px, 42.4390243902439svh)"><img width="290" height="369" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-73.png" alt=""></a></figure><ul><li>{}可以限定前面字符出现的数量范围</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-74.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 295px, 39.333333333333336svh)"><img width="295" height="405" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-74.png" alt=""></a></figure><ul><li>重复匹配：例如匹配ab单元重复出现两次以上的模式</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-75.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 316px, 43.64194373401534svh)"><img width="316" height="391" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-75.png" alt=""></a></figure><ul><li>或表达式</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-76.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 335px, 52.43478260869565svh)"><img width="335" height="345" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-76.png" alt=""></a></figure><ul><li>字符类</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-77.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 281px, 39.72251308900523svh)"><img width="281" height="382" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-77.png" alt=""></a></figure><ul><li><code>[a-z]</code> 匹配 ASCII 小写字母，<code>[A-Z]</code> 匹配 ASCII 大写字母，<code>[0-9]</code> 匹配 ASCII 数字。</li><li><code>.</code> 默认匹配换行符以外的任意字符。</li><li>特殊字符类（大写形式取反）：<ul><li><code>\d</code> 匹配十进制数字；<code>\D</code> 匹配非十进制数字。</li><li><code>\w</code> 匹配字母数字或下划线；<code>\W</code> 匹配其余字符。</li><li><code>\s</code> 匹配空白字符；<code>\S</code> 匹配非空白字符。</li></ul></li><li><code>^</code> 和 <code>$</code> 用于匹配开头和结尾。</li></ul><p><strong>捕获组与非捕获组</strong></p><ul><li>捕获组：会保存匹配的内容，<strong>并可以在后续的处理（如替换、分组引用等）中使用它们</strong>。通过数字编号（从 1 开始）来引用捕获的内容。</li><li>非捕获组：只用于分组（例如，用来控制操作符的应用范围），<strong>但不会保存匹配的内容</strong>，不能通过组号引用这些内容。</li></ul><pre><code class="language-python">import re
+pieces = [x.strip() for x in val.split(&#39;,&#39;)]</code></pre><ul><li><code>join()</code> 用指定分隔符连接字符串。拆分和拼接使用同一分隔符且未丢失信息时，可以还原原字符串。</li></ul><pre><code class="language-python">&#39;+&#39;.join(pieces)</code></pre><ul><li><code>replace()</code> 方法，用一种模式替代另一种模式（可以传入空字符）</li><li><code>count()</code> 方法，返回字符串出现的次数</li><li>定位子字符串：<code>in</code> , <code>find()</code> 和<code>index()</code><ul><li><code>str.find()</code> 找不到时返回 -1；<code>str.index()</code> 找不到时抛出 <code>ValueError</code>。</li></ul></li><li><code>startswith(), endswith()</code> 字面意思，返回布尔值</li><li><code>lower()</code>、<code>upper()</code>、<code>title()</code> 用于转换大小写。</li></ul><h4>正则表达式（REGEX）</h4><ul><li>测试网站: <a href="http://regex101.com/">regex101.com</a></li></ul><h4>正则表达式基础语法</h4><ul><li>？表示前面的字符可出现0次或1次</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-75.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 381px, 62.157099697885194svh)"><img width="381" height="331" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-75.png" alt=""></a></figure><ul><li>\*表示前面的字符可出现0次或多次</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-76.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 356px, 52.09756097560975svh)"><img width="356" height="369" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-76.png" alt=""></a></figure><ul><li>+表示前面的字符要出现1次及以上</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-77.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 290px, 42.4390243902439svh)"><img width="290" height="369" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-77.png" alt=""></a></figure><ul><li>{}可以限定前面字符出现的数量范围</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-78.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 295px, 39.333333333333336svh)"><img width="295" height="405" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-78.png" alt=""></a></figure><ul><li>重复匹配：例如匹配ab单元重复出现两次以上的模式</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-79.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 316px, 43.64194373401534svh)"><img width="316" height="391" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-79.png" alt=""></a></figure><ul><li>或表达式</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-80.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 335px, 52.43478260869565svh)"><img width="335" height="345" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-80.png" alt=""></a></figure><ul><li>字符类</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-81.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 281px, 39.72251308900523svh)"><img width="281" height="382" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-81.png" alt=""></a></figure><ul><li><code>[a-z]</code> 匹配 ASCII 小写字母，<code>[A-Z]</code> 匹配 ASCII 大写字母，<code>[0-9]</code> 匹配 ASCII 数字。</li><li><code>.</code> 默认匹配换行符以外的任意字符。</li><li>特殊字符类（大写形式取反）：<ul><li><code>\d</code> 匹配十进制数字；<code>\D</code> 匹配非十进制数字。</li><li><code>\w</code> 匹配字母数字或下划线；<code>\W</code> 匹配其余字符。</li><li><code>\s</code> 匹配空白字符；<code>\S</code> 匹配非空白字符。</li></ul></li><li><code>^</code> 和 <code>$</code> 用于匹配开头和结尾。</li></ul><p><strong>捕获组与非捕获组</strong></p><ul><li>捕获组：会保存匹配的内容，<strong>并可以在后续的处理（如替换、分组引用等）中使用它们</strong>。通过数字编号（从 1 开始）来引用捕获的内容。</li><li>非捕获组：只用于分组（例如，用来控制操作符的应用范围），<strong>但不会保存匹配的内容</strong>，不能通过组号引用这些内容。</li></ul><pre><code class="language-python">import re
 text = &#39;132-4567-7890&#39;
 pattern1 = r&#39;(\d{3})-(\d{4})-(\d{4})&#39; # 均为捕获组
 match1 = re.match(pattern1, text)
@@ -271,7 +365,7 @@ print(match.group(3)) #7890
 pattern2 = r&#39;(?:\d{3})-(\d{4})-(\d{4})&#39; # 均为捕获组
 match2 = re.match(pattern2, text)
 print(match2.group(1)) #4567
-print(match2.group(2)) #7890</code></pre><p><strong>贪婪匹配与懒惰匹配</strong></p><ul><li>贪婪匹配（Greedy Matching）在满足正则表达式的前提下，自动匹配最长的字符串</li><li>懒惰匹配~匹配最短的</li><li>例子1</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-78.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 339px, 77.24050632911393svh)"><img width="339" height="237" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-78.png" alt=""></a></figure><figure><a href="../content/assets/notes/python程序设计与数据科学/image-79.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 274px, 63.23076923076923svh)"><img width="274" height="234" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-79.png" alt=""></a></figure><p>贪婪匹配</p><p>在通配符后添加一个？改为懒惰匹配</p><p><strong>前瞻与回顾</strong></p><ul><li>前瞻（Lookahead）与回顾（Lookbehind）用于检查某个模式在当前位置之前或之后是否满足某个条件（<strong>而不会把他们包含在最终的匹配结果中</strong>）</li></ul><div class="note-table"><table><tr><th scope="col">模式</th><th scope="col">匹配条件</th><th scope="col">写法</th></tr><tr><td>正向前瞻</td><td>X 后紧跟 Y</td><td><code>X(?=Y)</code></td></tr><tr><td>负向前瞻</td><td>X 后不紧跟 Y</td><td><code>X(?!Y)</code></td></tr><tr><td>正向回顾</td><td>X 前紧邻 Y</td><td><code>(?&lt;=Y)X</code></td></tr><tr><td>负向回顾</td><td>X 前不紧邻 Y</td><td><code>(?&lt;!Y)X</code></td></tr></table></div><h4>正则表达式例题</h4><ul><li>给定文本「请联系 <code>support@company.com</code> 获取帮助，或通过 <code>admin@company.com</code> 提供反馈」，写出提取其中所有邮箱地址的正则表达式。</li></ul><pre><code class="language-plain text">[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}</code></pre><ul><li>在一个字符串&quot;联系方式：+86 138-0011-0022 和 13800110022&quot;中，匹配出格式为中国大陆手机号码的部分，<strong>包括不同的分隔方式（如空格、-、没有分隔符）</strong>。</li></ul><pre><code class="language-plain text">(\+86[\s-]?)?1[3-9][0-9]([\s-]*[0-9]{4}){2}</code></pre><ul><li>匹配一段文本中所有包含<strong>中文引号和中文书名号</strong>中的内容</li></ul><pre><code class="language-plain text">“([^“”]*?)”|《([^《》]*?)》</code></pre><ul><li>匹配所有的日期格式，如2023-01-05，20230523，2023.1.5（要求：如果用户在前后使用了不同的连接符，则不进行匹配）</li></ul><pre><code class="language-plain text">^(?:(?:\d{4}[-./])?(?:\d{1,2})[-./](?:\d{1,2})|(?:\d{1,2})[-./](?:\d{1,2})[-./](?:\d{4}))$</code></pre><h4>re模块</h4><ul><li><code>re.match()</code> 如果模式匹配成功，它返回一个匹配对象；如果匹配失败，则返回None。<ul><li>匹配结果可以通过<code>result.group()</code> 返回。</li></ul></li><li><code>re.search(pattern,string)</code> 扫描整个字符串，找到<strong>第一个</strong>匹配的地方。</li><li>match和search的区别在于：完全匹配与内含模式匹配</li></ul><pre><code class="language-python">pattern = r&#39;1[3-9]\d-\d{4}-\d{4}&#39;
+print(match2.group(2)) #7890</code></pre><p><strong>贪婪匹配与懒惰匹配</strong></p><ul><li>贪婪匹配（Greedy Matching）在满足正则表达式的前提下，自动匹配最长的字符串</li><li>懒惰匹配~匹配最短的</li><li>例子1</li></ul><figure><a href="../content/assets/notes/python程序设计与数据科学/image-82.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 339px, 77.24050632911393svh)"><img width="339" height="237" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-82.png" alt=""></a></figure><figure><a href="../content/assets/notes/python程序设计与数据科学/image-83.png" target="_blank" rel="noopener" style="--initial-figure-width:min(80%, 274px, 63.23076923076923svh)"><img width="274" height="234" loading="lazy" decoding="async" src="../content/assets/notes/python程序设计与数据科学/image-83.png" alt=""></a></figure><p>贪婪匹配</p><p>在通配符后添加一个？改为懒惰匹配</p><p><strong>前瞻与回顾</strong></p><ul><li>前瞻（Lookahead）与回顾（Lookbehind）用于检查某个模式在当前位置之前或之后是否满足某个条件（<strong>而不会把他们包含在最终的匹配结果中</strong>）</li></ul><div class="note-table"><table><tr><th scope="col">模式</th><th scope="col">匹配条件</th><th scope="col">写法</th></tr><tr><td>正向前瞻</td><td>X 后紧跟 Y</td><td><code>X(?=Y)</code></td></tr><tr><td>负向前瞻</td><td>X 后不紧跟 Y</td><td><code>X(?!Y)</code></td></tr><tr><td>正向回顾</td><td>X 前紧邻 Y</td><td><code>(?&lt;=Y)X</code></td></tr><tr><td>负向回顾</td><td>X 前不紧邻 Y</td><td><code>(?&lt;!Y)X</code></td></tr></table></div><h4>正则表达式例题</h4><ul><li>给定文本「请联系 <code>support@company.com</code> 获取帮助，或通过 <code>admin@company.com</code> 提供反馈」，写出提取其中所有邮箱地址的正则表达式。</li></ul><pre><code class="language-plain text">[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}</code></pre><ul><li>在一个字符串&quot;联系方式：+86 138-0011-0022 和 13800110022&quot;中，匹配出格式为中国大陆手机号码的部分，<strong>包括不同的分隔方式（如空格、-、没有分隔符）</strong>。</li></ul><pre><code class="language-plain text">(\+86[\s-]?)?1[3-9][0-9]([\s-]*[0-9]{4}){2}</code></pre><ul><li>匹配一段文本中所有包含<strong>中文引号和中文书名号</strong>中的内容</li></ul><pre><code class="language-plain text">“([^“”]*?)”|《([^《》]*?)》</code></pre><ul><li>匹配所有的日期格式，如2023-01-05，20230523，2023.1.5（要求：如果用户在前后使用了不同的连接符，则不进行匹配）</li></ul><pre><code class="language-plain text">^(?:(?:\d{4}[-./])?(?:\d{1,2})[-./](?:\d{1,2})|(?:\d{1,2})[-./](?:\d{1,2})[-./](?:\d{4}))$</code></pre><h4>re模块</h4><ul><li><code>re.match()</code> 如果模式匹配成功，它返回一个匹配对象；如果匹配失败，则返回None。<ul><li>匹配结果可以通过<code>result.group()</code> 返回。</li></ul></li><li><code>re.search(pattern,string)</code> 扫描整个字符串，找到<strong>第一个</strong>匹配的地方。</li><li>match和search的区别在于：完全匹配与内含模式匹配</li></ul><pre><code class="language-python">pattern = r&#39;1[3-9]\d-\d{4}-\d{4}&#39;
 string = &#39;我的电话号码是158-4001-1911&#39;
 
 match = re.match(pattern, string)
