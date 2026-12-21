@@ -63,6 +63,9 @@ test('日志从功能提交起算，保留历史版本与特殊字符，重复�
     writeFileSync(join(cwd, 'VERSION'), '1.4-formal\n', { encoding: 'utf8' });
     commit('发布正式版本');
     assert.equal(generateLogs(cwd).entries[0].version, '1.4-formal');
+    writeFileSync(join(cwd, 'VERSION'), '1.4.2-add-fix\n', { encoding: 'utf8' });
+    commit('发布桌宠修复版本');
+    assert.equal(generateLogs(cwd).entries[0].version, '1.4.2-add-fix');
     writeFileSync(join(cwd, 'VERSION'), 'invalid\n', { encoding: 'utf8' });
     commit('无效版本');
     assert.throws(() => generateLogs(cwd), /无效版本号/);

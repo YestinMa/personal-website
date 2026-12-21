@@ -1,4 +1,3 @@
-import { SpriteAnimator } from "./SpriteAnimator";
 import type { SpriteDefinition } from "./types";
 
 export class SpriteTransitionController {
@@ -13,7 +12,7 @@ export class SpriteTransitionController {
 
   constructor(
     private readonly stage: HTMLElement,
-    private readonly animator: SpriteAnimator,
+    private readonly commit: (sprite: SpriteDefinition) => void,
   ) {}
 
   get active(): boolean {
@@ -23,7 +22,7 @@ export class SpriteTransitionController {
   run(definition: SpriteDefinition, duration: number, onComplete: () => void): void {
     this.cancel();
     if (duration <= 0) {
-      this.animator.setDefinition(definition);
+      this.commit(definition);
       onComplete();
       return;
     }
@@ -71,9 +70,9 @@ export class SpriteTransitionController {
   private readonly tick = (time: number): void => {
     if (this.paused || !this.definition) return;
     const progress = Math.min(1, (this.elapsed + time - this.startedAt) / this.duration);
-    if (!this.swapped && progress >= 0.45) {
+    if (!this.swapped && progress >= 0.5) {
       this.swapped = true;
-      this.animator.setDefinition(this.definition);
+      this.commit(this.definition);
       this.stage.classList.remove("is-transitioning-out");
       this.stage.classList.add("is-transitioning-in");
     }

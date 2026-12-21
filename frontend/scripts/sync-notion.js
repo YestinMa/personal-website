@@ -990,7 +990,7 @@ ${isNote ? '  <link rel="stylesheet" href="../css/note-tools.css?v=1">' : ""}
   </footer>
 
   <script src="../js/site-navigation.js?v=2"></script>
-  <script src="../js/main.js?v=2.3.3"></script>
+  <script src="../js/main.js?v=2.3.4"></script>
   <script src="../js/article.js?v=2.5.5"></script>
 ${isNote ? '  <script defer src="../js/note-tools.js?v=1"></script>' : ""}
 ${

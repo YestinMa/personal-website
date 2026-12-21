@@ -97,6 +97,9 @@
   inset: 0;
   transform-origin: center bottom;
 }
+.desktop-pet-sprite-stage {
+  transform: translateY(var(--bed-offset, 0px));
+}
 .desktop-pet-sprite {
   --sprite-facing: 1;
   --sprite-visual-scale: 1;
@@ -172,6 +175,9 @@
 }
 .desktop-pet-dialogue-heart {
   flex: 0 0 32px;
+  color: #c7412e;
+  font: 28px/32px var(--sans);
+  text-align: center;
   width: 32px;
   height: 32px;
 }
@@ -187,18 +193,18 @@
     scale: 1 1;
   }
   to {
-    translate: 0 5px;
-    scale: 1.04 .82;
+    translate: 0 1px;
+    scale: 1.015 .97;
   }
 }
 @keyframes desktop-pet-transition-in {
   0% {
-    translate: 0 5px;
-    scale: 1.04 .82;
+    translate: 0 1px;
+    scale: 1.015 .97;
   }
   65% {
-    translate: 0 -3px;
-    scale: .98 1.04;
+    translate: 0 -2px;
+    scale: .99 1.015;
   }
   100% {
     translate: 0 0;
@@ -291,6 +297,7 @@
     animation-name: desktop-pet-heart-reduced;
     animation-duration: 500ms;
   }
+  .desktop-pet-root[data-pet-state=react]:not([data-drag-target]) .desktop-pet-sprite-stage,
   .desktop-pet-actor.is-hovered .desktop-pet-sprite,
   .desktop-pet-root[data-drag-target=dog] .desktop-pet-sprite-stage,
   .desktop-pet-root[data-fall-target] .desktop-pet-sprite-stage,

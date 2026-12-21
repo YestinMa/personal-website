@@ -19,11 +19,11 @@ const petSprite = (fileName: string, fps: number, loop = true, offsetY = 0): Spr
 });
 
 export const petSprites: Readonly<Record<PetState, SpriteDefinition>> = {
-  // 窝内帧保持统一画布基线，由舞台裁切身体；禁止负偏移再次切掉耳朵。
-  idle: petSprite("shiba-idle.png", 2.4),
-  sit: petSprite("shiba-sit.png", 2.2),
-  sleep: petSprite("shiba-sleep.png", 1.6),
-  wakeUp: petSprite("shiba-wake.png", 4, false),
+  // 窝沿在画布底部上方约 40px；趴姿抬高到露出前爪，坐姿保留耳尖余量。
+  idle: petSprite("shiba-idle.png", 2.4, true, -32),
+  sit: petSprite("shiba-sit.png", 2.2, true, -16),
+  sleep: petSprite("shiba-sleep.png", 1.6, true, -32),
+  wakeUp: petSprite("shiba-wake.png", 4, false, -30),
   leaveBed: petSprite("shiba-walk-v2.png", 7),
   walk: petSprite("shiba-walk-v2.png", 8, true, 0),
   floorRest: {
@@ -31,7 +31,7 @@ export const petSprites: Readonly<Record<PetState, SpriteDefinition>> = {
     visualScale: 0.95,
   },
   returnBed: petSprite("shiba-walk-v2.png", 8, true, 0),
-  enterBed: petSprite("shiba-enter.png", 4, false),
+  enterBed: petSprite("shiba-enter.png", 4, false, -30),
   // 窝外互动立即进入与 floorRest 相同尺寸的趴姿，避免原地踏步和旧互动帧尾巴串层。
   react: {
     ...petSprite("shiba-idle.png", 2.4),
@@ -40,7 +40,7 @@ export const petSprites: Readonly<Record<PetState, SpriteDefinition>> = {
 };
 
 export const dogLiftSprite: SpriteDefinition = petSprite("shiba-lift.png", 6, true, 0);
-export const bedReactSprite: SpriteDefinition = petSprite("shiba-idle.png", 2.4);
+export const bedReactSprite: SpriteDefinition = petSprites.idle;
 
 export const bedBackSprite: SpriteDefinition = {
   src: petAsset("bed-hotdog.png"),
@@ -89,44 +89,7 @@ export const heartSprite: SpriteDefinition = {
   offsetY: 0,
 };
 
-export interface PetAssetLoadFailure {
-  readonly src: string;
-  readonly error: Error;
-}
-
-const allSpriteDefinitions: readonly SpriteDefinition[] = [
-  ...Object.values(petSprites),
-  dogLiftSprite,
-  bedReactSprite,
-  bedBackSprite,
-  bedFrontSprite,
-  gazeSprite,
-  heartSprite,
-];
-
-export const petAssetSources: readonly string[] = [...new Set(allSpriteDefinitions.map(({ src }) => src))];
-
-const loadAndDecodeImage = (src: string): Promise<void> => new Promise((resolve, reject) => {
-  const image = new Image();
-  image.addEventListener("load", () => {
-    image.decode().then(resolve, () => reject(new Error(`桌宠素材解码失败：${src}`)));
-  }, { once: true });
-  image.addEventListener("error", () => reject(new Error(`桌宠素材加载失败：${src}`)), { once: true });
-  image.src = src;
-});
-
-export const preloadPetAssets = async (): Promise<readonly PetAssetLoadFailure[]> => {
-  // 等待全部唯一素材完成解码；单个失败会被结构化返回，避免阻塞其他可用素材。
-  const results = await Promise.allSettled(petAssetSources.map((src) => loadAndDecodeImage(src)));
-  const failures: PetAssetLoadFailure[] = [];
-  results.forEach((result, index) => {
-    if (result.status === "fulfilled") return;
-    const src = petAssetSources[index];
-    if (!src) return;
-    failures.push({
-      src,
-      error: result.reason instanceof Error ? result.reason : new Error(String(result.reason)),
-    });
-  });
-  return failures;
-};
+export const spriteSheets = new Map([
+  petSprites.idle, bedBackSprite, bedFrontSprite, petSprites.sit,
+  ...Object.values(petSprites), dogLiftSprite, gazeSprite, heartSprite,
+].map(sprite => [sprite.src, sprite]));

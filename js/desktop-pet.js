@@ -2,151 +2,6 @@ var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 
-// ../src/components/DesktopPet/SpriteAnimator.ts
-var SpriteAnimator = class {
-  constructor(element, definition) {
-    this.element = element;
-    __publicField(this, "definition");
-    __publicField(this, "frame", 0);
-    __publicField(this, "animationFrame", 0);
-    __publicField(this, "lastFrameTime", 0);
-    __publicField(this, "paused", false);
-    __publicField(this, "tick", (time) => {
-      if (this.paused) return;
-      const frameDuration = 1e3 / this.definition.fps;
-      if (!this.lastFrameTime) this.lastFrameTime = time;
-      if (time - this.lastFrameTime >= frameDuration) {
-        const nextFrame = this.frame + 1;
-        this.frame = this.definition.loop ? nextFrame % this.definition.frameCount : Math.min(nextFrame, this.definition.frameCount - 1);
-        this.element.style.backgroundPosition = `${-this.frame * this.definition.frameWidth}px 0`;
-        this.lastFrameTime = time;
-      }
-      this.animationFrame = window.requestAnimationFrame(this.tick);
-    });
-    this.definition = definition;
-    this.applyDefinition();
-  }
-  get currentDefinition() {
-    return this.definition;
-  }
-  setDefinition(definition) {
-    if (this.definition === definition) return;
-    this.definition = definition;
-    this.frame = 0;
-    this.lastFrameTime = 0;
-    this.applyDefinition();
-  }
-  start() {
-    if (this.animationFrame || this.paused) return;
-    this.animationFrame = window.requestAnimationFrame(this.tick);
-  }
-  pause() {
-    this.paused = true;
-    if (this.animationFrame) window.cancelAnimationFrame(this.animationFrame);
-    this.animationFrame = 0;
-  }
-  resume() {
-    if (!this.paused) return;
-    this.paused = false;
-    this.lastFrameTime = 0;
-    this.start();
-  }
-  destroy() {
-    if (this.animationFrame) window.cancelAnimationFrame(this.animationFrame);
-    this.animationFrame = 0;
-  }
-  applyDefinition() {
-    const { src, frameWidth, frameHeight, frameCount, visualScale, offsetX, offsetY } = this.definition;
-    this.element.style.width = `${frameWidth}px`;
-    this.element.style.height = `${frameHeight}px`;
-    this.element.style.backgroundImage = `url("${src}")`;
-    this.element.style.backgroundSize = `${frameWidth * frameCount}px ${frameHeight}px`;
-    this.element.style.backgroundPosition = "0 0";
-    this.element.style.setProperty("--sprite-visual-scale", String(visualScale));
-    this.element.style.setProperty("--sprite-offset-x", `${offsetX}px`);
-    this.element.style.setProperty("--sprite-offset-y", `${offsetY}px`);
-  }
-};
-
-// ../src/components/DesktopPet/SpriteTransitionController.ts
-var SpriteTransitionController = class {
-  constructor(stage, animator) {
-    this.stage = stage;
-    this.animator = animator;
-    __publicField(this, "animationFrame", 0);
-    __publicField(this, "startedAt", 0);
-    __publicField(this, "elapsed", 0);
-    __publicField(this, "duration", 0);
-    __publicField(this, "swapped", false);
-    __publicField(this, "paused", false);
-    __publicField(this, "definition", null);
-    __publicField(this, "onComplete", null);
-    __publicField(this, "tick", (time) => {
-      if (this.paused || !this.definition) return;
-      const progress = Math.min(1, (this.elapsed + time - this.startedAt) / this.duration);
-      if (!this.swapped && progress >= 0.45) {
-        this.swapped = true;
-        this.animator.setDefinition(this.definition);
-        this.stage.classList.remove("is-transitioning-out");
-        this.stage.classList.add("is-transitioning-in");
-      }
-      if (progress >= 1) {
-        const complete = this.onComplete;
-        this.cancel();
-        complete?.();
-        return;
-      }
-      this.animationFrame = window.requestAnimationFrame(this.tick);
-    });
-  }
-  get active() {
-    return this.definition !== null;
-  }
-  run(definition, duration, onComplete) {
-    this.cancel();
-    if (duration <= 0) {
-      this.animator.setDefinition(definition);
-      onComplete();
-      return;
-    }
-    this.definition = definition;
-    this.duration = duration;
-    this.onComplete = onComplete;
-    this.startedAt = performance.now();
-    this.stage.classList.add("is-transitioning-out");
-    this.animationFrame = window.requestAnimationFrame(this.tick);
-  }
-  pause() {
-    if (this.paused) return;
-    this.paused = true;
-    if (this.animationFrame) window.cancelAnimationFrame(this.animationFrame);
-    this.animationFrame = 0;
-    if (this.startedAt) this.elapsed += performance.now() - this.startedAt;
-  }
-  resume() {
-    if (!this.paused) return;
-    this.paused = false;
-    if (!this.definition) return;
-    this.startedAt = performance.now();
-    this.animationFrame = window.requestAnimationFrame(this.tick);
-  }
-  cancel() {
-    if (this.animationFrame) window.cancelAnimationFrame(this.animationFrame);
-    this.animationFrame = 0;
-    this.startedAt = 0;
-    this.elapsed = 0;
-    this.duration = 0;
-    this.swapped = false;
-    this.paused = false;
-    this.definition = null;
-    this.onComplete = null;
-    this.stage.classList.remove("is-transitioning-out", "is-transitioning-in");
-  }
-  destroy() {
-    this.cancel();
-  }
-};
-
 // ../src/components/DesktopPet/petAssets.ts
 var petAssetVersion = "1.8.5";
 var petAsset = (fileName) => new URL(`../images/pet/${fileName}?v=${petAssetVersion}`, import.meta.url).href;
@@ -164,11 +19,11 @@ var petSprite = (fileName, fps, loop = true, offsetY = 0) => ({
   offsetY
 });
 var petSprites = {
-  // 窝内帧保持统一画布基线，由舞台裁切身体；禁止负偏移再次切掉耳朵。
-  idle: petSprite("shiba-idle.png", 2.4),
-  sit: petSprite("shiba-sit.png", 2.2),
-  sleep: petSprite("shiba-sleep.png", 1.6),
-  wakeUp: petSprite("shiba-wake.png", 4, false),
+  // 窝沿在画布底部上方约 40px；趴姿抬高到露出前爪，坐姿保留耳尖余量。
+  idle: petSprite("shiba-idle.png", 2.4, true, -32),
+  sit: petSprite("shiba-sit.png", 2.2, true, -16),
+  sleep: petSprite("shiba-sleep.png", 1.6, true, -32),
+  wakeUp: petSprite("shiba-wake.png", 4, false, -30),
   leaveBed: petSprite("shiba-walk-v2.png", 7),
   walk: petSprite("shiba-walk-v2.png", 8, true, 0),
   floorRest: {
@@ -176,7 +31,7 @@ var petSprites = {
     visualScale: 0.95
   },
   returnBed: petSprite("shiba-walk-v2.png", 8, true, 0),
-  enterBed: petSprite("shiba-enter.png", 4, false),
+  enterBed: petSprite("shiba-enter.png", 4, false, -30),
   // 窝外互动立即进入与 floorRest 相同尺寸的趴姿，避免原地踏步和旧互动帧尾巴串层。
   react: {
     ...petSprite("shiba-idle.png", 2.4),
@@ -184,7 +39,7 @@ var petSprites = {
   }
 };
 var dogLiftSprite = petSprite("shiba-lift.png", 6, true, 0);
-var bedReactSprite = petSprite("shiba-idle.png", 2.4);
+var bedReactSprite = petSprites.idle;
 var bedBackSprite = {
   src: petAsset("bed-hotdog.png"),
   frameWidth: 256,
@@ -228,37 +83,224 @@ var heartSprite = {
   offsetX: 0,
   offsetY: 0
 };
-var allSpriteDefinitions = [
-  ...Object.values(petSprites),
-  dogLiftSprite,
-  bedReactSprite,
+var spriteSheets = new Map([
+  petSprites.idle,
   bedBackSprite,
   bedFrontSprite,
+  petSprites.sit,
+  ...Object.values(petSprites),
+  dogLiftSprite,
   gazeSprite,
   heartSprite
-];
-var petAssetSources = [...new Set(allSpriteDefinitions.map(({ src }) => src))];
-var loadAndDecodeImage = (src) => new Promise((resolve, reject) => {
-  const image = new Image();
-  image.addEventListener("load", () => {
-    image.decode().then(resolve, () => reject(new Error(`\u684C\u5BA0\u7D20\u6750\u89E3\u7801\u5931\u8D25\uFF1A${src}`)));
-  }, { once: true });
-  image.addEventListener("error", () => reject(new Error(`\u684C\u5BA0\u7D20\u6750\u52A0\u8F7D\u5931\u8D25\uFF1A${src}`)), { once: true });
-  image.src = src;
-});
-var preloadPetAssets = async () => {
-  const results = await Promise.allSettled(petAssetSources.map((src) => loadAndDecodeImage(src)));
-  const failures = [];
-  results.forEach((result, index) => {
-    if (result.status === "fulfilled") return;
-    const src = petAssetSources[index];
-    if (!src) return;
-    failures.push({
-      src,
-      error: result.reason instanceof Error ? result.reason : new Error(String(result.reason))
+].map((sprite) => [sprite.src, sprite]));
+
+// ../src/components/DesktopPet/SpriteStore.ts
+var SpriteStore = class {
+  constructor(onReady) {
+    this.onReady = onReady;
+    __publicField(this, "images", /* @__PURE__ */ new Map());
+    __publicField(this, "pending", /* @__PURE__ */ new Map());
+    __publicField(this, "retries", /* @__PURE__ */ new Map());
+    __publicField(this, "disposed", false);
+    __publicField(this, "loadMissing", () => {
+      for (const sprite of spriteSheets.values()) {
+        if (!this.get(sprite) && !this.pending.has(sprite.src)) {
+          window.clearTimeout(this.retries.get(sprite.src));
+          this.retries.delete(sprite.src);
+          void this.load(sprite, 0);
+        }
+      }
     });
-  });
-  return failures;
+  }
+  get(sprite) {
+    return this.images.get(sprite.src);
+  }
+  start() {
+    window.addEventListener("online", this.loadMissing);
+    this.loadMissing();
+  }
+  async load(sprite, attempt) {
+    const { src, frameWidth, frameHeight, frameCount } = sprite;
+    const image = new Image();
+    this.pending.set(src, image);
+    image.fetchPriority = src === petSprites.idle.src || src === bedBackSprite.src ? "high" : "auto";
+    image.src = src;
+    const timeout = window.setTimeout(() => image.removeAttribute("src"), 1e4);
+    try {
+      await image.decode();
+      if (image.naturalWidth !== frameWidth * frameCount || image.naturalHeight !== frameHeight) {
+        throw new Error("\u56FE\u96C6\u5C3A\u5BF8\u4E0E\u5E27\u5B9A\u4E49\u4E0D\u7B26");
+      }
+    } catch (error) {
+      if (this.disposed) return;
+      if (attempt < 3) {
+        const retry = window.setTimeout(() => {
+          this.retries.delete(src);
+          void this.load(sprite, attempt + 1);
+        }, 500 * 3 ** attempt);
+        this.retries.set(src, retry);
+      } else {
+        console.warn("\u684C\u5BA0\u7D20\u6750\u6682\u4E0D\u53EF\u7528", src, error);
+      }
+      return;
+    } finally {
+      window.clearTimeout(timeout);
+      this.pending.delete(src);
+    }
+    if (this.disposed) return;
+    this.images.set(src, image);
+    this.onReady(src);
+  }
+  destroy() {
+    this.disposed = true;
+    window.removeEventListener("online", this.loadMissing);
+    this.pending.forEach((image) => image.removeAttribute("src"));
+    this.retries.forEach((id) => window.clearTimeout(id));
+    this.retries.clear();
+    this.images.clear();
+  }
+};
+
+// ../src/components/DesktopPet/SpriteAnimator.ts
+var SpriteAnimator = class {
+  constructor(element, store) {
+    this.element = element;
+    this.store = store;
+    __publicField(this, "requested", petSprites.idle);
+    __publicField(this, "displayed", null);
+    __publicField(this, "frame", 0);
+    __publicField(this, "timer", 0);
+    __publicField(this, "paused", true);
+    __publicField(this, "context");
+    element.width = petSprites.idle.frameWidth;
+    element.height = petSprites.idle.frameHeight;
+    const context = element.getContext("2d");
+    if (!context) throw new Error("\u65E0\u6CD5\u521D\u59CB\u5316\u684C\u5BA0\u753B\u5E03");
+    this.context = context;
+    context.globalCompositeOperation = "copy";
+    context.imageSmoothingEnabled = false;
+  }
+  get currentDefinition() {
+    return this.displayed;
+  }
+  setDefinition(definition) {
+    this.requested = definition;
+    this.refresh();
+  }
+  refresh() {
+    const next = this.store.get(this.requested) ? this.requested : this.displayed ?? [petSprites.idle, petSprites.sit, petSprites.sleep, petSprites.walk].find((sprite) => this.store.get(sprite));
+    if (!next || next === this.displayed) return;
+    window.clearTimeout(this.timer);
+    this.displayed = next;
+    this.frame = 0;
+    this.element.style.setProperty("--sprite-visual-scale", String(next.visualScale));
+    this.element.style.setProperty("--sprite-offset-x", next.offsetX + "px");
+    this.draw();
+  }
+  draw() {
+    const sprite = this.displayed;
+    if (!sprite) return;
+    const image = this.store.get(sprite);
+    if (!image) return;
+    const { frameWidth: w, frameHeight: h, frameCount, fps, loop } = sprite;
+    this.context.drawImage(image, this.frame * w, 0, w, h, 0, 0, w, h);
+    if (this.paused || !loop && this.frame === frameCount - 1) return;
+    this.timer = window.setTimeout(() => {
+      this.frame = (this.frame + 1) % frameCount;
+      this.draw();
+    }, 1e3 / fps);
+  }
+  pause() {
+    this.paused = true;
+    window.clearTimeout(this.timer);
+  }
+  resume() {
+    if (!this.paused) return;
+    this.paused = false;
+    this.draw();
+  }
+  destroy() {
+    this.pause();
+  }
+};
+
+// ../src/components/DesktopPet/SpriteTransitionController.ts
+var SpriteTransitionController = class {
+  constructor(stage, commit) {
+    this.stage = stage;
+    this.commit = commit;
+    __publicField(this, "animationFrame", 0);
+    __publicField(this, "startedAt", 0);
+    __publicField(this, "elapsed", 0);
+    __publicField(this, "duration", 0);
+    __publicField(this, "swapped", false);
+    __publicField(this, "paused", false);
+    __publicField(this, "definition", null);
+    __publicField(this, "onComplete", null);
+    __publicField(this, "tick", (time) => {
+      if (this.paused || !this.definition) return;
+      const progress = Math.min(1, (this.elapsed + time - this.startedAt) / this.duration);
+      if (!this.swapped && progress >= 0.5) {
+        this.swapped = true;
+        this.commit(this.definition);
+        this.stage.classList.remove("is-transitioning-out");
+        this.stage.classList.add("is-transitioning-in");
+      }
+      if (progress >= 1) {
+        const complete = this.onComplete;
+        this.cancel();
+        complete?.();
+        return;
+      }
+      this.animationFrame = window.requestAnimationFrame(this.tick);
+    });
+  }
+  get active() {
+    return this.definition !== null;
+  }
+  run(definition, duration, onComplete) {
+    this.cancel();
+    if (duration <= 0) {
+      this.commit(definition);
+      onComplete();
+      return;
+    }
+    this.definition = definition;
+    this.duration = duration;
+    this.onComplete = onComplete;
+    this.startedAt = performance.now();
+    this.stage.classList.add("is-transitioning-out");
+    this.animationFrame = window.requestAnimationFrame(this.tick);
+  }
+  pause() {
+    if (this.paused) return;
+    this.paused = true;
+    if (this.animationFrame) window.cancelAnimationFrame(this.animationFrame);
+    this.animationFrame = 0;
+    if (this.startedAt) this.elapsed += performance.now() - this.startedAt;
+  }
+  resume() {
+    if (!this.paused) return;
+    this.paused = false;
+    if (!this.definition) return;
+    this.startedAt = performance.now();
+    this.animationFrame = window.requestAnimationFrame(this.tick);
+  }
+  cancel() {
+    if (this.animationFrame) window.cancelAnimationFrame(this.animationFrame);
+    this.animationFrame = 0;
+    this.startedAt = 0;
+    this.elapsed = 0;
+    this.duration = 0;
+    this.swapped = false;
+    this.paused = false;
+    this.definition = null;
+    this.onComplete = null;
+    this.stage.classList.remove("is-transitioning-out", "is-transitioning-in");
+  }
+  destroy() {
+    this.cancel();
+  }
 };
 
 // ../src/components/DesktopPet/petConfig.ts
@@ -358,12 +400,12 @@ var DesktopPet = class {
   constructor(config = petConfig) {
     __publicField(this, "machine", new PetMachine());
     __publicField(this, "root", document.createElement("div"));
-    __publicField(this, "bedBack", document.createElement("div"));
-    __publicField(this, "bedVisualFront", document.createElement("div"));
+    __publicField(this, "bedBack", document.createElement("canvas"));
+    __publicField(this, "bedVisualFront", document.createElement("canvas"));
     __publicField(this, "bedFront", document.createElement("button"));
     __publicField(this, "actor", document.createElement("button"));
     __publicField(this, "spriteStage", document.createElement("span"));
-    __publicField(this, "sprite", document.createElement("span"));
+    __publicField(this, "sprite", document.createElement("canvas"));
     __publicField(this, "gaze", document.createElement("span"));
     __publicField(this, "effectsLayer", document.createElement("div"));
     __publicField(this, "dialogueLayer", document.createElement("div"));
@@ -403,7 +445,9 @@ var DesktopPet = class {
     __publicField(this, "ignoreClickUntil", -Infinity);
     __publicField(this, "walkBudgetRemaining", 0);
     __publicField(this, "activeWalkSegmentDuration", 0);
-    __publicField(this, "destroyed", false);
+    __publicField(this, "store", new SpriteStore((src) => this.assetReady(src)));
+    __publicField(this, "started", false);
+    __publicField(this, "fallbackTimer", 0);
     __publicField(this, "handleActorClick", () => this.triggerReaction());
     __publicField(this, "handleBedClick", () => {
       if (this.petLocation === "bed") this.triggerReaction();
@@ -419,11 +463,13 @@ var DesktopPet = class {
         if (Math.hypot(deltaX, deltaY) < this.config.dragThreshold) return;
         session.phase = "active";
         this.root.dataset.dragTarget = session.type === "draggingDog" ? "dog" : "bed";
-        if (session.type === "draggingDog") {
+        if (session.type === "draggingDog" || this.petLocation === "bed") {
           session.timer = this.suspendStateTimer();
+        }
+        if (session.type === "draggingDog") {
           this.stopMotion();
           this.transitionController.pause();
-          this.animator.setDefinition(dogLiftSprite);
+          this.commitPose(dogLiftSprite);
         }
       }
       if (session.type === "draggingDog") {
@@ -445,6 +491,7 @@ var DesktopPet = class {
       delete this.root.dataset.dragTarget;
       if (session.phase === "pending") {
         this.dragSession = { type: "none" };
+        if (!this.transitionController.active && isMotionState(this.machine.state)) this.startMotion();
         return;
       }
       this.ignoreClickUntil = performance.now() + this.config.clickCooldown;
@@ -455,27 +502,15 @@ var DesktopPet = class {
         return;
       }
       this.petLocation = "floor";
+      this.root.dataset.petLocation = "floor";
+      this.updatePoseLayout();
       this.renderPositions();
       this.startFall("dog", () => this.finishDogDrop());
     });
     __publicField(this, "handleDragCancel", (event) => {
       const session = this.dragSession;
       if (session.type === "none" || event.pointerId !== session.pointerId) return;
-      this.releasePointerCapture(session);
-      if (session.type === "draggingDog") {
-        this.actorX = session.startActorX;
-        this.actorY = session.startActorY;
-      } else {
-        this.bedX = session.startBedX;
-        this.bedY = session.startBedY;
-        if (this.petLocation === "bed") this.alignActorWithBed();
-      }
-      this.ignoreClickUntil = performance.now() + this.config.clickCooldown;
-      this.dragSession = { type: "none" };
-      delete this.root.dataset.dragTarget;
-      if (session.phase === "active" && session.type === "draggingDog") this.restoreCurrentSprite();
-      this.renderPositions();
-      this.resumeSuspendedBehavior(session.timer);
+      this.cancelDrag(session);
     });
     __publicField(this, "handlePointerEnter", () => this.actor.classList.add("is-hovered"));
     __publicField(this, "handlePointerExit", () => this.actor.classList.remove("is-hovered"));
@@ -488,10 +523,14 @@ var DesktopPet = class {
     __publicField(this, "handlePointerLeave", () => {
       this.pointerX = -1e4;
       this.pointerY = -1e4;
-      this.setGazeFrame(4);
+      this.renderGazeNow();
     });
     __publicField(this, "handleResize", () => {
+      if (this.dragSession.type !== "none") this.cancelDrag(this.dragSession);
+      const fall = this.fallAnimation;
+      if (fall) this.cancelFall();
       this.updateLayout();
+      if (fall) this.finishFall(fall.target, fall.onComplete);
       if (!this.walkingEnabled() && (this.machine.state === "walk" || this.machine.state === "floorRest" || this.machine.state === "leaveBed")) {
         if (this.machine.state === "leaveBed") this.machine.transition("walk");
         this.machine.transition("returnBed");
@@ -499,8 +538,10 @@ var DesktopPet = class {
     });
     __publicField(this, "handleMotionPreference", () => this.handleResize());
     __publicField(this, "handleVisibilityChange", () => {
-      if (document.hidden) this.pause();
-      else this.resume();
+      if (document.hidden) {
+        if (this.dragSession.type !== "none") this.cancelDrag(this.dragSession);
+        this.pause();
+      } else this.resume();
     });
     __publicField(this, "fall", (time) => {
       const animation = this.fallAnimation;
@@ -525,7 +566,8 @@ var DesktopPet = class {
       this.fallFrame = window.requestAnimationFrame(this.fall);
     });
     __publicField(this, "move", (time) => {
-      if (this.paused || this.dragSession.type === "draggingDog") return;
+      this.motionFrame = 0;
+      if (this.paused || this.dragSession.type === "draggingDog" && this.dragSession.phase === "active") return;
       const delta = this.motionTime ? Math.min((time - this.motionTime) / 1e3, 0.05) : 0;
       this.motionTime = time;
       const state = this.machine.state;
@@ -534,7 +576,10 @@ var DesktopPet = class {
       if (state === "leaveBed") {
         const target = Math.max(bounds.left, this.bedX - 110);
         this.actorX = Math.max(target, this.actorX - speed * delta);
-        if (this.actorX <= target + 0.5) this.machine.transition("walk");
+        if (this.actorX <= target + 0.5) {
+          this.machine.transition("walk");
+          return;
+        }
       } else if (state === "walk") {
         this.actorX += speed * this.walkingDirection * delta;
         if (this.actorX <= bounds.left) {
@@ -578,20 +623,22 @@ var DesktopPet = class {
     this.sleepThreshold = randomBetween(config.sleepAfter);
     this.nextWalkAt = performance.now() + randomBetween(config.walkOpportunity);
     this.buildDom();
-    this.animator = new SpriteAnimator(this.sprite, petSprites.idle);
-    this.transitionController = new SpriteTransitionController(this.spriteStage, this.animator);
+    this.animator = new SpriteAnimator(this.sprite, this.store);
+    this.transitionController = new SpriteTransitionController(this.spriteStage, (sprite) => this.commitPose(sprite));
     this.unsubscribe = this.machine.subscribe(({ previous, current }) => this.enterState(previous, current));
   }
   mount(parent = document.body) {
     if (document.querySelector("[data-desktop-pet]")) return;
     this.root.dataset.assetStatus = "loading";
+    if (this.paused) this.root.dataset.paused = "true";
     parent.append(this.root);
     this.updateLayout();
     this.addListeners();
-    void this.initializeAfterAssetsReady();
+    this.store.start();
   }
   destroy() {
-    this.destroyed = true;
+    this.store.destroy();
+    window.clearTimeout(this.fallbackTimer);
     this.clearStateTimer();
     this.stopMotion();
     this.pauseFall();
@@ -607,18 +654,52 @@ var DesktopPet = class {
     this.reducedMotion.removeEventListener("change", this.handleMotionPreference);
     this.root.remove();
   }
-  async initializeAfterAssetsReady() {
-    const failures = await preloadPetAssets();
-    if (this.destroyed) return;
-    if (failures.length > 0) {
-      this.root.dataset.assetStatus = "error";
-      failures.forEach(({ src, error }) => console.error(`\u684C\u5BA0\u7D20\u6750\u9884\u52A0\u8F7D\u5931\u8D25\uFF1A${src}`, error));
-    } else {
-      this.root.dataset.assetStatus = "ready";
+  assetReady(src) {
+    if (src === bedBackSprite.src) this.drawBed(this.bedBack, bedBackSprite);
+    if (src === bedFrontSprite.src) this.drawBed(this.bedVisualFront, bedFrontSprite);
+    if (src === gazeSprite.src) this.gaze.style.backgroundImage = `url("${src}")`;
+    if (src === heartSprite.src) {
+      this.dialogueHeart.textContent = "";
+      this.dialogueHeart.style.backgroundImage = `url("${src}")`;
     }
-    this.enterState("idle", "idle");
-    if (this.paused) this.animator.pause();
-    else this.animator.start();
+    if (!this.started && !this.store.get(petSprites.idle)) {
+      if (!this.fallbackTimer) this.fallbackTimer = window.setTimeout(() => this.refreshPose(), 180);
+      return;
+    }
+    this.refreshPose();
+  }
+  refreshPose() {
+    window.clearTimeout(this.fallbackTimer);
+    this.fallbackTimer = 0;
+    this.animator.refresh();
+    if (!this.animator.currentDefinition) return;
+    if (!this.started) {
+      this.started = true;
+      this.root.dataset.assetStatus = "ready";
+      this.enterState("idle", "idle");
+      if (!this.paused) this.animator.resume();
+    }
+    this.updatePoseLayout();
+  }
+  commitPose(sprite) {
+    const state = this.machine.state;
+    if (sprite !== dogLiftSprite) {
+      if (state === "leaveBed" || state === "walk") this.setFacing(this.walkingDirection < 0 ? "left" : "right");
+      else if (this.petLocation === "bed") this.setFacing("right");
+    }
+    this.animator.setDefinition(sprite);
+    this.root.dataset.petLocation = this.petLocation;
+    this.updatePoseLayout();
+  }
+  updatePoseLayout() {
+    const pose = this.animator.currentDefinition;
+    const bedReady = !!this.store.get(bedBackSprite);
+    this.bedFront.hidden = !bedReady;
+    this.bedVisualFront.hidden = !bedReady || !this.store.get(bedFrontSprite);
+    const inBed = bedReady && this.root.dataset.petLocation === "bed" && this.root.dataset.dragTarget !== "dog";
+    const lift = inBed ? pose?.offsetY || -30 : 0;
+    this.spriteStage.style.setProperty("--bed-offset", lift + "px");
+    this.renderGazeNow();
   }
   buildDom() {
     this.root.className = "desktop-pet-root";
@@ -628,9 +709,7 @@ var DesktopPet = class {
     this.root.setAttribute("role", "group");
     this.root.setAttribute("aria-label", "\u53EF\u4E92\u52A8\u3001\u53EF\u62D6\u52A8\u7684\u50CF\u7D20\u67F4\u72AC\u7F51\u9875\u684C\u5BA0");
     this.bedBack.className = "desktop-pet-bed desktop-pet-bed--back pixel-sprite";
-    this.applyStaticSprite(this.bedBack, bedBackSprite);
     this.bedVisualFront.className = "desktop-pet-bed desktop-pet-bed--visual-front pixel-sprite";
-    this.applyStaticSprite(this.bedVisualFront, bedFrontSprite);
     this.bedFront.type = "button";
     this.bedFront.className = "desktop-pet-bed desktop-pet-bed--front";
     this.bedFront.setAttribute("aria-label", "\u62D6\u52A8 Hotdog \u67F4\u72AC\u5C0F\u7A9D");
@@ -642,7 +721,6 @@ var DesktopPet = class {
     this.spriteStage.className = "desktop-pet-sprite-stage";
     this.sprite.className = "desktop-pet-sprite pixel-sprite";
     this.gaze.className = "desktop-pet-gaze pixel-sprite";
-    this.gaze.style.backgroundImage = `url("${gazeSprite.src}")`;
     this.gaze.style.backgroundSize = `${gazeSprite.frameWidth * gazeSprite.frameCount}px ${gazeSprite.frameHeight}px`;
     this.spriteStage.append(this.sprite, this.gaze);
     this.actor.append(this.spriteStage);
@@ -652,7 +730,6 @@ var DesktopPet = class {
     this.dialogue.setAttribute("role", "status");
     this.dialogue.setAttribute("aria-label", "\u67F4\u72AC\u5F88\u5F00\u5FC3");
     this.dialogueHeart.className = "desktop-pet-dialogue-heart pixel-sprite";
-    this.dialogueHeart.style.backgroundImage = `url("${heartSprite.src}")`;
     const dialogueHeartScale = 0.5;
     this.dialogueHeart.style.backgroundSize = `${heartSprite.frameWidth * heartSprite.frameCount * dialogueHeartScale}px ${heartSprite.frameHeight * dialogueHeartScale}px`;
     this.dialogueHeart.style.backgroundPosition = `${-2 * heartSprite.frameWidth * dialogueHeartScale}px 0`;
@@ -675,6 +752,7 @@ var DesktopPet = class {
     this.root.addEventListener("pointermove", this.handleDragMove);
     this.root.addEventListener("pointerup", this.handleDragEnd);
     this.root.addEventListener("pointercancel", this.handleDragCancel);
+    this.root.addEventListener("lostpointercapture", this.handleDragCancel);
     this.actor.addEventListener("pointerenter", this.handlePointerEnter);
     this.actor.addEventListener("pointerleave", this.handlePointerExit);
     window.addEventListener("resize", this.handleResize, { passive: true });
@@ -685,7 +763,7 @@ var DesktopPet = class {
   }
   triggerReaction() {
     const now = performance.now();
-    if (now < this.ignoreClickUntil || now - this.lastReactionAt < this.config.clickCooldown) return;
+    if (this.fallAnimation || this.dragSession.type !== "none" || now < this.ignoreClickUntil || now - this.lastReactionAt < this.config.clickCooldown) return;
     this.recordInteraction(now);
     const returnState = this.petLocation === "floor" ? "floorRest" : void 0;
     if (!this.machine.react(returnState)) return;
@@ -710,6 +788,27 @@ var DesktopPet = class {
     };
     this.dragSession = type === "draggingDog" ? { type, ...data } : { type, ...data };
   }
+  cancelDrag(session) {
+    this.dragSession = { type: "none" };
+    this.releasePointerCapture(session);
+    if (session.phase === "pending") {
+      if (!this.transitionController.active && isMotionState(this.machine.state)) this.startMotion();
+      return;
+    }
+    if (session.type === "draggingDog") {
+      this.actorX = session.startActorX;
+      this.actorY = session.startActorY;
+    } else {
+      this.bedX = session.startBedX;
+      this.bedY = session.startBedY;
+      if (this.petLocation === "bed") this.alignActorWithBed();
+    }
+    this.ignoreClickUntil = performance.now() + this.config.clickCooldown;
+    delete this.root.dataset.dragTarget;
+    if (session.type === "draggingDog") this.restoreCurrentSprite();
+    this.renderPositions();
+    this.resumeSuspendedBehavior(session.timer);
+  }
   releasePointerCapture(session) {
     if (session.captureElement.hasPointerCapture(session.pointerId)) {
       session.captureElement.releasePointerCapture(session.pointerId);
@@ -723,14 +822,7 @@ var DesktopPet = class {
     this.root.dataset.petState = current;
     this.dialogue.classList.remove("is-visible");
     this.effectsLayer.replaceChildren();
-    if (current === "leaveBed") {
-      this.walkingDirection = -1;
-      this.setFacing("left");
-    } else if (current === "walk") {
-      this.setFacing(this.walkingDirection < 0 ? "left" : "right");
-    } else if (current !== "floorRest" && current !== "returnBed" && current !== "react") {
-      this.setFacing("right");
-    }
+    if (current === "leaveBed") this.walkingDirection = -1;
     if (current === "idle" || current === "sit" || current === "sleep" || current === "wakeUp" || current === "enterBed") {
       this.petLocation = "bed";
       this.alignActorWithBed();
@@ -741,7 +833,7 @@ var DesktopPet = class {
     this.renderPositions();
     const animation = this.spriteForState(current);
     if (current === "react") {
-      this.animator.setDefinition(animation);
+      this.commitPose(animation);
       this.showReaction();
       this.beginStateBehavior(previous, current);
       return;
@@ -816,7 +908,7 @@ var DesktopPet = class {
       this.machine.transition("sleep");
       return;
     }
-    if (this.walkingEnabled() && now >= this.nextWalkAt) {
+    if (this.walkingEnabled() && this.store.get(petSprites.walk) && now >= this.nextWalkAt) {
       this.nextWalkAt = now + randomBetween(this.config.walkOpportunity);
       if (Math.random() <= this.config.walkProbability) {
         this.machine.transition("leaveBed");
@@ -835,6 +927,8 @@ var DesktopPet = class {
   }
   showReaction() {
     this.dialogue.classList.add("is-visible");
+    this.dialogueHeart.textContent = this.store.get(heartSprite) ? "" : "\u2665";
+    if (!this.store.get(heartSprite)) return;
     const heartCount = 2 + Math.floor(Math.random() * 3);
     for (let index = 0; index < heartCount; index += 1) {
       const heart = document.createElement("span");
@@ -851,7 +945,7 @@ var DesktopPet = class {
     }
   }
   startMotion() {
-    if (this.motionFrame || this.paused || this.dragSession.type === "draggingDog") return;
+    if (this.motionFrame || this.paused || this.fallAnimation?.target === "dog" || this.dragSession.type === "draggingDog") return;
     this.motionTime = 0;
     this.motionFrame = window.requestAnimationFrame(this.move);
   }
@@ -983,7 +1077,8 @@ var DesktopPet = class {
   }
   bedDragBounds() {
     const ground = this.bedBounds();
-    return { ...ground, top: Math.max(0, ground.bottom - this.config.dragVerticalRange) };
+    const headroom = this.petLocation === "bed" ? 44 * this.scale : 0;
+    return { ...ground, top: Math.max(headroom, ground.bottom - this.config.dragVerticalRange) };
   }
   bedActorY() {
     return this.bedY - (petSprites.idle.frameHeight - bedFrontSprite.frameHeight) * this.scale;
@@ -1004,10 +1099,9 @@ var DesktopPet = class {
     this.actor.style.transform = actorTransform;
     this.effectsLayer.style.transform = actorTransform;
     this.dialogueLayer.style.transform = actorTransform;
-    this.root.dataset.petLocation = this.petLocation;
   }
   restoreCurrentSprite() {
-    this.animator.setDefinition(this.spriteForState(this.machine.state));
+    this.commitPose(this.spriteForState(this.machine.state));
   }
   spriteForState(state) {
     if (state === "react" && this.petLocation === "bed") return bedReactSprite;
@@ -1019,7 +1113,7 @@ var DesktopPet = class {
   }
   renderGazeNow() {
     const state = this.machine.state;
-    if (state !== "idle" && state !== "sit") {
+    if (state !== "idle" && state !== "sit" || this.animator.currentDefinition !== petSprites[state] || this.root.dataset.dragTarget === "dog" || this.fallAnimation?.target === "dog") {
       this.gaze.classList.remove("is-visible");
       return;
     }
@@ -1044,7 +1138,7 @@ var DesktopPet = class {
     this.timerCallback = callback;
     this.timerRemaining = delay;
     this.timerDeadline = performance.now() + delay;
-    if (this.paused || this.dragSession.type === "draggingDog") return;
+    if (this.paused || this.dragSession.type === "draggingDog" && this.dragSession.phase === "active") return;
     this.stateTimer = window.setTimeout(() => {
       this.stateTimer = 0;
       this.timerCallback = null;
@@ -1098,9 +1192,9 @@ var DesktopPet = class {
     if (!this.paused) return;
     this.paused = false;
     delete this.root.dataset.paused;
-    this.animator.resume();
+    if (this.started) this.animator.resume();
     this.resumeFall();
-    if (this.dragSession.type !== "draggingDog") this.transitionController.resume();
+    if (this.dragSession.type !== "draggingDog" && this.fallAnimation?.target !== "dog") this.transitionController.resume();
     if (this.timerCallback) {
       const callback = this.timerCallback;
       const remaining = this.timerRemaining;
@@ -1119,11 +1213,12 @@ var DesktopPet = class {
   walkingEnabled() {
     return window.innerWidth > this.config.mobileBreakpoint && !this.reducedMotion.matches;
   }
-  applyStaticSprite(element, definition) {
-    element.style.width = `${definition.frameWidth}px`;
-    element.style.height = `${definition.frameHeight}px`;
-    element.style.backgroundImage = `url("${definition.src}")`;
-    element.style.backgroundSize = `${definition.frameWidth * definition.frameCount}px ${definition.frameHeight}px`;
+  drawBed(layer, definition) {
+    const image = this.store.get(definition);
+    if (!image) return;
+    layer.width = definition.frameWidth;
+    layer.height = definition.frameHeight;
+    layer.getContext("2d")?.drawImage(image, 0, 0);
   }
 };
 new DesktopPet().mount();
