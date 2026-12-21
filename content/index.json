@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T06:41:41.959Z",
+  "generatedAt": "2026-12-21T03:32:19.165Z",
   "blog": [],
   "notes": [
     {
@@ -42,7 +42,7 @@
         },
         {
           "title": "七、布朗运动",
-          "status": "Not ready"
+          "status": "Ready"
         },
         {
           "title": "八、随机分析基础",
