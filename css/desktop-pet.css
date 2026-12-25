@@ -1,8 +1,23 @@
 /* ../src/components/DesktopPet/DesktopPet.css */
+body:has(.desktop-pet-root) :is(.hero-editorial, .editorial-main > *, .logs-main > *, .article-layout > *, .site-footer) {
+  z-index: 1;
+}
+body:has(.desktop-pet-root) .hero-editorial {
+  background-color: var(--site-canvas);
+}
+.desktop-pet-root[data-over-content]:not([data-drag-target]) {
+  opacity: 0.16;
+}
+body:has(.desktop-pet-root) :is(.editorial-main > *, .logs-main > *) {
+  position: relative;
+}
+body:has(.desktop-pet-root) .site-footer .footer-social {
+  margin-inline-end: 0;
+}
 .desktop-pet-root {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 0;
   width: 100vw;
   height: 100dvh;
   overflow: hidden;

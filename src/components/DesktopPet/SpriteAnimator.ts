@@ -32,7 +32,10 @@ export class SpriteAnimator {
 
   refresh(): void {
     // 只兑现当前动作，迟到的旧请求不能把已切换的姿态覆盖回去。
+    // 落地后可原地休息，但保留步态请求，解码完成时自动换帧。
+    const resting = this.requested.src === petSprites.walk.src && this.store.get(petSprites.floorRest);
     const next = this.store.get(this.requested) ? this.requested :
+      resting ? petSprites.floorRest :
       this.displayed ?? [petSprites.idle, petSprites.sit, petSprites.sleep, petSprites.walk]
         .find(sprite => this.store.get(sprite));
     if (!next || next === this.displayed) return;

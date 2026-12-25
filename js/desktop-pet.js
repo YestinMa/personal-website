@@ -188,7 +188,8 @@ var SpriteAnimator = class {
     this.refresh();
   }
   refresh() {
-    const next = this.store.get(this.requested) ? this.requested : this.displayed ?? [petSprites.idle, petSprites.sit, petSprites.sleep, petSprites.walk].find((sprite) => this.store.get(sprite));
+    const resting = this.requested.src === petSprites.walk.src && this.store.get(petSprites.floorRest);
+    const next = this.store.get(this.requested) ? this.requested : resting ? petSprites.floorRest : this.displayed ?? [petSprites.idle, petSprites.sit, petSprites.sleep, petSprites.walk].find((sprite) => this.store.get(sprite));
     if (!next || next === this.displayed) return;
     window.clearTimeout(this.timer);
     this.displayed = next;
@@ -416,6 +417,9 @@ var DesktopPet = class {
     __publicField(this, "reducedMotion", window.matchMedia("(prefers-reduced-motion: reduce)"));
     __publicField(this, "config");
     __publicField(this, "unsubscribe");
+    __publicField(this, "footer", document.querySelector(".site-footer"));
+    __publicField(this, "layoutObserver", new ResizeObserver(() => this.updateFloor()));
+    __publicField(this, "floorOffset", 0);
     __publicField(this, "scale", 1);
     __publicField(this, "bedX", 0);
     __publicField(this, "bedY", 0);
@@ -525,11 +529,21 @@ var DesktopPet = class {
       this.pointerY = -1e4;
       this.renderGazeNow();
     });
+    __publicField(this, "updateFloor", () => {
+      if (!this.footer) return;
+      const footerTop = this.footer.getBoundingClientRect().top;
+      this.root.toggleAttribute("data-over-content", footerTop > window.innerHeight + 24);
+      const offset = Math.max(0, window.innerHeight - footerTop);
+      if (offset === this.floorOffset) return;
+      this.floorOffset = offset;
+      this.root.style.transform = `translateY(${-offset}px)`;
+    });
     __publicField(this, "handleResize", () => {
       if (this.dragSession.type !== "none") this.cancelDrag(this.dragSession);
       const fall = this.fallAnimation;
       if (fall) this.cancelFall();
       this.updateLayout();
+      this.updateFloor();
       if (fall) this.finishFall(fall.target, fall.onComplete);
       if (!this.walkingEnabled() && (this.machine.state === "walk" || this.machine.state === "floorRest" || this.machine.state === "leaveBed")) {
         if (this.machine.state === "leaveBed") this.machine.transition("walk");
@@ -634,9 +648,17 @@ var DesktopPet = class {
     parent.append(this.root);
     this.updateLayout();
     this.addListeners();
+    if (this.footer) {
+      this.updateFloor();
+      this.layoutObserver.observe(document.body);
+      this.layoutObserver.observe(this.footer);
+      window.addEventListener("scroll", this.updateFloor, { passive: true });
+    }
     this.store.start();
   }
   destroy() {
+    this.layoutObserver.disconnect();
+    window.removeEventListener("scroll", this.updateFloor);
     this.store.destroy();
     window.clearTimeout(this.fallbackTimer);
     this.clearStateTimer();
@@ -667,6 +689,10 @@ var DesktopPet = class {
       return;
     }
     this.refreshPose();
+    const state = this.machine.state;
+    if (src === petSprites.walk.src && isMotionState(state) && !this.transitionController.active && this.animator.currentDefinition === petSprites[state]) {
+      this.beginStateBehavior(state);
+    }
   }
   refreshPose() {
     window.clearTimeout(this.fallbackTimer);
@@ -807,7 +833,10 @@ var DesktopPet = class {
     delete this.root.dataset.dragTarget;
     if (session.type === "draggingDog") this.restoreCurrentSprite();
     this.renderPositions();
-    this.resumeSuspendedBehavior(session.timer);
+    if (!session.timer && session.type === "draggingDog" && this.machine.state === "walk") {
+      this.transitionController.resume();
+      this.beginStateBehavior("walk");
+    } else this.resumeSuspendedBehavior(session.timer);
   }
   releasePointerCapture(session) {
     if (session.captureElement.hasPointerCapture(session.pointerId)) {
@@ -835,13 +864,14 @@ var DesktopPet = class {
     if (current === "react") {
       this.commitPose(animation);
       this.showReaction();
-      this.beginStateBehavior(previous, current);
+      this.beginStateBehavior(current);
       return;
     }
     const transitionDuration = previous === current || this.reducedMotion.matches ? 0 : this.config.transitionDuration;
-    this.transitionController.run(animation, transitionDuration, () => this.beginStateBehavior(previous, current));
+    this.transitionController.run(animation, transitionDuration, () => this.beginStateBehavior(current));
   }
-  beginStateBehavior(previous, current) {
+  beginStateBehavior(current) {
+    if (isMotionState(current) && this.animator.currentDefinition !== petSprites[current]) return;
     switch (current) {
       case "idle":
         this.scheduleState(() => this.finishIdle(), randomBetween(this.config.idleDuration));
@@ -945,6 +975,8 @@ var DesktopPet = class {
     }
   }
   startMotion() {
+    const state = this.machine.state;
+    if (!isMotionState(state) || this.animator.currentDefinition !== petSprites[state]) return;
     if (this.motionFrame || this.paused || this.fallAnimation?.target === "dog" || this.dragSession.type === "draggingDog") return;
     this.motionTime = 0;
     this.motionFrame = window.requestAnimationFrame(this.move);
@@ -1060,7 +1092,7 @@ var DesktopPet = class {
   }
   actorDragBounds() {
     const ground = this.actorBounds();
-    return { ...ground, top: Math.max(0, ground.bottom - this.config.dragVerticalRange) };
+    return { ...ground, top: Math.max(this.floorOffset, ground.bottom - this.config.dragVerticalRange) };
   }
   bedBounds() {
     const isMobile = window.innerWidth <= this.config.mobileBreakpoint;
@@ -1078,7 +1110,7 @@ var DesktopPet = class {
   bedDragBounds() {
     const ground = this.bedBounds();
     const headroom = this.petLocation === "bed" ? 44 * this.scale : 0;
-    return { ...ground, top: Math.max(headroom, ground.bottom - this.config.dragVerticalRange) };
+    return { ...ground, top: Math.max(this.floorOffset + headroom, ground.bottom - this.config.dragVerticalRange) };
   }
   bedActorY() {
     return this.bedY - (petSprites.idle.frameHeight - bedFrontSprite.frameHeight) * this.scale;
@@ -1118,7 +1150,7 @@ var DesktopPet = class {
       return;
     }
     const headX = this.actorX + 174 * this.scale;
-    const headY = this.actorY + (state === "sit" ? 42 : 52) * this.scale;
+    const headY = this.actorY - this.floorOffset + (state === "sit" ? 42 : 52) * this.scale;
     const deltaX = this.pointerX - headX;
     const deltaY = this.pointerY - headY;
     if (Math.hypot(deltaX, deltaY) > this.config.gazeRadius) {
