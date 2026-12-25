@@ -84,3 +84,35 @@ test("拖出窝后落地，视口缩小时回窝且保持可见", async t => {
   assert.ok(landed.y >= 0 && landed.y + landed.height <= 740);
   await checkDog(page);
 });
+
+test("柴犬经过页脚邮箱时保持原有落点，在文字前方正常显示", async t => {
+  const page = await openPage(t);
+  await page.goto(base + "/index.html");
+  const actor = page.locator(".desktop-pet-actor");
+  await actor.waitFor();
+  const start = await actor.boundingBox();
+  const mail = await page.locator('.footer-contact a[href^="mailto:"]').boundingBox();
+  const x = mail.x + mail.width / 2;
+  const y = mail.y + mail.height / 2;
+  await page.mouse.move(start.x + start.width / 2, start.y + start.height / 3);
+  await page.mouse.down();
+  await page.mouse.move(x, start.y - 100, { steps: 6 });
+  await page.mouse.up();
+  // 等到真正开始横向行走，排除拖拽、落地和换帧期间的临时姿势。
+  await page.waitForFunction(center => {
+    const dog = document.querySelector('[data-pet-state="walk"] .desktop-pet-actor');
+    if (!dog) return false;
+    const rect = dog.getBoundingClientRect();
+    return Math.abs(rect.x + rect.width / 2 - center) > 5;
+  }, x);
+  const result = await actor.evaluate((dog, point) => ({
+    front: dog.contains(document.elementFromPoint(point.x, point.y)),
+    opacity: getComputedStyle(dog).opacity,
+    layerOpacity: getComputedStyle(dog.closest("[data-desktop-pet]")).opacity,
+    bottom: innerHeight - dog.getBoundingClientRect().bottom,
+  }), { x, y });
+  assert.ok(result.front);
+  assert.equal(result.opacity, "1");
+  assert.equal(result.layerOpacity, "1");
+  assert.ok(Math.abs(result.bottom - 18) < 1);
+});

@@ -1,4 +1,4 @@
-@import url("./site-surfaces.css?v=2.2.3");
+@import url("./site-surfaces.css?v=2.2.4");
 
 :root {
     --paper: #f5f3ee;
@@ -135,8 +135,8 @@ body > #root { min-height: calc(100svh - var(--site-header-height)); }
 @media (min-width: 721px) {
     body:has(.desktop-pet-root) .footer-social { margin-inline-end: max(0px, calc(11rem - var(--page-x))); }
 }
-/* 仅提升控件本身，周围仍可拖动桌宠。 */
-.site-footer a, .article-code-copy { position: relative; z-index: 41; }
+/* 文章编辑控件留在桌宠上方，页脚链接和普通文字同层。 */
+.article-code-copy { position: relative; z-index: 41; }
 .article-content .picture-grip { z-index: 41; }
 
 .index-page { display: grid; min-height: 100svh; grid-template-rows: auto 1fr auto; }

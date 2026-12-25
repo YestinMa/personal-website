@@ -81,10 +81,6 @@ export class DesktopPet {
   private readonly config: PetConfig;
   private readonly unsubscribe: () => void;
 
-  private readonly footer = document.querySelector<HTMLElement>(".site-footer");
-  private readonly footerLabels = this.footer?.querySelectorAll("p, .footer-contact > *, .footer-social");
-  private labelBounds: DOMRect[] = [];
-  private readonly layoutObserver = new ResizeObserver(() => this.updateContentOverlap());
   private scale = 1;
   private bedX = 0;
   private bedY = 0;
@@ -135,19 +131,10 @@ export class DesktopPet {
     parent.append(this.root);
     this.updateLayout();
     this.addListeners();
-    if (this.footer) {
-      this.updateContentOverlap();
-      this.layoutObserver.observe(document.body);
-      this.layoutObserver.observe(this.footer);
-      this.footerLabels?.forEach(label => this.layoutObserver.observe(label));
-      window.addEventListener("scroll", this.updateContentOverlap, { passive: true });
-    }
     this.store.start();
   }
 
   destroy(): void {
-    this.layoutObserver.disconnect();
-    window.removeEventListener("scroll", this.updateContentOverlap);
     this.store.destroy();
     window.clearTimeout(this.fallbackTimer);
     this.clearStateTimer();
@@ -450,32 +437,12 @@ export class DesktopPet {
     this.renderGazeNow();
   };
 
-  private readonly updateContentOverlap = (): void => {
-    if (!this.footer) return;
-    // 仅在布局或滚动变化时测量文字，散步时复用边界，避免逐帧触发布局。
-    const footerTop = this.footer.getBoundingClientRect().top;
-    this.root.toggleAttribute("data-over-content", footerTop > window.innerHeight + 24);
-    this.labelBounds = footerTop < window.innerHeight && this.footerLabels
-      ? Array.from(this.footerLabels, label => label.getBoundingClientRect()) : [];
-    this.updateTextOverlap();
-  };
-
-  private updateTextOverlap(): void {
-    // 分别判断柴犬和窝，留出淡出所需的提前量，不移动落点。
-    const overlaps = (x: number, y: number, sprite: SpriteDefinition): boolean =>
-      this.labelBounds.some(rect => x < rect.right + 4 && x + sprite.frameWidth * this.scale > rect.left - 4
-        && y < rect.bottom && y + sprite.frameHeight * this.scale > rect.top);
-    this.root.toggleAttribute("data-dog-over-text", overlaps(this.actorX, this.actorY, petSprites.walk));
-    this.root.toggleAttribute("data-bed-over-text", overlaps(this.bedX, this.bedY, bedBackSprite));
-  }
-
   private readonly handleResize = (): void => {
     // 旧视口的落点在旋转屏幕后可能已不可见，先按新地面线结算，再恢复行为。
     if (this.dragSession.type !== "none") this.cancelDrag(this.dragSession);
     const fall = this.fallAnimation;
     if (fall) this.cancelFall();
     this.updateLayout();
-    this.updateContentOverlap();
     if (fall) this.finishFall(fall.target, fall.onComplete);
     if (!this.walkingEnabled() && (
       this.machine.state === "walk"
@@ -905,7 +872,6 @@ export class DesktopPet {
     this.actor.style.transform = actorTransform;
     this.effectsLayer.style.transform = actorTransform;
     this.dialogueLayer.style.transform = actorTransform;
-    this.updateTextOverlap();
   }
 
   private restoreCurrentSprite(): void {

@@ -937,7 +937,7 @@ function buildArticleHtml(meta, markdownBody, nativeBody) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="${escapeHtml(meta.title)}">
   <title>${title} — Yuyao Ma</title>
-  <link rel="stylesheet" href="../css/style.css?v=2.2.16">
+  <link rel="stylesheet" href="../css/style.css?v=2.2.17">
 ${mathStylesheet}
 ${isNote ? '  <link rel="stylesheet" href="../css/note-typography.css?v=2">' : ""}
 ${isNote ? '  <link rel="stylesheet" href="../css/note-tools.css?v=1">' : ""}
@@ -990,7 +990,7 @@ ${isNote ? '  <link rel="stylesheet" href="../css/note-tools.css?v=1">' : ""}
   </footer>
 
   <script src="../js/site-navigation.js?v=2"></script>
-  <script src="../js/main.js?v=2.3.6"></script>
+  <script src="../js/main.js?v=2.3.7"></script>
   <script src="../js/article.js?v=2.5.5"></script>
 ${isNote ? '  <script defer src="../js/note-tools.js?v=1"></script>' : ""}
 ${

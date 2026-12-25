@@ -1,38 +1,8 @@
 /* ../src/components/DesktopPet/DesktopPet.css */
-body:has(.desktop-pet-root) :is(.hero-editorial, .editorial-main > *, .logs-main > *, .article-layout > *) {
-  z-index: 1;
-}
-body:has(.desktop-pet-root) .hero-editorial {
-  background-color: var(--site-canvas);
-}
-.desktop-pet-root[data-over-content]:not([data-drag-target]) {
-  opacity: 0.16;
-}
-body:has(.desktop-pet-root) :is(.editorial-main > *, .logs-main > *) {
-  position: relative;
-}
-body:has(.desktop-pet-root) .site-footer {
-  pointer-events: none;
-}
-body:has(.desktop-pet-root) .site-footer :is(p, .footer-contact > *, .footer-social) {
-  width: fit-content;
-  pointer-events: auto;
-  position: relative;
-  z-index: 1;
-}
-.desktop-pet-actor,
-.desktop-pet-bed {
-  transition: opacity 100ms ease-out;
-}
-.desktop-pet-root[data-dog-over-text] .desktop-pet-actor,
-.desktop-pet-root[data-bed-over-text] .desktop-pet-bed--back,
-.desktop-pet-root[data-bed-over-text][data-pet-location=bed]:not([data-drag-target=dog]) .desktop-pet-bed--visual-front {
-  opacity: 0.12;
-}
 .desktop-pet-root {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: 40;
   width: 100vw;
   height: 100dvh;
   overflow: hidden;
