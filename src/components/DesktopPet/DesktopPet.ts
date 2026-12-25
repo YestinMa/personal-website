@@ -82,8 +82,9 @@ export class DesktopPet {
   private readonly unsubscribe: () => void;
 
   private readonly footer = document.querySelector<HTMLElement>(".site-footer");
-  private readonly layoutObserver = new ResizeObserver(() => this.updateFloor());
-  private floorOffset = 0;
+  private readonly footerLabels = this.footer?.querySelectorAll("p, .footer-contact > *, .footer-social");
+  private labelBounds: DOMRect[] = [];
+  private readonly layoutObserver = new ResizeObserver(() => this.updateContentOverlap());
   private scale = 1;
   private bedX = 0;
   private bedY = 0;
@@ -135,17 +136,18 @@ export class DesktopPet {
     this.updateLayout();
     this.addListeners();
     if (this.footer) {
-      this.updateFloor();
+      this.updateContentOverlap();
       this.layoutObserver.observe(document.body);
       this.layoutObserver.observe(this.footer);
-      window.addEventListener("scroll", this.updateFloor, { passive: true });
+      this.footerLabels?.forEach(label => this.layoutObserver.observe(label));
+      window.addEventListener("scroll", this.updateContentOverlap, { passive: true });
     }
     this.store.start();
   }
 
   destroy(): void {
     this.layoutObserver.disconnect();
-    window.removeEventListener("scroll", this.updateFloor);
+    window.removeEventListener("scroll", this.updateContentOverlap);
     this.store.destroy();
     window.clearTimeout(this.fallbackTimer);
     this.clearStateTimer();
@@ -448,17 +450,24 @@ export class DesktopPet {
     this.renderGazeNow();
   };
 
-  private readonly updateFloor = (): void => {
+  private readonly updateContentOverlap = (): void => {
     if (!this.footer) return;
-    // 整个活动层随页脚上移，保持狗、窝和拖拽落点在同一坐标系。
+    // 仅在布局或滚动变化时测量文字，散步时复用边界，避免逐帧触发布局。
     const footerTop = this.footer.getBoundingClientRect().top;
-    // 正文滚入活动区时淡化整只桌宠，避免被文本容器截成两半。
     this.root.toggleAttribute("data-over-content", footerTop > window.innerHeight + 24);
-    const offset = Math.max(0, window.innerHeight - footerTop);
-    if (offset === this.floorOffset) return;
-    this.floorOffset = offset;
-    this.root.style.transform = `translateY(${-offset}px)`;
+    this.labelBounds = footerTop < window.innerHeight && this.footerLabels
+      ? Array.from(this.footerLabels, label => label.getBoundingClientRect()) : [];
+    this.updateTextOverlap();
   };
+
+  private updateTextOverlap(): void {
+    // 分别判断柴犬和窝，留出淡出所需的提前量，不移动落点。
+    const overlaps = (x: number, y: number, sprite: SpriteDefinition): boolean =>
+      this.labelBounds.some(rect => x < rect.right + 4 && x + sprite.frameWidth * this.scale > rect.left - 4
+        && y < rect.bottom && y + sprite.frameHeight * this.scale > rect.top);
+    this.root.toggleAttribute("data-dog-over-text", overlaps(this.actorX, this.actorY, petSprites.walk));
+    this.root.toggleAttribute("data-bed-over-text", overlaps(this.bedX, this.bedY, bedBackSprite));
+  }
 
   private readonly handleResize = (): void => {
     // 旧视口的落点在旋转屏幕后可能已不可见，先按新地面线结算，再恢复行为。
@@ -466,7 +475,7 @@ export class DesktopPet {
     const fall = this.fallAnimation;
     if (fall) this.cancelFall();
     this.updateLayout();
-    this.updateFloor();
+    this.updateContentOverlap();
     if (fall) this.finishFall(fall.target, fall.onComplete);
     if (!this.walkingEnabled() && (
       this.machine.state === "walk"
@@ -850,7 +859,7 @@ export class DesktopPet {
 
   private actorDragBounds(): { readonly left: number; readonly right: number; readonly top: number; readonly bottom: number } {
     const ground = this.actorBounds();
-    return { ...ground, top: Math.max(this.floorOffset, ground.bottom - this.config.dragVerticalRange) };
+    return { ...ground, top: Math.max(0, ground.bottom - this.config.dragVerticalRange) };
   }
 
   private bedBounds(): { readonly left: number; readonly right: number; readonly top: number; readonly bottom: number } {
@@ -871,7 +880,7 @@ export class DesktopPet {
     const ground = this.bedBounds();
     // 贴近窗口上边缘时，预留柴犬高出窝顶的空间。
     const headroom = this.petLocation === "bed" ? 44 * this.scale : 0;
-    return { ...ground, top: Math.max(this.floorOffset + headroom, ground.bottom - this.config.dragVerticalRange) };
+    return { ...ground, top: Math.max(headroom, ground.bottom - this.config.dragVerticalRange) };
   }
 
   private bedActorY(): number {
@@ -896,6 +905,7 @@ export class DesktopPet {
     this.actor.style.transform = actorTransform;
     this.effectsLayer.style.transform = actorTransform;
     this.dialogueLayer.style.transform = actorTransform;
+    this.updateTextOverlap();
   }
 
   private restoreCurrentSprite(): void {
@@ -924,7 +934,7 @@ export class DesktopPet {
       return;
     }
     const headX = this.actorX + 174 * this.scale;
-    const headY = this.actorY - this.floorOffset + (state === "sit" ? 42 : 52) * this.scale;
+    const headY = this.actorY + (state === "sit" ? 42 : 52) * this.scale;
     const deltaX = this.pointerX - headX;
     const deltaY = this.pointerY - headY;
     if (Math.hypot(deltaX, deltaY) > this.config.gazeRadius) {

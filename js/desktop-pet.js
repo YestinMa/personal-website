@@ -418,8 +418,9 @@ var DesktopPet = class {
     __publicField(this, "config");
     __publicField(this, "unsubscribe");
     __publicField(this, "footer", document.querySelector(".site-footer"));
-    __publicField(this, "layoutObserver", new ResizeObserver(() => this.updateFloor()));
-    __publicField(this, "floorOffset", 0);
+    __publicField(this, "footerLabels", this.footer?.querySelectorAll("p, .footer-contact > *, .footer-social"));
+    __publicField(this, "labelBounds", []);
+    __publicField(this, "layoutObserver", new ResizeObserver(() => this.updateContentOverlap()));
     __publicField(this, "scale", 1);
     __publicField(this, "bedX", 0);
     __publicField(this, "bedY", 0);
@@ -529,21 +530,19 @@ var DesktopPet = class {
       this.pointerY = -1e4;
       this.renderGazeNow();
     });
-    __publicField(this, "updateFloor", () => {
+    __publicField(this, "updateContentOverlap", () => {
       if (!this.footer) return;
       const footerTop = this.footer.getBoundingClientRect().top;
       this.root.toggleAttribute("data-over-content", footerTop > window.innerHeight + 24);
-      const offset = Math.max(0, window.innerHeight - footerTop);
-      if (offset === this.floorOffset) return;
-      this.floorOffset = offset;
-      this.root.style.transform = `translateY(${-offset}px)`;
+      this.labelBounds = footerTop < window.innerHeight && this.footerLabels ? Array.from(this.footerLabels, (label) => label.getBoundingClientRect()) : [];
+      this.updateTextOverlap();
     });
     __publicField(this, "handleResize", () => {
       if (this.dragSession.type !== "none") this.cancelDrag(this.dragSession);
       const fall = this.fallAnimation;
       if (fall) this.cancelFall();
       this.updateLayout();
-      this.updateFloor();
+      this.updateContentOverlap();
       if (fall) this.finishFall(fall.target, fall.onComplete);
       if (!this.walkingEnabled() && (this.machine.state === "walk" || this.machine.state === "floorRest" || this.machine.state === "leaveBed")) {
         if (this.machine.state === "leaveBed") this.machine.transition("walk");
@@ -649,16 +648,17 @@ var DesktopPet = class {
     this.updateLayout();
     this.addListeners();
     if (this.footer) {
-      this.updateFloor();
+      this.updateContentOverlap();
       this.layoutObserver.observe(document.body);
       this.layoutObserver.observe(this.footer);
-      window.addEventListener("scroll", this.updateFloor, { passive: true });
+      this.footerLabels?.forEach((label) => this.layoutObserver.observe(label));
+      window.addEventListener("scroll", this.updateContentOverlap, { passive: true });
     }
     this.store.start();
   }
   destroy() {
     this.layoutObserver.disconnect();
-    window.removeEventListener("scroll", this.updateFloor);
+    window.removeEventListener("scroll", this.updateContentOverlap);
     this.store.destroy();
     window.clearTimeout(this.fallbackTimer);
     this.clearStateTimer();
@@ -842,6 +842,11 @@ var DesktopPet = class {
     if (session.captureElement.hasPointerCapture(session.pointerId)) {
       session.captureElement.releasePointerCapture(session.pointerId);
     }
+  }
+  updateTextOverlap() {
+    const overlaps = (x, y, sprite) => this.labelBounds.some((rect) => x < rect.right + 4 && x + sprite.frameWidth * this.scale > rect.left - 4 && y < rect.bottom && y + sprite.frameHeight * this.scale > rect.top);
+    this.root.toggleAttribute("data-dog-over-text", overlaps(this.actorX, this.actorY, petSprites.walk));
+    this.root.toggleAttribute("data-bed-over-text", overlaps(this.bedX, this.bedY, bedBackSprite));
   }
   enterState(previous, current) {
     if (previous === "walk") this.consumeActiveWalkSegment();
@@ -1092,7 +1097,7 @@ var DesktopPet = class {
   }
   actorDragBounds() {
     const ground = this.actorBounds();
-    return { ...ground, top: Math.max(this.floorOffset, ground.bottom - this.config.dragVerticalRange) };
+    return { ...ground, top: Math.max(0, ground.bottom - this.config.dragVerticalRange) };
   }
   bedBounds() {
     const isMobile = window.innerWidth <= this.config.mobileBreakpoint;
@@ -1110,7 +1115,7 @@ var DesktopPet = class {
   bedDragBounds() {
     const ground = this.bedBounds();
     const headroom = this.petLocation === "bed" ? 44 * this.scale : 0;
-    return { ...ground, top: Math.max(this.floorOffset + headroom, ground.bottom - this.config.dragVerticalRange) };
+    return { ...ground, top: Math.max(headroom, ground.bottom - this.config.dragVerticalRange) };
   }
   bedActorY() {
     return this.bedY - (petSprites.idle.frameHeight - bedFrontSprite.frameHeight) * this.scale;
@@ -1131,6 +1136,7 @@ var DesktopPet = class {
     this.actor.style.transform = actorTransform;
     this.effectsLayer.style.transform = actorTransform;
     this.dialogueLayer.style.transform = actorTransform;
+    this.updateTextOverlap();
   }
   restoreCurrentSprite() {
     this.commitPose(this.spriteForState(this.machine.state));
@@ -1150,7 +1156,7 @@ var DesktopPet = class {
       return;
     }
     const headX = this.actorX + 174 * this.scale;
-    const headY = this.actorY - this.floorOffset + (state === "sit" ? 42 : 52) * this.scale;
+    const headY = this.actorY + (state === "sit" ? 42 : 52) * this.scale;
     const deltaX = this.pointerX - headX;
     const deltaY = this.pointerY - headY;
     if (Math.hypot(deltaX, deltaY) > this.config.gazeRadius) {

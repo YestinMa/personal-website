@@ -1,5 +1,5 @@
 /* 只提升内容区，空白处仍可抓取柴犬和狗窝。 */
-body:has(.desktop-pet-root) :is(.hero-editorial, .editorial-main > *, .logs-main > *, .article-layout > *, .site-footer) {
+body:has(.desktop-pet-root) :is(.hero-editorial, .editorial-main > *, .logs-main > *, .article-layout > *) {
   z-index: 1;
 }
 
@@ -15,8 +15,26 @@ body:has(.desktop-pet-root) :is(.editorial-main > *, .logs-main > *) {
   position: relative;
 }
 
-body:has(.desktop-pet-root) .site-footer .footer-social {
-  margin-inline-end: 0;
+/* 只提升页脚文字的层级，留白处仍能点击和拖动桌宠。 */
+body:has(.desktop-pet-root) .site-footer {
+  pointer-events: none;
+}
+
+body:has(.desktop-pet-root) .site-footer :is(p, .footer-contact > *, .footer-social) {
+  width: fit-content;
+  pointer-events: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.desktop-pet-actor, .desktop-pet-bed {
+  transition: opacity 100ms ease-out;
+}
+
+.desktop-pet-root[data-dog-over-text] .desktop-pet-actor,
+.desktop-pet-root[data-bed-over-text] .desktop-pet-bed--back,
+.desktop-pet-root[data-bed-over-text][data-pet-location="bed"]:not([data-drag-target="dog"]) .desktop-pet-bed--visual-front {
+  opacity: 0.12;
 }
 
 .desktop-pet-root {
