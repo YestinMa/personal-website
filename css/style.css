@@ -80,8 +80,7 @@ img { display: block; max-width: 100%; }
     line-height: .85;
     letter-spacing: .035em;
     white-space: nowrap;
-    transition: letter-spacing 260ms var(--ease), translate 260ms var(--ease), transform 260ms var(--ease);
-    will-change: transform;
+    transition: letter-spacing 260ms var(--ease);
 }
 .display-name:hover { letter-spacing: .043em; }
 .identity-line {
@@ -208,6 +207,16 @@ body > #root { min-height: calc(100svh - var(--site-header-height)); }
 }
 
 /* 笔记目录的章节进度列 */
+.chapter-legend {
+    margin: .75rem 0 0;
+    color: var(--muted);
+    font-size: .8125rem;
+    line-height: 1.7;
+    text-align: right;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+#notes-list:not(:has(.chapter-cell)) + .chapter-legend { display: none; }
 .note-row {
     position: relative;
     grid-template-columns: 2ch minmax(0, 1fr) minmax(max-content, 18.5%) 3.25rem 1.2rem;
