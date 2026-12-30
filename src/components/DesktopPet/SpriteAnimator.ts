@@ -16,9 +16,8 @@ export class SpriteAnimator {
     const context = element.getContext("2d");
     if (!context) throw new Error("无法初始化桌宠画布");
     this.context = context;
-    // 整帧覆盖透明像素，无需先清空可见画布。
-    context.globalCompositeOperation = "copy";
-    context.imageSmoothingEnabled = false;
+    // 恢复时只补画当前帧，避免重启计时器或推进已暂停的动作。
+    element.addEventListener("contextrestored", this.paintFrame);
   }
 
   get currentDefinition(): SpriteDefinition | null {
@@ -47,13 +46,23 @@ export class SpriteAnimator {
     this.draw();
   }
 
-  private draw(): void {
+  private readonly paintFrame = (): void => {
     const sprite = this.displayed;
     if (!sprite) return;
     const image = this.store.get(sprite);
     if (!image) return;
-    const { frameWidth: w, frameHeight: h, frameCount, fps, loop } = sprite;
+    const { frameWidth: w, frameHeight: h } = sprite;
+    // 画布恢复会重置合成模式，每帧都用新图的透明区域覆盖旧轮廓。
+    this.context.globalCompositeOperation = "copy";
+    this.context.imageSmoothingEnabled = false;
     this.context.drawImage(image, this.frame * w, 0, w, h, 0, 0, w, h);
+  };
+
+  private draw(): void {
+    this.paintFrame();
+    const sprite = this.displayed;
+    if (!sprite) return;
+    const { frameCount, fps, loop } = sprite;
     // 像素动画仅在换帧时唤醒，非循环动作停在最后一帧。
     if (this.paused || (!loop && this.frame === frameCount - 1)) return;
     this.timer = window.setTimeout(() => {
@@ -75,5 +84,6 @@ export class SpriteAnimator {
 
   destroy(): void {
     this.pause();
+    this.element.removeEventListener("contextrestored", this.paintFrame);
   }
 }

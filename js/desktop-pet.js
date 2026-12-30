@@ -172,13 +172,22 @@ var SpriteAnimator = class {
     __publicField(this, "timer", 0);
     __publicField(this, "paused", true);
     __publicField(this, "context");
+    __publicField(this, "paintFrame", () => {
+      const sprite = this.displayed;
+      if (!sprite) return;
+      const image = this.store.get(sprite);
+      if (!image) return;
+      const { frameWidth: w, frameHeight: h } = sprite;
+      this.context.globalCompositeOperation = "copy";
+      this.context.imageSmoothingEnabled = false;
+      this.context.drawImage(image, this.frame * w, 0, w, h, 0, 0, w, h);
+    });
     element.width = petSprites.idle.frameWidth;
     element.height = petSprites.idle.frameHeight;
     const context = element.getContext("2d");
     if (!context) throw new Error("\u65E0\u6CD5\u521D\u59CB\u5316\u684C\u5BA0\u753B\u5E03");
     this.context = context;
-    context.globalCompositeOperation = "copy";
-    context.imageSmoothingEnabled = false;
+    element.addEventListener("contextrestored", this.paintFrame);
   }
   get currentDefinition() {
     return this.displayed;
@@ -199,12 +208,10 @@ var SpriteAnimator = class {
     this.draw();
   }
   draw() {
+    this.paintFrame();
     const sprite = this.displayed;
     if (!sprite) return;
-    const image = this.store.get(sprite);
-    if (!image) return;
-    const { frameWidth: w, frameHeight: h, frameCount, fps, loop } = sprite;
-    this.context.drawImage(image, this.frame * w, 0, w, h, 0, 0, w, h);
+    const { frameCount, fps, loop } = sprite;
     if (this.paused || !loop && this.frame === frameCount - 1) return;
     this.timer = window.setTimeout(() => {
       this.frame = (this.frame + 1) % frameCount;
@@ -222,6 +229,7 @@ var SpriteAnimator = class {
   }
   destroy() {
     this.pause();
+    this.element.removeEventListener("contextrestored", this.paintFrame);
   }
 };
 
@@ -750,6 +758,8 @@ var DesktopPet = class {
     );
   }
   addListeners() {
+    this.bedBack.addEventListener("contextrestored", () => this.drawBed(this.bedBack, bedBackSprite));
+    this.bedVisualFront.addEventListener("contextrestored", () => this.drawBed(this.bedVisualFront, bedFrontSprite));
     this.actor.addEventListener("click", this.handleActorClick);
     this.bedFront.addEventListener("click", this.handleBedClick);
     this.actor.addEventListener("pointerdown", this.handleDogPointerDown);

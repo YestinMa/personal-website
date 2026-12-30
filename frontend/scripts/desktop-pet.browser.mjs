@@ -26,6 +26,43 @@ async function checkDog(page) {
   assert.ok(pixels > 5000, "柴犬画布未完整绘制");
 }
 
+test("画布恢复后狗窝两层立即重绘，拖回窝的趴姿不残留站姿", async t => {
+  const page = await openPage(t);
+  // 固定在趴姿首帧，回窝后可直接比对同一帧的全部像素，包括透明区域。
+  const start = new Date("2026-01-01T00:00:00Z");
+  await page.clock.install({ time: start });
+  await page.clock.pauseAt(start.getTime() + 1000);
+  await page.goto(base + "/work.html");
+  const actor = page.locator(".desktop-pet-actor");
+  await actor.waitFor();
+  await page.locator(".desktop-pet-bed--visual-front[width='256']:not([hidden])").waitFor();
+  const layers = page.locator(".desktop-pet-root canvas");
+  const snapshot = () => layers.evaluateAll(nodes => nodes.map(canvas => canvas.toDataURL()));
+  const initial = await snapshot();
+  assert.equal(initial.length, 3);
+  // 模拟浏览器回收并恢复画布：像素被清空，合成模式等绘图状态也恢复默认值。
+  await layers.evaluateAll(nodes => {
+    for (const canvas of nodes) {
+      canvas.getContext("2d").reset();
+      canvas.dispatchEvent(new Event("contextrestored"));
+    }
+  });
+  const restored = await snapshot();
+  const box = await actor.boundingBox();
+  const x = box.x + box.width / 2;
+  await page.mouse.move(x, box.y + box.height / 3);
+  await page.mouse.down();
+  await page.mouse.move(x, box.y - 80, { steps: 4 });
+  await page.mouse.up();
+  await page.clock.runFor(900);
+  assert.equal(await page.locator("[data-pet-state=enterBed]").count(), 1);
+  await page.clock.runFor(1300);
+  assert.equal(await page.locator("[data-pet-state=idle]").count(), 1);
+  const returned = await snapshot();
+  assert.ok(returned.every((pixels, i) => pixels === initial[i]), "回窝后有残影或狗窝缺失");
+  assert.ok(restored.every((pixels, i) => pixels === initial[i]), "画布恢复时未立即重绘当前画面");
+});
+
 test("特效延迟不阻塞首帧，坐姿连续失败后保留原姿态并自动恢复", async t => {
   const page = await openPage(t);
   await page.clock.install();

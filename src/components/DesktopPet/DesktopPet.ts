@@ -265,6 +265,9 @@ export class DesktopPet {
   }
 
   private addListeners(): void {
+    // 狗窝是静态图层，画布恢复后不会像柴犬一样自动换帧，需分别补画。
+    this.bedBack.addEventListener("contextrestored", () => this.drawBed(this.bedBack, bedBackSprite));
+    this.bedVisualFront.addEventListener("contextrestored", () => this.drawBed(this.bedVisualFront, bedFrontSprite));
     this.actor.addEventListener("click", this.handleActorClick);
     this.bedFront.addEventListener("click", this.handleBedClick);
     this.actor.addEventListener("pointerdown", this.handleDogPointerDown);
